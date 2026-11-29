@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-11-30-cat-stares-out-of-the-green-v1",
+  "edition_id": "2026-11-30-cat-stares-out-of-the-green-v1",
+  "plate_read_timestamp": "2026-11-29T11:20:05.901Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A lime-green halftone collage dominated by a huge black cat head on the right, staring upward with two glowing pale eyes, sharp ears, and white whiskers, outlined in a white sticker border with RGB glitch fringing. A green plastic bottle with a blank label sits cut out on the left edge, and a torn tan paper scrap peeks out between the cat's ears.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "playful, hypnotic, sweetly insistent",
+      "A lime-green halftone collage dominated by a huge black cat head on the right, staring upward with two glowing pale eyes, sharp ears, and white whiskers, outlined in a white sticker border with RGB glitch fringing. A green plastic bottle with a blank label sits cut out on the left edge, and a torn tan paper scrap peeks out between the cat's ears.",
+      "black-cat-silhouette",
+      "glowing-eyes",
+      "acid-green-halftone"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Black cat-head silhouette with sharp ears and two glowing pale eyes"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "paint",
+      "screen"
+    ],
+    "dominant_structures": [
+      "acid-halftone-black-cat-eye-aperture",
+      "Black cat-head silhouette with sharp ears and two glowing moon-white eyes",
+      "black cat face mass",
+      "glowing pale eyes",
+      "sharp ear silhouettes",
+      "white whisker fans",
+      "lime halftone background field",
+      "green bottle cutout"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: acid-halftone-black-cat-eye-aperture.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-black-cat-head-silhouette-with-sharp",
+      "kind": "hero",
+      "type": "silhouette-aperture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.281,
+        "y": 0,
+        "w": 0.719,
+        "h": 1
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-black-cat-head-silhouette-with-sharp-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.281,
+        "y": 0,
+        "w": 0.719,
+        "h": 1
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

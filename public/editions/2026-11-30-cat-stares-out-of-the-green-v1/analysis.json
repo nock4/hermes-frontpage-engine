@@ -1,0 +1,94 @@
+{
+  "analysis_id": "analysis-2026-11-30-cat-stares-out-of-the-green-v1",
+  "edition_id": "2026-11-30-cat-stares-out-of-the-green-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A lime-green halftone collage dominated by a huge black cat head on the right, staring upward with two glowing pale eyes, sharp ears, and white whiskers, outlined in a white sticker border with RGB glitch fringing. A green plastic bottle with a blank label sits cut out on the left edge, and a torn tan paper scrap peeks out between the cat's ears.",
+  "usable_surfaces": [
+    "black cat face mass",
+    "glowing pale eyes",
+    "sharp ear silhouettes",
+    "white whisker fans",
+    "lime halftone background field",
+    "green bottle cutout",
+    "tan torn paper scrap"
+  ],
+  "detected_objects": [
+    {
+      "label": "Black cat-head silhouette with sharp ears and two glowing pale eyes",
+      "artifact_type": "silhouette-aperture",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.281,
+        "y": 0,
+        "w": 0.719,
+        "h": 1
+      },
+      "polygon": [
+        [
+          0.413,
+          0.005
+        ],
+        [
+          0.556,
+          0.207
+        ],
+        [
+          0.604,
+          0.282
+        ],
+        [
+          0.778,
+          0.255
+        ],
+        [
+          0.897,
+          0.043
+        ],
+        [
+          0.981,
+          0
+        ],
+        [
+          0.987,
+          0.404
+        ],
+        [
+          1,
+          0.446
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0.281,
+          1
+        ],
+        [
+          0.323,
+          0.744
+        ],
+        [
+          0.347,
+          0.595
+        ],
+        [
+          0.386,
+          0.446
+        ],
+        [
+          0.401,
+          0.213
+        ]
+      ],
+      "confidence": 0.93,
+      "visual_evidence": "A large solid-black head shape is bounded by a white sticker outline, with two pointed ears reaching the top edge, two round luminous white-yellow eyes with dark pupils and catchlights, and white whiskers fanning from the muzzle. It is clearly separated from the lime halftone background along its left contour."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}

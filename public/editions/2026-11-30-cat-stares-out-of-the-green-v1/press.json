@@ -1,0 +1,33 @@
+{
+  "built_at": "2026-11-29T11:20:05.901Z",
+  "go_live_at": "2026-11-30T09:00:00.000Z",
+  "source_key": "tweet:2123404621217747059",
+  "source_url": "https://x.com/lilnocka/status/2123404621217747059",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@lilNocka: while everyone else is fighting over temporary hype, @nockchain is building t...: A deep-fried VHS-style meme collage of a wide-eyed black cat beside a lime-green bottle against an acid-green halftone field with subtitle text.; Source observation to recompose: black cat head with sharp angular ears looming close and looking up; Source observation to recompose: two huge luminous round eyes with bright catchlights;…\nSOURCE-ASPECT NOTE: measured source is square (1254x1254); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nAcid-green halftone field, landscape plate, off-center diptych: a towering black cat-head silhouette with sharp angular ears pushed to the right third, two huge moon-white eyes glowing up at the viewer, whiskers as bright scanline streaks. Far left, a lone glossy lime bottle form, label melted into wordless white blur, stands apart across open green. A tilted tan sliver slips behind the ears. Close low flash-snapshot camera, sticker-white cutout edges, VHS chromatic fringe, crushed blacks, oversaturated, no lettering anywhere.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through off-center diptych with large silhouette aperture and isolated companion form / close low-angle flash snapshot flattened into halftone print with VHS fringe. black cat-head silhouette as towering aperture with two glowing eyes on…; lone wordless lime bottle form stranded across open green on the far lef….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Black cat-head silhouette with sharp ears and two glowing moon-white eyes. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nHard frontal flash catching only the eyes and whiskers in white, everything else flattened into saturated green and void black; materials: halftone-screened acid green ground; matte crushed-black fur mass; glossy lime molded plastic; white die-cut sticker border; palette: acid lime and yellow-green, crushed black, moon white, faint tan and pink. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible text, subtitles, or logos on the bottle do not restage the full cat-plus-bottle meme pose",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 67633,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 15604,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 40984,
+      "ok": true
+    }
+  ],
+  "notes": [
+    "Art flagged weak by the map pass: The cat and bottle look like pasted photographic cutouts, and glitch streak damage appears at the edges. There is no legible text or UI chrome."
+  ]
+}
