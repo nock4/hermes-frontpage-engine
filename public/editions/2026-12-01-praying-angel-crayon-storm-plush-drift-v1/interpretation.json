@@ -1,0 +1,117 @@
+{
+  "interpretation_id": "interp-2026-12-01-praying-angel-crayon-storm-plush-drift-v1",
+  "edition_id": "2026-12-01-praying-angel-crayon-storm-plush-drift-v1",
+  "plate_read_timestamp": "2026-11-30T11:20:07.748Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "optical-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A crayon-textured collage on a hot-pink and violet field, dominated at left by a large kneeling angel girl with a black bob, closed eyes, clasped praying hands and scalloped white wings. To the right, illegible red scribble-text drips into hearts above a melting holographic ledge holding a receding row of photographic plush angel blobs with halos, plus two pixel-art angel sprites, scattered scribbled stars and lens-flare orbs.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "tender, devotional, overloaded internet nostalgia",
+      "A crayon-textured collage on a hot-pink and violet field, dominated at left by a large kneeling angel girl with a black bob, closed eyes, clasped praying hands and scalloped white wings. To the right, illegible red scribble-text drips into hearts above a melting holographic ledge holding a receding row of photographic plush angel blobs with halos, plus two pixel-art angel sprites, scattered scribbled stars and lens-flare orbs.",
+      "praying-angel",
+      "feather-wings",
+      "crayon-scribble"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Kneeling praying angel with clasped hands and scalloped feather wings"
+    ],
+    "dominant_surfaces": [
+      "glass",
+      "paint"
+    ],
+    "dominant_structures": [
+      "crayon-storm-praying-angel-plush-procession",
+      "Oversized praying angel with clasped hands and scalloped feather wings",
+      "kneeling praying angel figure",
+      "scalloped feather wings",
+      "clasped praying hands",
+      "red dripping scribble-text block",
+      "dangling red hearts",
+      "plush halo angel row"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: crayon-storm-praying-angel-plush-procession.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-kneeling-praying-angel-with-clasped-",
+      "kind": "hero",
+      "type": "hand-drawn-gesture-silhouette",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.09,
+        "w": 0.392,
+        "h": 0.882
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-kneeling-praying-angel-with-clasped--surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.09,
+        "w": 0.392,
+        "h": 0.882
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

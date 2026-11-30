@@ -1,0 +1,33 @@
+{
+  "built_at": "2026-11-30T11:20:07.748Z",
+  "go_live_at": "2026-12-01T09:00:00.000Z",
+  "source_key": "tweet:2123437339670098328",
+  "source_url": "https://x.com/x00_0x_00/status/2123437339670098328",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@x00_0x_00: 2021: A maximalist webcore digital collage of praying hand-drawn angels, plush mascots, pixel sprites, stars and repeated red serif text over crayon scribbles, flame streaks and neon lens flares.; Source observation to recompose: praying angel silhouette with black bob hair, white robe and scalloped feather wings; Source observation to recompose: round soft plush mascot heads with big green embroidered eyes;…\nSOURCE-ASPECT NOTE: measured source is square (2000x2000); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nMaximalist crayon-storm collage world on a landscape canvas, off-center devotional composition: one oversized hand-drawn praying angel with black bob hair, white robe and scalloped feather wings kneels in the left third against hot-pink flame streaks. Rightward, soft felt plush blobs with green embroidered eyes and pixel-sprite fragments melt into a drifting horizontal procession. A diagonal curtain of illegible red serif smears dissolves into falling heart drips. Flat frontal scanner-bed plate, hard cutout edges, neon orb flares upper right, scattered yellow and red stars. Tender, overloaded, sincere.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through off-center devotional figure facing a drifting procession / flat scanner-bed collage plate, frontal, hard cutout edges over a smeared painted ground. one oversized praying angel holds the left third against pink flame stre…; melted plush and pixel blobs drift in a horizontal band beneath falling….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Oversized praying angel with clasped hands and scalloped feather wings. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nflat screen-lit glare with additive neon orb flares blooming from the upper right and a pink flame glow behind the angel; materials: waxy crayon scrawl; soft felt plush; stepped pixel blocks; liquified warp smear; palette: hot pink, cobalt, scribble red, plush green, star yellow on lavender. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible words, especially no readable repeated phrase no recognizable licensed characters or branded packaging",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 74913,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 23777,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 39274,
+      "ok": true
+    }
+  ],
+  "notes": [
+    "Art flagged weak by the map pass: Photoreal plush angel toys and lens-flare orbs appear pasted in from photography; red scribble text is illegible."
+  ]
+}
