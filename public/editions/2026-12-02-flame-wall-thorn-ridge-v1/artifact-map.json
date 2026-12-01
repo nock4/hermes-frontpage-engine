@@ -1,0 +1,107 @@
+{
+  "artifact_map_id": "map-2026-12-02-flame-wall-thorn-ridge-v1",
+  "viewport": {
+    "base_width": 1586,
+    "base_height": 992,
+    "aspect_ratio": "1586:992"
+  },
+  "default_cluster_id": "pixel-flame-wall-thorn-ridge-wicker-drift",
+  "default_artifact_id": "hero-wide-orange-pixel-flame-wall-with-th",
+  "artifacts": [
+    {
+      "id": "hero-wide-orange-pixel-flame-wall-with-th",
+      "kind": "hero",
+      "label": "Wide orange pixel flame wall with three white-glowing peaks",
+      "artifact_type": "pixel-flame-silhouette-edge",
+      "bounds": {
+        "x": 0.088,
+        "y": 0.141,
+        "w": 0.899,
+        "h": 0.665
+      },
+      "z_index": 10,
+      "polygon": [
+        [
+          0.088,
+          0.746
+        ],
+        [
+          0.139,
+          0.595
+        ],
+        [
+          0.227,
+          0.524
+        ],
+        [
+          0.315,
+          0.343
+        ],
+        [
+          0.441,
+          0.242
+        ],
+        [
+          0.504,
+          0.333
+        ],
+        [
+          0.58,
+          0.24
+        ],
+        [
+          0.668,
+          0.151
+        ],
+        [
+          0.744,
+          0.373
+        ],
+        [
+          0.889,
+          0.207
+        ],
+        [
+          0.971,
+          0.323
+        ],
+        [
+          0.984,
+          0.565
+        ],
+        [
+          0.98,
+          0.766
+        ],
+        [
+          0.757,
+          0.796
+        ],
+        [
+          0.504,
+          0.806
+        ],
+        [
+          0.252,
+          0.776
+        ]
+      ],
+      "cluster_id": "pixel-flame-wall-thorn-ridge-wicker-drift",
+      "mask_path": "/editions/2026-12-02-flame-wall-thorn-ridge-v1/assets/masks/hero-wide-orange-pixel-flame-wall-with-th.svg",
+      "source_binding_ids": [
+        "binding-hero-wide-orange-pixel-flame-wall-with-th"
+      ],
+      "geometry": {
+        "safe_hover_origin_px": [
+          852,
+          417
+        ],
+        "safe_stage_window_origin_px": [
+          967,
+          470
+        ],
+        "preferred_expansion_label": "left"
+      }
+    }
+  ]
+}

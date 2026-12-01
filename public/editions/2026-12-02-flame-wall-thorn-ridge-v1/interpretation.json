@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-12-02-flame-wall-thorn-ridge-v1",
+  "edition_id": "2026-12-02-flame-wall-thorn-ridge-v1",
+  "plate_read_timestamp": "2026-12-01T11:20:06.929Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A pixel-art flame wall rises from a thorny green vine carried on two lavender, gold-bound spoked wheels, so the fire reads as a burning cart against a black void. A golden braided rope border runs across the top, and a trail of small detached flame sprites drifts in from the upper left toward the main fire.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "giddy, absurd, warm-crackling, naive digital folk",
+      "A pixel-art flame wall rises from a thorny green vine carried on two lavender, gold-bound spoked wheels, so the fire reads as a burning cart against a black void. A golden braided rope border runs across the top, and a trail of small detached flame sprites drifts in from the upper left toward the main fire.",
+      "pixel-flame",
+      "thorn-scales",
+      "wicker-weave"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Wide orange pixel flame wall with three white-glowing peaks"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "pixel-flame-wall-thorn-ridge-wicker-drift",
+      "Wide orange flame wall with three white-glowing peaks",
+      "three white-hot flame peaks",
+      "orange dithered flame body",
+      "hooked red flame edge on the right",
+      "floating ember sprites at upper left",
+      "thorny green vine baseline",
+      "left lavender spoked wheel"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: pixel-flame-wall-thorn-ridge-wicker-drift.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-wide-orange-pixel-flame-wall-with-th",
+      "kind": "hero",
+      "type": "pixel-flame-silhouette-edge",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.088,
+        "y": 0.141,
+        "w": 0.899,
+        "h": 0.665
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-wide-orange-pixel-flame-wall-with-th-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.088,
+        "y": 0.141,
+        "w": 0.899,
+        "h": 0.665
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-01T11:20:06.929Z",
+  "go_live_at": "2026-12-02T09:00:00.000Z",
+  "source_key": "tweet:2123441415917367427",
+  "source_url": "https://x.com/x00_0x_00/status/2123441415917367427",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@x00_0x_00: @x00_0x_00: https://x.com/x00_0x_00/status/2123441415917367427/photo/1: A crude pixel-paint collage of a winking white cloud-face in a wicker hat riding a thorny green wicker cart on rope-bound wheels beside a tall orange flame slab, with small flame sprites and a blue-eyed flame cluster floating in black.; Source observation to recompose: tall orange flame slab with three white-glowing peaks; Source observation to recompose: small white-and-orange flame sprites drifting in columns;…\nSOURCE-ASPECT NOTE: measured source is square (1000x1000); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nA naive pixel-paint fire world on pure black, flat frontal orthographic plate, off-center monolith composition. A wide speckled orange flame wall rimmed in dark red, its three peaks glowing white, sets the horizon. A low ridge of blue-outlined green thorn scales runs beneath it. Two rope-bound lilac wheels roll apart into the void. A diagonal swarm of small white-orange flame sprites drifts from the upper left. A glossy gold wicker band floats at the top edge. Aliased stair-stepped edges, hard bloom, giddy warmth.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through Off-center monolith wall with a low ridge and a diagonal particle swarm / Flat frontal orthographic pixel plate with no perspective or depth blur. The flame slab is widened into a dominant off-center wall whose glowing…; The thorn heap is laid as a low ridge while a diagonal flame-sprite swar….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Wide orange flame wall with three white-glowing peaks. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nFlat, self-lit fills against total black, with heat-glow whitening only at the flame peaks and sprite tips; materials: banded gold rattan weave; crusty speckled orange flame slab; blue-rimmed green thorn scales; chrome-airbrushed curls; palette: Void black with toasted orange, amber gold, thorn green, electric blue and lilac accents. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no cloud face or sky-weather treatment no readable lettering in the chrome curls",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 65325,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 19302,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 36168,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,103 @@
+{
+  "analysis_id": "analysis-2026-12-02-flame-wall-thorn-ridge-v1",
+  "edition_id": "2026-12-02-flame-wall-thorn-ridge-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A pixel-art flame wall rises from a thorny green vine carried on two lavender, gold-bound spoked wheels, so the fire reads as a burning cart against a black void. A golden braided rope border runs across the top, and a trail of small detached flame sprites drifts in from the upper left toward the main fire.",
+  "usable_surfaces": [
+    "three white-hot flame peaks",
+    "orange dithered flame body",
+    "hooked red flame edge on the right",
+    "floating ember sprites at upper left",
+    "thorny green vine baseline",
+    "left lavender spoked wheel",
+    "right lavender spoked wheel",
+    "golden braided rope border"
+  ],
+  "detected_objects": [
+    {
+      "label": "Wide orange pixel flame wall with three white-glowing peaks",
+      "artifact_type": "pixel-flame-silhouette-edge",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.088,
+        "y": 0.141,
+        "w": 0.899,
+        "h": 0.665
+      },
+      "polygon": [
+        [
+          0.088,
+          0.746
+        ],
+        [
+          0.139,
+          0.595
+        ],
+        [
+          0.227,
+          0.524
+        ],
+        [
+          0.315,
+          0.343
+        ],
+        [
+          0.441,
+          0.242
+        ],
+        [
+          0.504,
+          0.333
+        ],
+        [
+          0.58,
+          0.24
+        ],
+        [
+          0.668,
+          0.151
+        ],
+        [
+          0.744,
+          0.373
+        ],
+        [
+          0.889,
+          0.207
+        ],
+        [
+          0.971,
+          0.323
+        ],
+        [
+          0.984,
+          0.565
+        ],
+        [
+          0.98,
+          0.766
+        ],
+        [
+          0.757,
+          0.796
+        ],
+        [
+          0.504,
+          0.806
+        ],
+        [
+          0.252,
+          0.776
+        ]
+      ],
+      "confidence": 0.93,
+      "visual_evidence": "The largest mass in the frame is a continuous orange-red flame wall. Its crown shows three distinct white-hot peaks at about x 0.44, 0.67 and 0.89, with hooked, torn tongues outlined in red. It tapers low to the left and is bounded below by the thorny vine, which matches the planned anchor."
+    }
+  ],
+  "viewport": {
+    "base_width": 1586,
+    "base_height": 992,
+    "aspect_ratio": "1586:992"
+  }
+}
