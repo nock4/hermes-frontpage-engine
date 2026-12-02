@@ -1,0 +1,115 @@
+{
+  "interpretation_id": "interp-2026-12-03-grin-slides-down-the-cobalt-v1",
+  "edition_id": "2026-12-03-grin-slides-down-the-cobalt-v1",
+  "plate_read_timestamp": "2026-12-02T11:20:05.934Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A cobalt-blue pixel-art field is crossed by a large diagonal glitch smear of green, gray, orange and red streaks rising from lower-left to upper-right. Three grinning brown blocks topped with spotted mushrooms sit on the left of the band, while a fanged red spotted creature rides it on the right, linked by an arc of orange dots. Small torn smear fragments and white pixel specks float in the surrounding blue.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "playful uncanny calm, familiar creatures quietly dissolving into data",
+      "A cobalt-blue pixel-art field is crossed by a large diagonal glitch smear of green, gray, orange and red streaks rising from lower-left to upper-right. Three grinning brown blocks topped with spotted mushrooms sit on the left of the band, while a fanged red spotted creature rides it on the right, linked by an arc of orange dots. Small torn smear fragments and white pixel specks float in the surrounding blue.",
+      "glitch-smear",
+      "eight-bit-sprites",
+      "grinning-block-face"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Diagonal pixel-smear ridge of green, gray and orange streaks rising across blue"
+    ],
+    "dominant_surfaces": [
+      "paint",
+      "screen"
+    ],
+    "dominant_structures": [
+      "glitch-sprite-smear-ridge-cobalt-channel",
+      "Streaked diagonal pixel-smear ridge rising across the cobalt field",
+      "open cobalt sky upper-left and upper-center",
+      "empty cobalt field lower-right",
+      "diagonal smear band surface",
+      "grinning block faces",
+      "fanged creature head",
+      "orange dotted arc"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: glitch-sprite-smear-ridge-cobalt-channel.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-diagonal-pixel-smear-ridge-of-green-",
+      "kind": "hero",
+      "type": "glitch-smear-band",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.25,
+        "w": 0.99,
+        "h": 0.63
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-diagonal-pixel-smear-ridge-of-green--surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.25,
+        "w": 0.99,
+        "h": 0.63
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
