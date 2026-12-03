@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-03T11:20:05.846Z",
+  "go_live_at": "2026-12-04T09:00:00.000Z",
+  "source_key": "tweet:2123483268809158712",
+  "source_url": "https://x.com/gremlins2movie/status/2123483268809158712",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@Gremlins2Movie: \"crisp day\" digital painting: A canvas-textured digital painting of a pendulous apricot bloom with crimson streaming filaments hanging into flat sky blue, facing a pale grey-white blunt-snouted form with faint blush spots and a red haze at its base.; dark stem dropping from the top edge holding a closed apricot bell; crimson filaments raking down-right with one hooked curl; pale form's blunt rounded prong reaching toward the bloom across open blue; faint pink blush spots inside the white mass\nSOURCE-ASPECT NOTE: measured source is landscape (2339x1654); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nA crisp-day canvas world of chalk-blue air: wide landscape plate, flat frontal paper-cut layering, asymmetric pendulum near-touch composition. Three apricot bells on dark stems drop from the top edge at staggered heights, their carmine filaments raking down-right in one combed sweep ending in a hooked curl. A pale grey-white mass with faint blush spots rises from the bottom-left, its blunt rounded prong reaching toward the lowest bell across open blue. Red haze pools along the right base. Even cold daylight, coarse canvas weave, ragged deckled border.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through asymmetric pendulum near-touch across open color field / flat frontal paper-cut layering on a wide canvas plate with deckled border. three staggered apricot pendants whose carmine filaments form one combed…; pale blunt prong rising from the bottom-left toward the lowest bloom acr….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: the carmine filament fan streaming and hooking from the apricot bells. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\neven, shadowless cold daylight with a soft white glow inside the pale form and a warm red haze rising from the lower edge; materials: coarse woven canvas grain; buttery apricot impasto; dragged carmine gouache strokes; airbrushed white fog; palette: chalk sky blue dominant, apricot and carmine accents, grey-white fog mass, red base haze. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no recognizable cartoon character, face features, or mascot no realistic botanical rendering or photographic flower",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 68589,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 19753,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 37319,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

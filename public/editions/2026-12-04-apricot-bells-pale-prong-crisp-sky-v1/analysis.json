@@ -1,0 +1,104 @@
+{
+  "analysis_id": "analysis-2026-12-04-apricot-bells-pale-prong-crisp-sky-v1",
+  "edition_id": "2026-12-04-apricot-bells-pale-prong-crisp-sky-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "Three apricot bell-shaped blossoms hang on dark stems against a textured cerulean canvas, growing larger along a diagonal and trailing raked carmine filaments to the right. The largest bell's filament fan sweeps down-right and ends in a hooked curl, while a smooth white pink-blushed form rises from the lower left toward it above a crimson haze along the bottom.",
+  "usable_surfaces": [
+    "open cerulean sky field upper right",
+    "smooth white rising form lower left",
+    "crimson haze band along bottom edge",
+    "apricot bell caps",
+    "carmine filament fans"
+  ],
+  "detected_objects": [
+    {
+      "label": "carmine filament fan streaming and hooking from the largest apricot bell",
+      "artifact_type": "brushstroke-filament-fan",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.57,
+        "y": 0.43,
+        "w": 0.395,
+        "h": 0.36
+      },
+      "polygon": [
+        [
+          0.576,
+          0.459
+        ],
+        [
+          0.586,
+          0.547
+        ],
+        [
+          0.605,
+          0.605
+        ],
+        [
+          0.703,
+          0.684
+        ],
+        [
+          0.781,
+          0.752
+        ],
+        [
+          0.814,
+          0.786
+        ],
+        [
+          0.866,
+          0.723
+        ],
+        [
+          0.924,
+          0.654
+        ],
+        [
+          0.951,
+          0.605
+        ],
+        [
+          0.96,
+          0.562
+        ],
+        [
+          0.938,
+          0.518
+        ],
+        [
+          0.908,
+          0.522
+        ],
+        [
+          0.938,
+          0.547
+        ],
+        [
+          0.879,
+          0.586
+        ],
+        [
+          0.794,
+          0.508
+        ],
+        [
+          0.703,
+          0.459
+        ],
+        [
+          0.625,
+          0.435
+        ]
+      ],
+      "confidence": 0.88,
+      "visual_evidence": "Dense raked carmine/crimson impasto strokes emerge beneath the largest apricot bell and fan diagonally down-right; the longest strand lifts into a distinct hooked curl near the right edge, matching the planned streaming-and-hooking filament fan."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

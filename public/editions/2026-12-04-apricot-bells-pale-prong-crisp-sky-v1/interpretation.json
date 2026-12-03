@@ -1,0 +1,118 @@
+{
+  "interpretation_id": "interp-2026-12-04-apricot-bells-pale-prong-crisp-sky-v1",
+  "edition_id": "2026-12-04-apricot-bells-pale-prong-crisp-sky-v1",
+  "plate_read_timestamp": "2026-12-03T11:20:05.846Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "Three apricot bell-shaped blossoms hang on dark stems against a textured cerulean canvas, growing larger along a diagonal and trailing raked carmine filaments to the right. The largest bell's filament fan sweeps down-right and ends in a hooked curl, while a smooth white pink-blushed form rises from the lower left toward it above a crimson haze along the bottom.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "bright, cold and quietly expectant, a winter-clear near-touch",
+      "Three apricot bell-shaped blossoms hang on dark stems against a textured cerulean canvas, growing larger along a diagonal and trailing raked carmine filaments to the right. The largest bell's filament fan sweeps down-right and ends in a hooked curl, while a smooth white pink-blushed form rises from the lower left toward it above a crimson haze along the bottom.",
+      "pendant-bloom",
+      "carmine-filaments",
+      "pale-prong"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "carmine filament fan streaming and hooking from the largest apricot bell"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "fog",
+      "paint",
+      "light-band"
+    ],
+    "dominant_structures": [
+      "apricot-pendant-bloom-pale-prong-canvas-sky",
+      "the carmine filament fan streaming and hooking from the apricot bells",
+      "open cerulean sky field upper right",
+      "smooth white rising form lower left",
+      "crimson haze band along bottom edge",
+      "apricot bell caps",
+      "carmine filament fans"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: apricot-pendant-bloom-pale-prong-canvas-sky.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-carmine-filament-fan-streaming-and-h",
+      "kind": "hero",
+      "type": "brushstroke-filament-fan",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.57,
+        "y": 0.43,
+        "w": 0.395,
+        "h": 0.36
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-carmine-filament-fan-streaming-and-h-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.57,
+        "y": 0.43,
+        "w": 0.395,
+        "h": 0.36
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
