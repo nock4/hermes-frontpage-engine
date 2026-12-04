@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-04T11:20:06.761Z",
+  "go_live_at": "2026-12-05T09:00:00.000Z",
+  "source_key": "tweet:2123483860453490912",
+  "source_url": "https://x.com/alliharvard/status/2123483860453490912",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@alliharvard: Kazuaki Horitomo Kitamura, 19th century: A Japanese tattoo-style painting of a hunched black cat holding a blue fish, its back tattooed with a green clawed beast over curling waves, flanked by a pink ox head and a small ink dragon on ochre paper.; Source observation to recompose: the dome-shaped black cat silhouette as a single heavy mass; Source observation to recompose: the green clawed beast spilling off the tattooed back over the shoulder;…\nSOURCE-ASPECT NOTE: measured source is landscape (906x669); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nOchre washi world: a vast lacquer-black hump spans the lower two-thirds like a night hill, its flank tattooed with a green warty beast whose clawed arm spills over the ridge, red maw open above grey curling wave crests. Flat frontal ukiyo-e plate, wide low-horizon monument composition. One thin sumi whisker line rises from a tiny inked dragon at right and loops across a rust-smoked sky toward a pale pink horned ox head. Faint seigaiha ripples at base. Matte mineral pigment, warm diffuse light, no lettering.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through low monumental horizon mass with a single sky-crossing line / flat frontal ukiyo-e plate, wide landscape crop, no perspective depth. the tattooed black back enlarged into a horizon-spanning hill with the g…; one sumi whisker line arcing across the whole sky from a tiny right-edge….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Green clawed tattoo beast spilling over the ridge of the black hill. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nwarm diffuse daylight on paper, no cast shadows, flat ukiyo-e illumination with a smoky darkening at the upper edge; materials: matte black lacquer pigment; mottled moss-green mineral paint; ochre washi paper; smoky rust ink wash; palette: lacquer black and moss green against warm ochre, rust-smoke top band, pink and grey-white accents, red maw as the hottest note. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible kanji, seals, signatures or glyphs no full realistic cat body or cat-eye close-up",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 68521,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 22954,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 37898,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

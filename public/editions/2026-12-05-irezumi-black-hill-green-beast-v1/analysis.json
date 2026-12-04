@@ -1,0 +1,112 @@
+{
+  "analysis_id": "analysis-2026-12-05-irezumi-black-hill-green-beast-v1",
+  "edition_id": "2026-12-05-irezumi-black-hill-green-beast-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "An Edo-style painted plate on aged ochre paper shows a vast black cat-shaped hill under smoky rust clouds, with a cloud-borne ox head tethered by a thin line to a tiny dragon on the ridge. A large green irezumi-style beast with bulging eyes, a fanged red maw, and a long clawed foreleg spills over the black dome while stylized breaking waves and seigaiha patterns fill the foreground.",
+  "usable_surfaces": [
+    "green scaled beast body draped over black dome",
+    "clawed green foreleg reaching down-left",
+    "fanged red open mouth",
+    "black cat-ear silhouette ridge",
+    "pink ox head in cloud scrolls",
+    "thin tether line arcing across sky",
+    "small dragon on hill crest",
+    "curling cream wave crests",
+    "seigaiha wave band at bottom"
+  ],
+  "detected_objects": [
+    {
+      "label": "Green clawed irezumi beast spilling over the black cat-hill ridge",
+      "artifact_type": "tattooed-silhouette-edge",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.124,
+        "y": 0.356,
+        "w": 0.742,
+        "h": 0.584
+      },
+      "polygon": [
+        [
+          0.124,
+          0.84
+        ],
+        [
+          0.208,
+          0.94
+        ],
+        [
+          0.322,
+          0.9
+        ],
+        [
+          0.365,
+          0.68
+        ],
+        [
+          0.456,
+          0.635
+        ],
+        [
+          0.586,
+          0.684
+        ],
+        [
+          0.703,
+          0.674
+        ],
+        [
+          0.846,
+          0.664
+        ],
+        [
+          0.866,
+          0.547
+        ],
+        [
+          0.814,
+          0.459
+        ],
+        [
+          0.716,
+          0.41
+        ],
+        [
+          0.586,
+          0.361
+        ],
+        [
+          0.482,
+          0.356
+        ],
+        [
+          0.365,
+          0.41
+        ],
+        [
+          0.293,
+          0.508
+        ],
+        [
+          0.26,
+          0.586
+        ],
+        [
+          0.215,
+          0.703
+        ],
+        [
+          0.156,
+          0.752
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "A large green scaled creature with cream cloud-scroll curls, bulging eyes, and a red fanged mouth lies across the upper ridge of the black cat-eared dome. Its long foreleg ends in four ivory claws reaching down-left, and its contour sharply separates green tattoo-like texture from the flat black silhouette."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

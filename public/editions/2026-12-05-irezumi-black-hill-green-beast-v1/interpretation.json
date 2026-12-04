@@ -1,0 +1,117 @@
+{
+  "interpretation_id": "interp-2026-12-05-irezumi-black-hill-green-beast-v1",
+  "edition_id": "2026-12-05-irezumi-black-hill-green-beast-v1",
+  "plate_read_timestamp": "2026-12-04T11:20:06.761Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "An Edo-style painted plate on aged ochre paper shows a vast black cat-shaped hill under smoky rust clouds, with a cloud-borne ox head tethered by a thin line to a tiny dragon on the ridge. A large green irezumi-style beast with bulging eyes, a fanged red maw, and a long clawed foreleg spills over the black dome while stylized breaking waves and seigaiha patterns fill the foreground.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "folkloric, ceremonial, quietly mischievous",
+      "An Edo-style painted plate on aged ochre paper shows a vast black cat-shaped hill under smoky rust clouds, with a cloud-borne ox head tethered by a thin line to a tiny dragon on the ridge. A large green irezumi-style beast with bulging eyes, a fanged red maw, and a long clawed foreleg spills over the black dome while stylized breaking waves and seigaiha patterns fill the foreground.",
+      "irezumi-flank",
+      "green-scaled-beast",
+      "black-dome-hill"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Green clawed irezumi beast spilling over the black cat-hill ridge"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "paint"
+    ],
+    "dominant_structures": [
+      "irezumi-black-hill-green-beast-ink-whisker",
+      "Green clawed tattoo beast spilling over the ridge of the black hill",
+      "green scaled beast body draped over black dome",
+      "clawed green foreleg reaching down-left",
+      "fanged red open mouth",
+      "black cat-ear silhouette ridge",
+      "pink ox head in cloud scrolls",
+      "thin tether line arcing across sky"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: irezumi-black-hill-green-beast-ink-whisker.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-green-clawed-irezumi-beast-spilling-",
+      "kind": "hero",
+      "type": "tattooed-silhouette-edge",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.124,
+        "y": 0.356,
+        "w": 0.742,
+        "h": 0.584
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-green-clawed-irezumi-beast-spilling--surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.124,
+        "y": 0.356,
+        "w": 0.742,
+        "h": 0.584
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
