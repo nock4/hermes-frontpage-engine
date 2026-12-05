@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-12-06-chalk-bonnet-indigo-gulf-v1",
+  "edition_id": "2026-12-06-chalk-bonnet-indigo-gulf-v1",
+  "plate_read_timestamp": "2026-12-05T11:20:07.300Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A naive-style painting with heavily flaking chalky impasto: a tall child in a white bonnet and red dress stands at left facing a crouching flower-crowned child who embraces a smaller child in pink at right. A deep cobalt field separates them, beneath an ochre frieze of four watching child heads and above a grey floor band with a yellow rectangle.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "tender, wistful, quietly uncanny, like a family memory retold by a child painter",
+      "A naive-style painting with heavily flaking chalky impasto: a tall child in a white bonnet and red dress stands at left facing a crouching flower-crowned child who embraces a smaller child in pink at right. A deep cobalt field separates them, beneath an ochre frieze of four watching child heads and above a grey floor band with a yellow rectangle.",
+      "white-bonnet",
+      "rosy-cheek-blots",
+      "indigo-wall"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Chipped plaster-white hooded bonnet with round pom-pom on standing child"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "chalk-bonnet-indigo-gulf-rosy-cheek-drift",
+      "Chipped plaster-white hooded bonnet with round ear bump on the tall child",
+      "chipped white bonnet with pom-pom",
+      "scraped cobalt blue field",
+      "ochre frieze with four heads",
+      "flaking vermilion dress",
+      "orange and cream flower crown",
+      "grey floor band with yellow rectangle"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: chalk-bonnet-indigo-gulf-rosy-cheek-drift.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-chipped-plaster-white-hooded-bonnet-",
+      "kind": "hero",
+      "type": "flaking-impasto-silhouette",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.005,
+        "w": 0.277,
+        "h": 0.378
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-chipped-plaster-white-hooded-bonnet--surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.005,
+        "w": 0.277,
+        "h": 0.378
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

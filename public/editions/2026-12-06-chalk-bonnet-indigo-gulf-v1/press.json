@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-05T11:20:07.300Z",
+  "go_live_at": "2026-12-06T09:00:00.000Z",
+  "source_key": "tweet:2123786441054663165",
+  "source_url": "https://x.com/manta_timing/status/2123786441054663165",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@manta_timing: family: A naive expressionist painting of a family group, with big-headed rosy-cheeked children in a white bonnet, red smock and pink garments against an indigo wall, shown framed and propped in desert dirt.; Source observation to recompose: tall child in a white hooded bonnet with a round ear bump, red smock and white knee socks; Source observation to recompose: oversized pale faces with round red cheek blots and small red mouths;…\nSOURCE-ASPECT NOTE: measured source is square (1200x1200); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nNaive chalk-gouache family world, frontal flat painted plate in a wide two-island split. At far left a towering white-bonneted child in scratchy vermilion smock and white knee socks; at far right a crouching blue-shirted figure in a flower crown grips a leaning powder-pink child. Between them, a vast ultramarine gulf. Detached rosy-cheeked faces drift along a mustard stripe, and a gray plane holds a blank yellow slot. Shadowless sun-bleached light, rubbed-back faces. Anchor: the chipped plaster-white bonnet edge glowing.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through two-island split composition across a wide color gulf / frontal flat painted plate, wide landscape crop, no perspective depth, with figures cut by the edges. the lone bonnet child at far left faces the crouching adult and pink chi…; detached rosy-cheeked faces float in a loose row along a mustard stripe.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Chipped plaster-white hooded bonnet with round ear bump on the tall child. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nshadowless sun-bleached daylight, warm and even, with the white bonnet glowing slightly brighter than everything around it; materials: chalky matte gouache; flaking plaster-white impasto; crayon-scumbled red pigment; rubbed-back powdery flesh tones; palette: ultramarine indigo and slate gray grounds, punctuated by vermilion, powder pink, chalk white, mustard and tangerine. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no complete restaging of the original family lineup no picture frame, easel or desert mockup setting",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 68459,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 20090,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 39717,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

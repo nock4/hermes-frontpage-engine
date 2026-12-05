@@ -1,0 +1,101 @@
+{
+  "analysis_id": "analysis-2026-12-06-chalk-bonnet-indigo-gulf-v1",
+  "edition_id": "2026-12-06-chalk-bonnet-indigo-gulf-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A naive-style painting with heavily flaking chalky impasto: a tall child in a white bonnet and red dress stands at left facing a crouching flower-crowned child who embraces a smaller child in pink at right. A deep cobalt field separates them, beneath an ochre frieze of four watching child heads and above a grey floor band with a yellow rectangle.",
+  "usable_surfaces": [
+    "chipped white bonnet with pom-pom",
+    "scraped cobalt blue field",
+    "ochre frieze with four heads",
+    "flaking vermilion dress",
+    "orange and cream flower crown",
+    "grey floor band with yellow rectangle"
+  ],
+  "detected_objects": [
+    {
+      "label": "Chipped plaster-white hooded bonnet with round pom-pom on standing child",
+      "artifact_type": "flaking-impasto-silhouette",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0,
+        "y": 0.005,
+        "w": 0.277,
+        "h": 0.378
+      },
+      "polygon": [
+        [
+          0.003,
+          0.061
+        ],
+        [
+          0.025,
+          0.01
+        ],
+        [
+          0.081,
+          0.015
+        ],
+        [
+          0.205,
+          0.01
+        ],
+        [
+          0.248,
+          0.041
+        ],
+        [
+          0.273,
+          0.102
+        ],
+        [
+          0.276,
+          0.138
+        ],
+        [
+          0.248,
+          0.097
+        ],
+        [
+          0.186,
+          0.072
+        ],
+        [
+          0.143,
+          0.123
+        ],
+        [
+          0.121,
+          0.225
+        ],
+        [
+          0.109,
+          0.297
+        ],
+        [
+          0.068,
+          0.348
+        ],
+        [
+          0.019,
+          0.381
+        ],
+        [
+          0,
+          0.328
+        ],
+        [
+          0,
+          0.143
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "Bright cracked white impasto hood at upper left with a round pom-pom bump at its top-left corner, a scalloped brim framing the child's face and hair, and a flap draping down to the shoulder; the chalky paint is visibly chipped, exposing the tan ground."
+    }
+  ],
+  "viewport": {
+    "base_width": 1610,
+    "base_height": 977,
+    "aspect_ratio": "1610:977"
+  }
+}
