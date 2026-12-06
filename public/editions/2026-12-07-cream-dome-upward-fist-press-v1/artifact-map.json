@@ -1,0 +1,95 @@
+{
+  "artifact_map_id": "map-2026-12-07-cream-dome-upward-fist-press-v1",
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  },
+  "default_cluster_id": "enamel-dome-grey-plate-upward-fist",
+  "default_artifact_id": "hero-grey-olive-square-press-plate-pushed",
+  "artifacts": [
+    {
+      "id": "hero-grey-olive-square-press-plate-pushed",
+      "kind": "hero",
+      "label": "Grey-olive square press-plate pushed upward by fist knuckles",
+      "artifact_type": "pressed-surface-gesture",
+      "bounds": {
+        "x": 0.093,
+        "y": 0.436,
+        "w": 0.165,
+        "h": 0.223
+      },
+      "z_index": 10,
+      "polygon": [
+        [
+          0.096,
+          0.452
+        ],
+        [
+          0.111,
+          0.438
+        ],
+        [
+          0.242,
+          0.436
+        ],
+        [
+          0.256,
+          0.455
+        ],
+        [
+          0.257,
+          0.574
+        ],
+        [
+          0.256,
+          0.659
+        ],
+        [
+          0.245,
+          0.63
+        ],
+        [
+          0.215,
+          0.59
+        ],
+        [
+          0.17,
+          0.578
+        ],
+        [
+          0.125,
+          0.59
+        ],
+        [
+          0.1,
+          0.62
+        ],
+        [
+          0.093,
+          0.57
+        ],
+        [
+          0.093,
+          0.5
+        ]
+      ],
+      "cluster_id": "enamel-dome-grey-plate-upward-fist",
+      "mask_path": "/editions/2026-12-07-cream-dome-upward-fist-press-v1/assets/masks/hero-grey-olive-square-press-plate-pushed.svg",
+      "source_binding_ids": [
+        "binding-hero-grey-olive-square-press-plate-pushed"
+      ],
+      "geometry": {
+        "safe_hover_origin_px": [
+          293,
+          498
+        ],
+        "safe_stage_window_origin_px": [
+          316,
+          515
+        ],
+        "preferred_expansion_label": "right"
+      }
+    }
+  ]
+}

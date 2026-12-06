@@ -1,0 +1,115 @@
+{
+  "interpretation_id": "interp-2026-12-07-cream-dome-upward-fist-press-v1",
+  "edition_id": "2026-12-07-cream-dome-upward-fist-press-v1",
+  "plate_read_timestamp": "2026-12-06T11:20:07.193Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A worn cream-enameled dome-shaped wall fixture, likely an old hand dryer, is mounted on textured stucco, with a grey-olive square push-plate recessed near its lower left. A fist wearing a white watch band presses upward into the plate with its knuckles, while a weathered plywood board with four screw holes hangs on the wall to the right.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "deadpan comic strain, a quiet stubborn push against an indifferent soft mass",
+      "A worn cream-enameled dome-shaped wall fixture, likely an old hand dryer, is mounted on textured stucco, with a grey-olive square push-plate recessed near its lower left. A fist wearing a white watch band presses upward into the plate with its knuckles, while a weathered plywood board with four screw holes hangs on the wall to the right.",
+      "enamel-dome",
+      "upward-fist",
+      "grey-press-plate"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Grey-olive square press-plate pushed upward by fist knuckles"
+    ],
+    "dominant_surfaces": [
+      "wood",
+      "paint"
+    ],
+    "dominant_structures": [
+      "enamel-dome-grey-plate-upward-fist",
+      "Grey-olive square press-plate being punched upward by the knuckles of a fist",
+      "cream enamel dome housing with crazing and chips",
+      "grey-olive square push-plate",
+      "upward-pressing fist knuckles",
+      "textured stucco wall",
+      "weathered plywood panel with screw holes",
+      "white watch band on wrist"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: enamel-dome-grey-plate-upward-fist.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-grey-olive-square-press-plate-pushed",
+      "kind": "hero",
+      "type": "pressed-surface-gesture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.093,
+        "y": 0.436,
+        "w": 0.165,
+        "h": 0.223
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-grey-olive-square-press-plate-pushed-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.093,
+        "y": 0.436,
+        "w": 0.165,
+        "h": 0.223
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

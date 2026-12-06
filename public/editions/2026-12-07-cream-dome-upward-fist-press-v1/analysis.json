@@ -1,0 +1,89 @@
+{
+  "analysis_id": "analysis-2026-12-07-cream-dome-upward-fist-press-v1",
+  "edition_id": "2026-12-07-cream-dome-upward-fist-press-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A worn cream-enameled dome-shaped wall fixture, likely an old hand dryer, is mounted on textured stucco, with a grey-olive square push-plate recessed near its lower left. A fist wearing a white watch band presses upward into the plate with its knuckles, while a weathered plywood board with four screw holes hangs on the wall to the right.",
+  "usable_surfaces": [
+    "cream enamel dome housing with crazing and chips",
+    "grey-olive square push-plate",
+    "upward-pressing fist knuckles",
+    "textured stucco wall",
+    "weathered plywood panel with screw holes",
+    "white watch band on wrist"
+  ],
+  "detected_objects": [
+    {
+      "label": "Grey-olive square press-plate pushed upward by fist knuckles",
+      "artifact_type": "pressed-surface-gesture",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.093,
+        "y": 0.436,
+        "w": 0.165,
+        "h": 0.223
+      },
+      "polygon": [
+        [
+          0.096,
+          0.452
+        ],
+        [
+          0.111,
+          0.438
+        ],
+        [
+          0.242,
+          0.436
+        ],
+        [
+          0.256,
+          0.455
+        ],
+        [
+          0.257,
+          0.574
+        ],
+        [
+          0.256,
+          0.659
+        ],
+        [
+          0.245,
+          0.63
+        ],
+        [
+          0.215,
+          0.59
+        ],
+        [
+          0.17,
+          0.578
+        ],
+        [
+          0.125,
+          0.59
+        ],
+        [
+          0.1,
+          0.62
+        ],
+        [
+          0.093,
+          0.57
+        ],
+        [
+          0.093,
+          0.5
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "A rounded-corner, grey-olive square plate sits in a recessed well at the lower left of the cream housing. Its top and side edges are clearly visible, and its lower portion is overlapped by the knuckles of a fist pressing upward, matching the planned upward-hit gesture."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}

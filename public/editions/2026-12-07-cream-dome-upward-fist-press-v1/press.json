@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-06T11:20:07.193Z",
+  "go_live_at": "2026-12-07T09:00:00.000Z",
+  "source_key": "tweet:2120999406111449585",
+  "source_url": "https://x.com/proofofjake_/status/2120999406111449585",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@proofofjake_: when the handdryer so weak you have to hit the: A frontal flash photo of a scuffed, rounded cream hand dryer on a plywood backboard, its grey push-button being punched upward by a fist wearing a white watch band.; swollen rounded-box dome silhouette with stepped lower lip; square grey press-plate at the dome's lower left; lone fist rising from the bottom edge, knuckles against the plate; white strap band at the wrist\nSOURCE-ASPECT NOTE: measured source is portrait/vertical (768x1024); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nA soft cream world: one swollen rounded enamel dome hovers off-center left on a warm textured plaster field, its square grey-olive press-plate punched upward by a lone pale fist rising from the bottom edge, white band at the wrist. Frontal flash-lit close plate in a single-gesture pressure composition, the landscape crop squeezing the dome against the top edge while a tilted plywood rectangle drifts free to the right. Hard flash crown highlight, shallow shadow halo, hairline scuffs, faint pink stain seam, wide empty plaster.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through single-gesture pressure composition with an off-center mass and open negative field / frontal flash-lit close plate, landscape crop squeezing the dome against the top edge. fist entering from the bottom edge and driving knuckles into the grey pl…; plywood rectangle detached and tilting right as a second floating panel.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Grey-olive square press-plate being punched upward by the knuckles of a fist. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nhard frontal on-camera flash with a bright crown highlight on the dome, a shallow soft shadow halo beneath, and dull falloff into warm plaster; materials: yellowed glossy enamel; raw plywood veneer; textured cream plaster; matte grey-olive plastic; palette: cream-dominant with warm tan, a single grey-olive block and trace red-pink stains. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible logo, brand lettering or model numbers no restroom fixtures, sinks, tiles or mirrors",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 68610,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 20461,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 39468,
+      "ok": true
+    }
+  ],
+  "notes": []
+}
