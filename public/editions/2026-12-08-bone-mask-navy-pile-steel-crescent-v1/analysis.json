@@ -1,0 +1,112 @@
+{
+  "analysis_id": "analysis-2026-12-08-bone-mask-navy-pile-steel-crescent-v1",
+  "edition_id": "2026-12-08-bone-mask-navy-pile-steel-crescent-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A plush navy-furred creature in profile wears a cracked bone skull mask with glowing green eyes and smokes a lit cigarette. Rusted riveted armor and a leather buckled collar cover its shoulders, while a huge tarnished crescent scimitar with an ornate gold, gem-set guard sweeps across the right side against a plain grey backdrop.",
+  "usable_surfaces": [
+    "cracked bone skull mask",
+    "hollow snout bore",
+    "jagged fanged lower rim",
+    "glowing green eye slits",
+    "curling cigarette smoke",
+    "crescent scimitar blade",
+    "gold filigree guard with red gem",
+    "riveted rusted pauldron",
+    "leather collar with brass buckle"
+  ],
+  "detected_objects": [
+    {
+      "label": "Cracked bone skull mask with hollow snout bore and jagged lower rim",
+      "artifact_type": "carved-bone-mask-surface",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0,
+        "y": 0.125,
+        "w": 0.43,
+        "h": 0.502
+      },
+      "polygon": [
+        [
+          0.164,
+          0.125
+        ],
+        [
+          0.263,
+          0.149
+        ],
+        [
+          0.281,
+          0.213
+        ],
+        [
+          0.326,
+          0.319
+        ],
+        [
+          0.401,
+          0.383
+        ],
+        [
+          0.428,
+          0.446
+        ],
+        [
+          0.425,
+          0.531
+        ],
+        [
+          0.413,
+          0.574
+        ],
+        [
+          0.359,
+          0.553
+        ],
+        [
+          0.326,
+          0.627
+        ],
+        [
+          0.281,
+          0.499
+        ],
+        [
+          0.197,
+          0.521
+        ],
+        [
+          0.161,
+          0.499
+        ],
+        [
+          0.138,
+          0.457
+        ],
+        [
+          0.042,
+          0.446
+        ],
+        [
+          0,
+          0.351
+        ],
+        [
+          0,
+          0.255
+        ],
+        [
+          0.06,
+          0.191
+        ]
+      ],
+      "confidence": 0.93,
+      "visual_evidence": "Cream bone surface with dark branching cracks and pitting covers the head from the left edge to the snout tip. The open circular snout bore ends near x≈0.42, the eye sockets reveal glowing green eyes, and the lower edge breaks into jagged tooth-like points and fangs above the cigarette."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}

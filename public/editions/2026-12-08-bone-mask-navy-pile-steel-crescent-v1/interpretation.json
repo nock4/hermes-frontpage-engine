@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-12-08-bone-mask-navy-pile-steel-crescent-v1",
+  "edition_id": "2026-12-08-bone-mask-navy-pile-steel-crescent-v1",
+  "plate_read_timestamp": "2026-12-07T17:20:07.700Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A plush navy-furred creature in profile wears a cracked bone skull mask with glowing green eyes and smokes a lit cigarette. Rusted riveted armor and a leather buckled collar cover its shoulders, while a huge tarnished crescent scimitar with an ornate gold, gem-set guard sweeps across the right side against a plain grey backdrop.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "deadpan, smouldering, battle-weary tenderness",
+      "A plush navy-furred creature in profile wears a cracked bone skull mask with glowing green eyes and smokes a lit cigarette. Rusted riveted armor and a leather buckled collar cover its shoulders, while a huge tarnished crescent scimitar with an ornate gold, gem-set guard sweeps across the right side against a plain grey backdrop.",
+      "bone-skull-mask",
+      "navy-velvet-pile",
+      "steel-crescent-blade"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Cracked bone skull mask with hollow snout bore and jagged lower rim"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "bone-mask-navy-pile-steel-crescent",
+      "Cracked bone skull mask with hollow snout bore and jagged lower rim",
+      "cracked bone skull mask",
+      "hollow snout bore",
+      "jagged fanged lower rim",
+      "glowing green eye slits",
+      "curling cigarette smoke",
+      "crescent scimitar blade"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: bone-mask-navy-pile-steel-crescent.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-cracked-bone-skull-mask-with-hollow-",
+      "kind": "hero",
+      "type": "carved-bone-mask-surface",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.125,
+        "w": 0.43,
+        "h": 0.502
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-cracked-bone-skull-mask-with-hollow--surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.125,
+        "w": 0.43,
+        "h": 0.502
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

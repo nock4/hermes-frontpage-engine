@@ -1,0 +1,39 @@
+{
+  "built_at": "2026-12-07T17:20:07.700Z",
+  "go_live_at": "2026-12-08T09:00:00.000Z",
+  "source_key": "tweet:2121048985800712617",
+  "source_url": "https://x.com/1ketaminepatch/status/2121048985800712617",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@1ketaminepatch: GASOLINE GASOLINE GASOLINE GASOLINE GASOLINE GASOLINE GASOLINE GASOLINE GASOL...: A studio photo of a navy velvet plush creature wearing a cracked bone skull mask, steel pauldrons and leather straps, with a cigarette in its mouth and a gold-hilted curved dagger at its shoulder.; Source observation to recompose: bone skull mask with long snout, hollow nostril bore and jagged lower rim; Source observation to recompose: tall navy cone horns rising through the mask;…\nSOURCE-ASPECT NOTE: measured source is square (1207x1303); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nBone-mask sentinel on a pale void: low-angle studio portrait plate, off-center left-third bust facing vast empty space. A chalky cracked skull mask with a hollow snout bore and jagged lower rim caps a navy velvet-pile head with tall cone horns, and pale lime slit eyes glow through it. A single tarnished curved blade sweeps a giant crescent across the right two-thirds, its garnet-gold hilt low. One pitted steel dome floats at the bottom edge. A thin ember smoke thread drifts sideways. Soft overhead light, crisp glints.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through off-center bust with a sweeping crescent counterweight across open negative space / low-angle studio portrait plate, tight top crop, cut-out object on a pale void. masked head pushed to the left third with its snout aimed into empty spa…; giant curved blade arcing across the right two-thirds.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Cracked bone skull mask with hollow snout bore and jagged lower rim. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nsoft diffuse overhead studio light with crisp specular glints on steel and bone, and a faint ember glow at the mouth; materials: navy velvet plush pile; chalky cracked bone; pitted riveted steel; oiled black leather; palette: navy, bone-ivory, gunmetal and black, with sparks of garnet, gold and lime. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible text or repeated words anywhere no franchise logos or exact character replication",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 67362,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 17591,
+      "ok": false,
+      "error": "python exited 1: OpenAI image generation via Codex auth failed: Server disconnected without sending a response."
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 18538,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 35752,
+      "ok": true
+    }
+  ],
+  "notes": []
+}
