@@ -1,0 +1,114 @@
+{
+  "interpretation_id": "interp-2026-12-09-mouth-drifts-from-torn-gaze-v1",
+  "edition_id": "2026-12-09-mouth-drifts-from-torn-gaze-v1",
+  "plate_read_timestamp": "2026-12-08T11:20:03.551Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A monochrome collage portrait on off-white textured paper: a low-poly, dark-haired head with photoreal eyes sits upper left, cut just below the eyes by a ragged horizontal tear of grey triangular shards. Below the tear, a displaced, faceted lower-face fragment showing closed lips is shifted to the right, producing a split, doubled identity.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "quiet, estranged, uncanny self-doubt",
+      "A monochrome collage portrait on off-white textured paper: a low-poly, dark-haired head with photoreal eyes sits upper left, cut just below the eyes by a ragged horizontal tear of grey triangular shards. Below the tear, a displaced, faceted lower-face fragment showing closed lips is shifted to the right, producing a split, doubled identity.",
+      "split-face",
+      "glitch-seam",
+      "low-poly-hair"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "torn horizontal glitch seam of grey shards splitting the face"
+    ],
+    "dominant_surfaces": [
+      "paper"
+    ],
+    "dominant_structures": [
+      "porcelain-face-slab-glitch-seam-ink-bangs",
+      "torn horizontal glitch seam of grey shards splitting the face",
+      "torn grey shard band across mid-image",
+      "faceted dark hair mass",
+      "photoreal eyes beneath bangs",
+      "displaced lower-face fragment with lips",
+      "blank off-white paper field lower left",
+      "open paper field upper right"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: porcelain-face-slab-glitch-seam-ink-bangs.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-torn-horizontal-glitch-seam-of-grey-",
+      "kind": "hero",
+      "type": "glitch-tear-band",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.51,
+        "w": 1,
+        "h": 0.2
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-torn-horizontal-glitch-seam-of-grey--surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.51,
+        "w": 1,
+        "h": 0.2
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

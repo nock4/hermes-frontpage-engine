@@ -1,0 +1,93 @@
+{
+  "analysis_id": "analysis-2026-12-09-mouth-drifts-from-torn-gaze-v1",
+  "edition_id": "2026-12-09-mouth-drifts-from-torn-gaze-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A monochrome collage portrait on off-white textured paper: a low-poly, dark-haired head with photoreal eyes sits upper left, cut just below the eyes by a ragged horizontal tear of grey triangular shards. Below the tear, a displaced, faceted lower-face fragment showing closed lips is shifted to the right, producing a split, doubled identity.",
+  "usable_surfaces": [
+    "torn grey shard band across mid-image",
+    "faceted dark hair mass",
+    "photoreal eyes beneath bangs",
+    "displaced lower-face fragment with lips",
+    "blank off-white paper field lower left",
+    "open paper field upper right"
+  ],
+  "detected_objects": [
+    {
+      "label": "torn horizontal glitch seam of grey shards splitting the face",
+      "artifact_type": "glitch-tear-band",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0,
+        "y": 0.51,
+        "w": 1,
+        "h": 0.2
+      },
+      "polygon": [
+        [
+          0,
+          0.659
+        ],
+        [
+          0.114,
+          0.584
+        ],
+        [
+          0.147,
+          0.553
+        ],
+        [
+          0.419,
+          0.531
+        ],
+        [
+          0.616,
+          0.51
+        ],
+        [
+          0.807,
+          0.558
+        ],
+        [
+          1,
+          0.574
+        ],
+        [
+          1,
+          0.59
+        ],
+        [
+          0.897,
+          0.643
+        ],
+        [
+          0.778,
+          0.68
+        ],
+        [
+          0.598,
+          0.696
+        ],
+        [
+          0.455,
+          0.707
+        ],
+        [
+          0.239,
+          0.675
+        ],
+        [
+          0,
+          0.68
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "A continuous horizontal band of layered grey triangular shards with torn, fibrous white paper edges runs from the left edge to the right edge directly below the eyes. It replaces the nose and cheek region and separates the upper face from the right-shifted lower-face fragment. The band is thickest at center and tapers to thin slivers at both ends."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}

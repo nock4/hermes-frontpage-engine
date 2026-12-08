@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-08T11:20:03.551Z",
+  "go_live_at": "2026-12-09T09:00:00.000Z",
+  "source_key": "tweet:2120526460180185302",
+  "source_url": "https://x.com/manta_timing/status/2120526460180185302",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@manta_timing: who r u who am i: A grayscale low-poly digital portrait of a short-haired figure whose face is doubled and torn by a horizontal glitch band, set on an off-white scanned-paper ground.; Source observation to recompose: blunt black bangs over dark almond eyes; Source observation to recompose: angular polygonal hair silhouette clipped against white; Source observation to recompose: horizontal torn glitch seam splitting the face;…\nSOURCE-ASPECT NOTE: measured source is square (1024x1024); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nMonochrome faceted-render world: two pale porcelain face slabs drift apart across a wide chalk-white field, one holding dark almond eyes beneath blunt ink-black bangs with an angular low-poly hair silhouette, the other a lone soft grey mouth. Between them stretches a torn horizontal glitch seam of smeared grey shards. Offset split diptych, frontal flat studio plate, heavy left mass, open right negative space. Diffuse softbox light, airbrushed gradients, faint scanned-paper grain. Ink black, porcelain grey, dove grey. Quiet, estranged.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through offset split diptych with a bridging tear / frontal flat studio plate, orthographic calm, heavy left mass against open right field. face divided into two horizontally separated porcelain slabs; wide torn glitch seam stretched across the gap.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: torn horizontal glitch seam of grey shards splitting the face. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\ndiffuse frontal softbox light with gentle airbrush falloff and no hard cast shadows; materials: airbrushed porcelain skin; faceted ink-black polygon hair; torn grey mesh shards; chalk scanned paper; palette: ink black, porcelain grey, chalk white, dove-grey mid-tones. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no full intact single portrait restaging no color beyond black, white and grey",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 60090,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 21160,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 35882,
+      "ok": true
+    }
+  ],
+  "notes": []
+}
