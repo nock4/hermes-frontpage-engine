@@ -1,0 +1,115 @@
+{
+  "interpretation_id": "interp-2026-12-10-silver-foil-slab-rainbow-streak-v1",
+  "edition_id": "2026-12-10-silver-foil-slab-rainbow-streak-v1",
+  "plate_read_timestamp": "2026-12-09T11:20:07.067Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "Three foil-wrapped boxes in silver holographic, gold, and navy sit along the top of a rumpled white cloth, each embossed with monument, mountain, and floral line art. A bright rainbow prism streak slices vertically down the silver pack, then arcs diagonally across the gold and navy packs. A folded North Korean flag, a pink peony, and scattered red maple leaves frame the lower composition.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "hushed, contraband-bright, quietly ceremonial",
+      "Three foil-wrapped boxes in silver holographic, gold, and navy sit along the top of a rumpled white cloth, each embossed with monument, mountain, and floral line art. A bright rainbow prism streak slices vertically down the silver pack, then arcs diagonally across the gold and navy packs. A folded North Korean flag, a pink peony, and scattered red maple leaves frame the lower composition.",
+      "holographic-foil",
+      "prism-streak",
+      "upright-slabs"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Vertical rainbow prism streak down the silver holographic foil pack"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "paint"
+    ],
+    "dominant_structures": [
+      "foil-slab-prism-streak-linen-drift",
+      "Vertical rainbow prism streak slicing down the silver holographic foil face",
+      "vertical rainbow streak on silver foil face",
+      "diagonal rainbow band across gold pack",
+      "embossed tower and sunburst on silver pack",
+      "gold mountain and building engraving",
+      "pink peony bloom",
+      "red maple leaves on white cloth"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: foil-slab-prism-streak-linen-drift.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-vertical-rainbow-prism-streak-down-t",
+      "kind": "hero",
+      "type": "holographic-glare-streak",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.205,
+        "y": 0,
+        "w": 0.125,
+        "h": 0.585
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-vertical-rainbow-prism-streak-down-t-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.205,
+        "y": 0,
+        "w": 0.125,
+        "h": 0.585
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

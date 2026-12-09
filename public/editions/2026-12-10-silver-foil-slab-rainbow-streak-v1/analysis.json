@@ -1,0 +1,94 @@
+{
+  "analysis_id": "analysis-2026-12-10-silver-foil-slab-rainbow-streak-v1",
+  "edition_id": "2026-12-10-silver-foil-slab-rainbow-streak-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "Three foil-wrapped boxes in silver holographic, gold, and navy sit along the top of a rumpled white cloth, each embossed with monument, mountain, and floral line art. A bright rainbow prism streak slices vertically down the silver pack, then arcs diagonally across the gold and navy packs. A folded North Korean flag, a pink peony, and scattered red maple leaves frame the lower composition.",
+  "usable_surfaces": [
+    "vertical rainbow streak on silver foil face",
+    "diagonal rainbow band across gold pack",
+    "embossed tower and sunburst on silver pack",
+    "gold mountain and building engraving",
+    "pink peony bloom",
+    "red maple leaves on white cloth",
+    "folded flag edge at left"
+  ],
+  "detected_objects": [
+    {
+      "label": "Vertical rainbow prism streak down the silver holographic foil pack",
+      "artifact_type": "holographic-glare-streak",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.205,
+        "y": 0,
+        "w": 0.125,
+        "h": 0.585
+      },
+      "polygon": [
+        [
+          0.208,
+          0
+        ],
+        [
+          0.29,
+          0
+        ],
+        [
+          0.298,
+          0.1
+        ],
+        [
+          0.305,
+          0.22
+        ],
+        [
+          0.312,
+          0.34
+        ],
+        [
+          0.318,
+          0.45
+        ],
+        [
+          0.326,
+          0.56
+        ],
+        [
+          0.3,
+          0.585
+        ],
+        [
+          0.275,
+          0.575
+        ],
+        [
+          0.258,
+          0.49
+        ],
+        [
+          0.248,
+          0.37
+        ],
+        [
+          0.238,
+          0.24
+        ],
+        [
+          0.226,
+          0.12
+        ],
+        [
+          0.212,
+          0.05
+        ]
+      ],
+      "confidence": 0.86,
+      "visual_evidence": "A saturated red-to-violet spectral band runs top-to-bottom across the silver holographic foil face, passing over the embossed tower and peony and fading near the lower edge of the pack. The streak then continues as a diagonal arc across the gold pack, which is excluded here."
+    }
+  ],
+  "viewport": {
+    "base_width": 1586,
+    "base_height": 992,
+    "aspect_ratio": "1586:992"
+  }
+}

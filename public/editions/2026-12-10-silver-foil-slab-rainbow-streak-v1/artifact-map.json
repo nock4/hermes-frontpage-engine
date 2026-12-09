@@ -1,0 +1,99 @@
+{
+  "artifact_map_id": "map-2026-12-10-silver-foil-slab-rainbow-streak-v1",
+  "viewport": {
+    "base_width": 1586,
+    "base_height": 992,
+    "aspect_ratio": "1586:992"
+  },
+  "default_cluster_id": "foil-slab-prism-streak-linen-drift",
+  "default_artifact_id": "hero-vertical-rainbow-prism-streak-down-t",
+  "artifacts": [
+    {
+      "id": "hero-vertical-rainbow-prism-streak-down-t",
+      "kind": "hero",
+      "label": "Vertical rainbow prism streak down the silver holographic foil pack",
+      "artifact_type": "holographic-glare-streak",
+      "bounds": {
+        "x": 0.205,
+        "y": 0,
+        "w": 0.125,
+        "h": 0.585
+      },
+      "z_index": 10,
+      "polygon": [
+        [
+          0.208,
+          0
+        ],
+        [
+          0.29,
+          0
+        ],
+        [
+          0.298,
+          0.1
+        ],
+        [
+          0.305,
+          0.22
+        ],
+        [
+          0.312,
+          0.34
+        ],
+        [
+          0.318,
+          0.45
+        ],
+        [
+          0.326,
+          0.56
+        ],
+        [
+          0.3,
+          0.585
+        ],
+        [
+          0.275,
+          0.575
+        ],
+        [
+          0.258,
+          0.49
+        ],
+        [
+          0.248,
+          0.37
+        ],
+        [
+          0.238,
+          0.24
+        ],
+        [
+          0.226,
+          0.12
+        ],
+        [
+          0.212,
+          0.05
+        ]
+      ],
+      "cluster_id": "foil-slab-prism-streak-linen-drift",
+      "mask_path": "/editions/2026-12-10-silver-foil-slab-rainbow-streak-v1/assets/masks/hero-vertical-rainbow-prism-streak-down-t.svg",
+      "source_binding_ids": [
+        "binding-hero-vertical-rainbow-prism-streak-down-t"
+      ],
+      "geometry": {
+        "safe_hover_origin_px": [
+          424,
+          244
+        ],
+        "safe_stage_window_origin_px": [
+          440,
+          290
+        ],
+        "preferred_expansion_label": "right"
+      }
+    }
+  ]
+}

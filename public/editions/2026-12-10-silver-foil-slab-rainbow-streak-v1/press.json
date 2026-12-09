@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-09T11:20:07.067Z",
+  "go_live_at": "2026-12-10T09:00:00.000Z",
+  "source_key": "tweet:2120570454247411831",
+  "source_url": "https://x.com/keanunazari/status/2120570454247411831",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@KeanuNazari: I bought every North Korean cigarette brand I could find in the border town o...: An overhead flat-lay of eleven sealed North Korean cigarette packs arranged in a loose grid on a rumpled white bedsheet, several flaring with holographic rainbow streaks.; Source observation to recompose: tall upright rectangular slab silhouettes with a horizontal lid seam; Source observation to recompose: vertical rainbow prism streak slicing down a silver foil face;…\nSOURCE-ASPECT NOTE: measured source is portrait/vertical (1536x2048); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nTop-down flat-lay plate: three tall foil slabs, silver, gold and matte black, lean in a staggered diagonal procession across a vast creased white cotton field, upper edge cropping them. One razor rainbow prism streak slices continuously down the silver foil face and leaps across the joined slabs. A red flag sliver, maple flecks and a pink peony bloom drift loose into open cloth. Flat overhead flash, cellophane sheen, soft grey fold shadows. Illegible emblem marks only, no text.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through staggered diagonal slab procession against wide open fabric field / top-down flat-lay plate, orthographic and evenly lit, slabs cropped by the upper edge. one continuous rainbow prism streak crossing several fused foil slabs; emblem fragments drifting into broad creased-white negative space.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Vertical rainbow prism streak slicing down the silver holographic foil face. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nFlat overhead flash raking across the foil to ignite one sharp vertical rainbow prism band, with soft grey shadows pooling in the cloth folds; materials: silver holographic foil; brushed gold foil; matte black card; pearl-iridescent paper; palette: silver and gold metallics, matte black and navy, pearl and cream, punctuated by red, pink and spectral rainbow. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible Korean or English lettering, health warnings or milligram numbers no realistic cigarette packs, cigarettes, smoke or ashtrays",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 62146,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 27325,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 31381,
+      "ok": true
+    }
+  ],
+  "notes": []
+}
