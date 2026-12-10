@@ -1,0 +1,99 @@
+{
+  "artifact_map_id": "map-2026-12-11-starburst-mane-pixel-torrent-v1",
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  },
+  "default_cluster_id": "magenta-starburst-mane-pixel-torrent-lattice-tail",
+  "default_artifact_id": "hero-magenta-spiky-starburst-mane-cropped",
+  "artifacts": [
+    {
+      "id": "hero-magenta-spiky-starburst-mane-cropped",
+      "kind": "hero",
+      "label": "magenta spiky starburst mane cropped at right edge",
+      "artifact_type": "watercolor-silhouette-burst",
+      "bounds": {
+        "x": 0.508,
+        "y": 0,
+        "w": 0.492,
+        "h": 0.996
+      },
+      "z_index": 10,
+      "polygon": [
+        [
+          0.615,
+          0.049
+        ],
+        [
+          0.798,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.879
+        ],
+        [
+          0.768,
+          0.996
+        ],
+        [
+          0.612,
+          0.972
+        ],
+        [
+          0.625,
+          0.859
+        ],
+        [
+          0.514,
+          0.762
+        ],
+        [
+          0.605,
+          0.674
+        ],
+        [
+          0.508,
+          0.552
+        ],
+        [
+          0.586,
+          0.459
+        ],
+        [
+          0.566,
+          0.308
+        ],
+        [
+          0.651,
+          0.244
+        ],
+        [
+          0.658,
+          0.127
+        ]
+      ],
+      "cluster_id": "magenta-starburst-mane-pixel-torrent-lattice-tail",
+      "mask_path": "/editions/2026-12-11-starburst-mane-pixel-torrent-v1/assets/masks/hero-magenta-spiky-starburst-mane-cropped.svg",
+      "source_binding_ids": [
+        "binding-hero-magenta-spiky-starburst-mane-cropped"
+      ],
+      "geometry": {
+        "safe_hover_origin_px": [
+          1158,
+          428
+        ],
+        "safe_stage_window_origin_px": [
+          1219,
+          510
+        ],
+        "preferred_expansion_label": "left"
+      }
+    }
+  ]
+}

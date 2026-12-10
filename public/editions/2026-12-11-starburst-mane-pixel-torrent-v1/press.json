@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-10T11:20:06.960Z",
+  "go_live_at": "2026-12-11T09:00:00.000Z",
+  "source_key": "tweet:2120585825016746302",
+  "source_url": "https://x.com/matto__matto/status/2120585825016746302",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@matto__matto: 111k by @CreamyDreamy and @bis__cut (and friends) is a smart and good fine ar...: A watercolor chibi creature with a blue argyle-patterned body, magenta spiky starburst mane, huge glossy eyes and a nose bandage, clutching a small dark device with a dangling fish charm, floating over a white field of glowing pixel-dot sprites.; Source observation to recompose: magenta spiky starburst mane silhouette; Source observation to recompose: oversized navy eyes with bubbly white glints;…\nSOURCE-ASPECT NOTE: measured source is square (1024x1024); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nWatercolor-on-paper world, flat overhead scan, wide landscape. Diagonal flood archetype: a torrent of tiny haloed pixel specks in red, green, blue and violet pours from upper left, thinning into bare white paper. At the right edge, a hard-cropped magenta spiky starburst mane bursts in granulated wash, framing one huge glossy navy eye with bubbly glints and a cream bandage. A detached sky-blue tail curl with lime-navy lattice stitching drifts low left in the stream. A tiny pale fish charm dangles alone in center negative space. Bright shadowless light.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through diagonal flood with edge-cropped figure fragment and open-paper counterweight / flat overhead scan of painted paper, tight right-edge crop, wide landscape spread. diagonal torrent of haloed pixel specks breaking the grid; magenta starburst mane and one glossy eye cropped hard at right edge.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: magenta spiky starburst mane cropped at right edge. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nflat bright scanned-paper daylight, no cast shadows, small digital halos glowing around each pixel speck; materials: granulated magenta watercolor wash; sky-blue wash with pixel cross-stitch lattice; cold-press white paper tooth; fine ink contour line; palette: white paper ground, magenta and sky-blue watercolor, lime-navy lattice accents, red-green-blue-violet pixel glints. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no full intact character portrait centered no handheld device or bunny sticker rendered as a literal prop",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 64082,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 22881,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 33813,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,95 @@
+{
+  "analysis_id": "analysis-2026-12-11-starburst-mane-pixel-torrent-v1",
+  "edition_id": "2026-12-11-starburst-mane-pixel-torrent-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A hand-painted watercolor creature with a magenta spiky starburst mane, blue argyle face, huge glossy indigo eye and a bandage peeks in from the right edge. A stream of glowing pixel-checker sparkles pours diagonally from the upper left toward it, past a floating fish phone-charm and a curled blue plaid tail tuft at lower left.",
+  "usable_surfaces": [
+    "magenta spiky watercolor mane",
+    "blue argyle face and body",
+    "large glossy indigo eye",
+    "beige bandage on cheek",
+    "floating fish phone charm",
+    "curled blue plaid tail tuft",
+    "pixel sparkle stream",
+    "blank textured paper field"
+  ],
+  "detected_objects": [
+    {
+      "label": "magenta spiky starburst mane cropped at right edge",
+      "artifact_type": "watercolor-silhouette-burst",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.508,
+        "y": 0,
+        "w": 0.492,
+        "h": 0.996
+      },
+      "polygon": [
+        [
+          0.615,
+          0.049
+        ],
+        [
+          0.798,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0.879
+        ],
+        [
+          0.768,
+          0.996
+        ],
+        [
+          0.612,
+          0.972
+        ],
+        [
+          0.625,
+          0.859
+        ],
+        [
+          0.514,
+          0.762
+        ],
+        [
+          0.605,
+          0.674
+        ],
+        [
+          0.508,
+          0.552
+        ],
+        [
+          0.586,
+          0.459
+        ],
+        [
+          0.566,
+          0.308
+        ],
+        [
+          0.651,
+          0.244
+        ],
+        [
+          0.658,
+          0.127
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "Large hot-pink watercolor shape with jagged radiating spike tips extending left to about mid-image. It shows granulated pigment and darker painted edges, surrounds the blue argyle face, and is cut off by the top and right image edges."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

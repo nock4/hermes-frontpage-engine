@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-12-11-starburst-mane-pixel-torrent-v1",
+  "edition_id": "2026-12-11-starburst-mane-pixel-torrent-v1",
+  "plate_read_timestamp": "2026-12-10T11:20:06.960Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A hand-painted watercolor creature with a magenta spiky starburst mane, blue argyle face, huge glossy indigo eye and a bandage peeks in from the right edge. A stream of glowing pixel-checker sparkles pours diagonally from the upper left toward it, past a floating fish phone-charm and a curled blue plaid tail tuft at lower left.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "tender, overwhelmed sweetness swept along by a flood of tiny glowing tokens",
+      "A hand-painted watercolor creature with a magenta spiky starburst mane, blue argyle face, huge glossy indigo eye and a bandage peeks in from the right edge. A stream of glowing pixel-checker sparkles pours diagonally from the upper left toward it, past a floating fish phone-charm and a curled blue plaid tail tuft at lower left.",
+      "magenta-starburst",
+      "pixel-torrent",
+      "argyle-lattice"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "magenta spiky starburst mane cropped at right edge"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "water",
+      "paint"
+    ],
+    "dominant_structures": [
+      "magenta-starburst-mane-pixel-torrent-lattice-tail",
+      "magenta spiky starburst mane cropped at right edge",
+      "magenta spiky watercolor mane",
+      "blue argyle face and body",
+      "large glossy indigo eye",
+      "beige bandage on cheek",
+      "floating fish phone charm",
+      "curled blue plaid tail tuft"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: magenta-starburst-mane-pixel-torrent-lattice-tail.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-magenta-spiky-starburst-mane-cropped",
+      "kind": "hero",
+      "type": "watercolor-silhouette-burst",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.508,
+        "y": 0,
+        "w": 0.492,
+        "h": 0.996
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-magenta-spiky-starburst-mane-cropped-surface",
+      "surface_type": "water",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.508,
+        "y": 0,
+        "w": 0.492,
+        "h": 0.996
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
