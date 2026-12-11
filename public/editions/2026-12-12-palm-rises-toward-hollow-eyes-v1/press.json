@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-11T11:20:05.283Z",
+  "go_live_at": "2026-12-12T09:00:00.000Z",
+  "source_key": "tweet:2120044192055390509",
+  "source_url": "https://x.com/m_m_____m____mm/status/2120044192055390509",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@m_m_____m____mm: Apartment Traveler part of 111k 11/11: A first-person game screenshot in which a bare raised palm reaches toward a vast white wall bearing two hollow rainbow-rimmed eye loops above a jagged white peak, all dissolving into mottled psychedelic mosaic under a translucent curling film.; two giant hollow oval eye loops ringed in rainbow fringe with blue inner edges; bare forearm raised with open palm reaching toward the eyes from below; jagged white peak shape rising beneath the eyes;…\nSOURCE-ASPECT NOTE: measured source is square (932x1006); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nA chalk-white plaster wall breathing with thermal-bleed color: two vast hollow eye loops, rimmed red-orange outside and cobalt inside, drift apart in a frontal split-gaze confrontation across a wide plate. Low first-person handheld frame, slight upward tilt; one bare forearm rises from the lower left, palm open toward the white gap between the eyes. Mottled rainbow mosaic crumbles downward into white space, a faint maze lattice ghosted under translucent curling film, one small black-white moire eddy. Soft diffuse daylight, corner grain, hypnotic and tender.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through split-gaze frontal confrontation with a diagonal reaching gesture / low first-person handheld frame tilted slightly upward, wide landscape plate, flat frontal wall. eye loops pulled apart across the upper field with a wide white gap betw…; single open palm rising from the lower left into that gap.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: twin hollow eye loops ringed in red-orange fringe with cobalt inner rims. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nSoft diffuse flat daylight with no hard shadows; color seems to glow from within the wall's fringes, while the corners fall into grain.; materials: chalky matte whitewash plaster; thermal-bleed pigment halos; translucent curling vellum film; fine colored static grain; palette: chalk white dominant, red-orange-yellow heat fringe, cobalt inner rims, scattered green and violet flecks. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible text, numbers, minimap labels or on-screen prompts no beverage can, brand logo or held object",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 76613,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 19556,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 40303,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-12-12-palm-rises-toward-hollow-eyes-v1",
+  "edition_id": "2026-12-12-palm-rises-toward-hollow-eyes-v1",
+  "plate_read_timestamp": "2026-12-11T11:20:05.283Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A huge textured white wall bears two hollow oval eye loops ringed in rainbow fringe, red-orange outside and cobalt inside, giving an uncanny face-like gaze. A human arm reaches from the lower left toward the blank central plaster, above jagged white sculpted ridges and dripping pastel streaks. Iridescent gauze veils drift across the top-left and lower-right corners.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "hypnotic, uncanny and tender, a quiet reach toward a vast gaze",
+      "A huge textured white wall bears two hollow oval eye loops ringed in rainbow fringe, red-orange outside and cobalt inside, giving an uncanny face-like gaze. A human arm reaches from the lower left toward the blank central plaster, above jagged white sculpted ridges and dripping pastel streaks. Iridescent gauze veils drift across the top-left and lower-right corners.",
+      "hollow-eye-loops",
+      "raised-open-palm",
+      "thermal-fringe"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Right hollow eye loop with red-orange fringe and cobalt inner rim"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "hollow-eye-loops-chalk-wall-raised-palm",
+      "twin hollow eye loops ringed in red-orange fringe with cobalt inner rims",
+      "hollow white eye voids",
+      "cobalt inner eye rims",
+      "red-orange outer fringe bands",
+      "crackled white central plaster",
+      "jagged white ridge line",
+      "pastel drip field"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: hollow-eye-loops-chalk-wall-raised-palm.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-right-hollow-eye-loop-with-red-orang",
+      "kind": "hero",
+      "type": "fringed-aperture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.625,
+        "y": 0.074,
+        "w": 0.368,
+        "h": 0.43
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-right-hollow-eye-loop-with-red-orang-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.625,
+        "y": 0.074,
+        "w": 0.368,
+        "h": 0.43
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
