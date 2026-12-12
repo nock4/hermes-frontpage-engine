@@ -1,0 +1,117 @@
+{
+  "interpretation_id": "interp-2026-12-13-oxblood-spectacle-horizon-teal-flake-v1",
+  "edition_id": "2026-12-13-oxblood-spectacle-horizon-teal-flake-v1",
+  "plate_read_timestamp": "2026-12-12T11:20:05.296Z",
+  "scene_ontology": {
+    "primary": "optical-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A weathered teal wall with peeling paint, orange and purple underlayers, and a crusty white plaster band hosts a hyper-detailed painted portrait of an older bearded man in oxblood glasses on the right. A glitched, pixel-smeared crimson echo of his face drifts on the left, and a single oxblood spectacle bar extends from his glasses straight across the full width of the plate.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "weathered, uncanny, quietly watchful decay",
+      "A weathered teal wall with peeling paint, orange and purple underlayers, and a crusty white plaster band hosts a hyper-detailed painted portrait of an older bearded man in oxblood glasses on the right. A glitched, pixel-smeared crimson echo of his face drifts on the left, and a single oxblood spectacle bar extends from his glasses straight across the full width of the plate.",
+      "oxblood-horizon-bar",
+      "flaking-teal-enamel",
+      "split-portrait"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Oxblood spectacle bar spanning full width, joined to the visible glasses lens"
+    ],
+    "dominant_surfaces": [
+      "glass",
+      "paint"
+    ],
+    "dominant_structures": [
+      "teal-enamel-flake-oxblood-spectacle-horizon-split-beard",
+      "Oxblood spectacle bar stretched edge to edge across the teal field",
+      "edge-to-edge oxblood spectacle bar",
+      "glasses lens over the right-side eye",
+      "peeling teal paint field",
+      "pixelated crimson glitch echo face",
+      "white flaking plaster lower band",
+      "orange underlayer patches top-left"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "optical-native",
+    "recommended_behaviors": [
+      "lens-inspection",
+      "projection-reveal",
+      "ghost-reflection"
+    ],
+    "rejected_behaviors": [
+      "cabinet-drawer-behavior"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: teal-enamel-flake-oxblood-spectacle-horizon-split-beard.",
+      "Artifact vocabulary suggests optical-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-oxblood-spectacle-bar-spanning-full-",
+      "kind": "hero",
+      "type": "painted-horizontal-stroke",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.278,
+        "w": 1,
+        "h": 0.184
+      },
+      "supports": [
+        "ghost-reflection-treatment",
+        "lens-inspection"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-oxblood-spectacle-bar-spanning-full--surface",
+      "surface_type": "glass",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.278,
+        "w": 1,
+        "h": 0.184
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "ghost-reflection-treatment",
+        "lens-inspection"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "ghost-reflection-treatment"
+    ],
+    "secondary": [
+      "lens-inspection",
+      "light-path-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "lens-inspection"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

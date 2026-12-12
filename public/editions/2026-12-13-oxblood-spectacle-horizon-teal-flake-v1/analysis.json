@@ -1,0 +1,107 @@
+{
+  "analysis_id": "analysis-2026-12-13-oxblood-spectacle-horizon-teal-flake-v1",
+  "edition_id": "2026-12-13-oxblood-spectacle-horizon-teal-flake-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A weathered teal wall with peeling paint, orange and purple underlayers, and a crusty white plaster band hosts a hyper-detailed painted portrait of an older bearded man in oxblood glasses on the right. A glitched, pixel-smeared crimson echo of his face drifts on the left, and a single oxblood spectacle bar extends from his glasses straight across the full width of the plate.",
+  "usable_surfaces": [
+    "edge-to-edge oxblood spectacle bar",
+    "glasses lens over the right-side eye",
+    "peeling teal paint field",
+    "pixelated crimson glitch echo face",
+    "white flaking plaster lower band",
+    "orange underlayer patches top-left",
+    "purple wash top-center",
+    "gray beard and mustache mass"
+  ],
+  "detected_objects": [
+    {
+      "label": "Oxblood spectacle bar spanning full width, joined to the visible glasses lens",
+      "artifact_type": "painted-horizontal-stroke",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0,
+        "y": 0.278,
+        "w": 1,
+        "h": 0.184
+      },
+      "polygon": [
+        [
+          0,
+          0.326
+        ],
+        [
+          0.4,
+          0.325
+        ],
+        [
+          0.665,
+          0.322
+        ],
+        [
+          0.69,
+          0.283
+        ],
+        [
+          0.78,
+          0.278
+        ],
+        [
+          0.87,
+          0.29
+        ],
+        [
+          0.885,
+          0.325
+        ],
+        [
+          1,
+          0.326
+        ],
+        [
+          1,
+          0.364
+        ],
+        [
+          0.89,
+          0.366
+        ],
+        [
+          0.875,
+          0.42
+        ],
+        [
+          0.84,
+          0.458
+        ],
+        [
+          0.73,
+          0.462
+        ],
+        [
+          0.7,
+          0.44
+        ],
+        [
+          0.685,
+          0.37
+        ],
+        [
+          0.4,
+          0.366
+        ],
+        [
+          0,
+          0.37
+        ]
+      ],
+      "confidence": 0.93,
+      "visual_evidence": "A glossy, chipped oxblood horizontal stroke runs unbroken from the left image edge to the right edge at roughly one-third height. It merges seamlessly with the burgundy rectangular frame around the man's visible eye, confirming it is the glasses frame overshooting as a paint stroke across the teal field."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

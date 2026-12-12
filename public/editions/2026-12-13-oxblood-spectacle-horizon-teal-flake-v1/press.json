@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-12T11:20:05.296Z",
+  "go_live_at": "2026-12-13T09:00:00.000Z",
+  "source_key": "tweet:2119807368980472012",
+  "source_url": "https://x.com/bis__cut/status/2119807368980472012",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@bis__cut: With the idea of 111k it's hard to fathom making 111,111 interesting and uniq...: A glitched, flaking painted portrait of a grey-bearded man in glasses dissolving into a chipped turquoise wall, with white stippled peel-crust across the lower third.; Source observation to recompose: long horizontal oxblood spectacle bar slicing the eye line beyond the face; Source observation to recompose: single sharp dark wet eye on the right side of the face;…\nSOURCE-ASPECT NOTE: measured source is square (932x1006); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nFlaking turquoise enamel field in a split-portrait drift composition, flat frontal wide plate under slightly raking daylight. A grey-bearded face torn into two weathered islands: left smeared maroon and blush, right silvered wiry beard holding one dark wet eye, open teal between them. One long oxblood spectacle bar runs edge to edge as a horizon, slicing both islands. White stippled peel-crust forms a jagged coastline along the lower third; vermilion flecks scatter upper left, a violet blot bleeds at the top edge. Datamoshed smear, chipped edges.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through split-portrait drift across a horizon stroke / flat frontal wide plate, painted surface filling the frame edge to edge. oxblood spectacle bar extended as a full-width horizon through two face…; white stippled peel-crust laid as a jagged coastline across the lower th….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Oxblood spectacle bar stretched edge to edge across the teal field. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nflat frontal daylight with a slight raking angle that lifts flake edges and catches wet sheen in the single eye; materials: chipped turquoise enamel paint; oxblood paint smear; silver striated beard texture; white stippled peeling plaster crust; palette: dominant turquoise with oxblood-maroon accents, silver-white highlights, vermilion and violet flecks. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no intact realistic full portrait or centered bust no legible scrawl, lettering or signature in the forehead marks",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 64683,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 31960,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 37258,
+      "ok": true
+    }
+  ],
+  "notes": []
+}
