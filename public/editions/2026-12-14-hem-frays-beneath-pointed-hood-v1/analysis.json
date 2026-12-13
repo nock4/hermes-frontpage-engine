@@ -1,0 +1,101 @@
+{
+  "analysis_id": "analysis-2026-12-14-hem-frays-beneath-pointed-hood-v1",
+  "edition_id": "2026-12-14-hem-frays-beneath-pointed-hood-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A shy, bandaged lavender chibi creature peeks over the edge of an enormous tattered pink-and-charcoal watercolor cloak that rises into three pointed peaks. Two glossy oval bubbles float between the peaks, and a purple tail tipped with a pink cross curls up on the right. The cloak's ragged, holed, bat-scalloped hem sweeps across the lower third of the paper.",
+  "usable_surfaces": [
+    "scalloped torn cloak hem across lower third",
+    "three pointed tattered cloak peaks",
+    "floating glossy oval bubbles",
+    "cross-tipped curling tail",
+    "bandaged peeking face under hood",
+    "blank textured paper margins"
+  ],
+  "detected_objects": [
+    {
+      "label": "Ragged bat-scalloped cloak hem with holes across lower third",
+      "artifact_type": "torn-edge",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.039,
+        "y": 0.664,
+        "w": 0.912,
+        "h": 0.313
+      },
+      "polygon": [
+        [
+          0.039,
+          0.703
+        ],
+        [
+          0.065,
+          0.977
+        ],
+        [
+          0.156,
+          0.84
+        ],
+        [
+          0.208,
+          0.938
+        ],
+        [
+          0.293,
+          0.859
+        ],
+        [
+          0.384,
+          0.938
+        ],
+        [
+          0.495,
+          0.859
+        ],
+        [
+          0.625,
+          0.938
+        ],
+        [
+          0.716,
+          0.859
+        ],
+        [
+          0.775,
+          0.938
+        ],
+        [
+          0.951,
+          0.918
+        ],
+        [
+          0.846,
+          0.742
+        ],
+        [
+          0.749,
+          0.674
+        ],
+        [
+          0.521,
+          0.664
+        ],
+        [
+          0.293,
+          0.684
+        ],
+        [
+          0.13,
+          0.693
+        ]
+      ],
+      "confidence": 0.86,
+      "visual_evidence": "The planned feature is visible. A continuous pink-and-charcoal cloak edge spans nearly the full width below the creature's paws. It breaks into repeated downward bat-wing scallops with jagged dripping fringe tips and punched holes, ending in long points at the far left and far right."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

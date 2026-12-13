@@ -1,0 +1,120 @@
+{
+  "interpretation_id": "interp-2026-12-14-hem-frays-beneath-pointed-hood-v1",
+  "edition_id": "2026-12-14-hem-frays-beneath-pointed-hood-v1",
+  "plate_read_timestamp": "2026-12-13T11:20:06.349Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "optical-native",
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A shy, bandaged lavender chibi creature peeks over the edge of an enormous tattered pink-and-charcoal watercolor cloak that rises into three pointed peaks. Two glossy oval bubbles float between the peaks, and a purple tail tipped with a pink cross curls up on the right. The cloak's ragged, holed, bat-scalloped hem sweeps across the lower third of the paper.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "tender, eerie, quietly mischievous",
+      "A shy, bandaged lavender chibi creature peeks over the edge of an enormous tattered pink-and-charcoal watercolor cloak that rises into three pointed peaks. Two glossy oval bubbles float between the peaks, and a purple tail tipped with a pink cross curls up on the right. The cloak's ragged, holed, bat-scalloped hem sweeps across the lower third of the paper.",
+      "triangular-peaks",
+      "glass-ovals",
+      "tattered-hem"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Ragged bat-scalloped cloak hem with holes across lower third"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "glass",
+      "water",
+      "paint"
+    ],
+    "dominant_structures": [
+      "mottled-rose-soot-peaks-glass-oval-tattered-hem",
+      "Ragged bat-scalloped cloak hem tearing across the lower third",
+      "scalloped torn cloak hem across lower third",
+      "three pointed tattered cloak peaks",
+      "floating glossy oval bubbles",
+      "cross-tipped curling tail",
+      "bandaged peeking face under hood",
+      "blank textured paper margins"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: mottled-rose-soot-peaks-glass-oval-tattered-hem.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-ragged-bat-scalloped-cloak-hem-with-",
+      "kind": "hero",
+      "type": "torn-edge",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.039,
+        "y": 0.664,
+        "w": 0.912,
+        "h": 0.313
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-ragged-bat-scalloped-cloak-hem-with--surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.039,
+        "y": 0.664,
+        "w": 0.912,
+        "h": 0.313
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
