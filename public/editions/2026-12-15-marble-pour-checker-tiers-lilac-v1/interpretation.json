@@ -1,0 +1,114 @@
+{
+  "interpretation_id": "interp-2026-12-15-marble-pour-checker-tiers-lilac-v1",
+  "edition_id": "2026-12-15-marble-pour-checker-tiers-lilac-v1",
+  "plate_read_timestamp": "2026-12-14T11:20:07.654Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A pink abstract composition with a yellow edge stripe, a blue gradient bar across the top, a navy-to-cobalt circle at left, a thin black angular line, and two translucent magenta wavy ribbons. A thick white-and-blue marbled liquid swirl flows diagonally from the top right corner down into two blue-white checkerboard tiers, breaking the hard-edged geometry.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "buoyant, synthetic, calm-playful, like a sunlit pool rendered in geometry",
+      "A pink abstract composition with a yellow edge stripe, a blue gradient bar across the top, a navy-to-cobalt circle at left, a thin black angular line, and two translucent magenta wavy ribbons. A thick white-and-blue marbled liquid swirl flows diagonally from the top right corner down into two blue-white checkerboard tiers, breaking the hard-edged geometry.",
+      "marble-pour",
+      "navy-disc",
+      "checker-tiers"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "White-blue marbled liquid swirl pouring over the checker tiers"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "lilac-field-marble-pour-navy-disc-checker-tiers",
+      "White marbled liquid swirl spilling into the blue-white checker tiers",
+      "marbled liquid swirl",
+      "gradient circle",
+      "upper checker tier",
+      "lower checker tier",
+      "blue gradient top bar",
+      "translucent magenta wavy ribbons"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: lilac-field-marble-pour-navy-disc-checker-tiers.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-white-blue-marbled-liquid-swirl-pour",
+      "kind": "hero",
+      "type": "liquid-marble-pour",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.419,
+        "y": 0,
+        "w": 0.581,
+        "h": 0.914
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-white-blue-marbled-liquid-swirl-pour-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.419,
+        "y": 0,
+        "w": 0.581,
+        "h": 0.914
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

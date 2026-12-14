@@ -1,0 +1,110 @@
+{
+  "analysis_id": "analysis-2026-12-15-marble-pour-checker-tiers-lilac-v1",
+  "edition_id": "2026-12-15-marble-pour-checker-tiers-lilac-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A pink abstract composition with a yellow edge stripe, a blue gradient bar across the top, a navy-to-cobalt circle at left, a thin black angular line, and two translucent magenta wavy ribbons. A thick white-and-blue marbled liquid swirl flows diagonally from the top right corner down into two blue-white checkerboard tiers, breaking the hard-edged geometry.",
+  "usable_surfaces": [
+    "marbled liquid swirl",
+    "gradient circle",
+    "upper checker tier",
+    "lower checker tier",
+    "blue gradient top bar",
+    "translucent magenta wavy ribbons",
+    "open pink ground"
+  ],
+  "detected_objects": [
+    {
+      "label": "White-blue marbled liquid swirl pouring over the checker tiers",
+      "artifact_type": "liquid-marble-pour",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.419,
+        "y": 0,
+        "w": 0.581,
+        "h": 0.914
+      },
+      "polygon": [
+        [
+          1,
+          0
+        ],
+        [
+          0.825,
+          0
+        ],
+        [
+          0.778,
+          0.096
+        ],
+        [
+          0.706,
+          0.245
+        ],
+        [
+          0.628,
+          0.31
+        ],
+        [
+          0.52,
+          0.46
+        ],
+        [
+          0.514,
+          0.57
+        ],
+        [
+          0.49,
+          0.66
+        ],
+        [
+          0.43,
+          0.73
+        ],
+        [
+          0.419,
+          0.85
+        ],
+        [
+          0.443,
+          0.914
+        ],
+        [
+          0.574,
+          0.914
+        ],
+        [
+          0.688,
+          0.765
+        ],
+        [
+          0.628,
+          0.66
+        ],
+        [
+          0.634,
+          0.563
+        ],
+        [
+          0.79,
+          0.5
+        ],
+        [
+          0.897,
+          0.457
+        ],
+        [
+          1,
+          0.35
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "A continuous band of white paint with turbulent cobalt and lavender marbling enters at the top right corner and sweeps diagonally down-left. It drips over the left end of the upper blue-white checker tier and pools into the lower checker tier near the bottom center. Its soft fluid edges contrast with the surrounding hard geometric shapes."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-14T11:20:07.654Z",
+  "go_live_at": "2026-12-15T09:00:00.000Z",
+  "source_key": "tweet:2118701041135104043",
+  "source_url": "https://x.com/jala_gram/status/2118701041135104043",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@jala_gram: #jalagramarchive 2016 digital painting printed on metal: A square 2016 abstract digital painting printed on metal: geometric primitives (gradient bar, navy disc, wavy mauve ribbon, checker band, hairline) floating on a lilac field and interrupted by a white-and-blue marbled liquid swirl.; large navy disc partially veiled to cobalt; white marbled swirl spilling into a blue-white checker band; wavy mauve vertical ribbon beside the swirl; single black hairline angling up then dropping vertically\nSOURCE-ASPECT NOTE: measured source is square (750x750); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nLilac tide plane: a wide flat pink-lilac field with glossy printed-metal sheen, asymmetric Bauhaus collage with off-center gravity. Head-on flatbed plate, no perspective. A white marbled pour swells right of center, spilling between two staggered blue-white checker tiers. A navy disc floats in the left third, half-veiled to cobalt, tethered by one black hairline angling up then dropping through twin wavy mauve ribbons. An electric-blue gradient bar skims the top; a yellow sliver burns the left edge. Soft even light, crisp edges.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through asymmetric Bauhaus collage with off-center liquid gravity / head-on flatbed plate, zero perspective, wide landscape crop. checker band split into two staggered tiers with the marble pour cascadi…; navy disc shifted left and tethered by one hairline to twin mauve ribbon….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: White marbled liquid swirl spilling into the blue-white checker tiers. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nSoft even frontal light with a gentle glossy sheen across the surface; no cast shadows, color itself glows; materials: glossy dye-sublimated metal print; flat lilac enamel-smooth color field; liquid white marbling with fine veins; translucent pink veil film; palette: lilac-pink dominant, cobalt and sky-blue secondary, navy anchor, yellow and magenta sparks. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible text or symbols no realistic pool, ocean or room setting",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 63373,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 26660,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 33718,
+      "ok": true
+    }
+  ],
+  "notes": []
+}
