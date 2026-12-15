@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-12-16-spiral-cuts-past-swallowed-face-v1",
+  "edition_id": "2026-12-16-spiral-cuts-past-swallowed-face-v1",
+  "plate_read_timestamp": "2026-12-15T14:20:04.222Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A thickly impastoed pink, sideways-tilted face opens an enormous tooth-ringed mouth whose cobalt-blue interior cradles a pale pierrot face with black star eye marks and glossy red lips. A cream ruffled collar and teal ribbon bow sit at the lower right against a flat black ground, and a red golden-ratio spiral with thin diagonal guide lines is overlaid across the whole composition.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "campy, grotesque, theatrical and analytically annotated",
+      "A thickly impastoed pink, sideways-tilted face opens an enormous tooth-ringed mouth whose cobalt-blue interior cradles a pale pierrot face with black star eye marks and glossy red lips. A cream ruffled collar and teal ribbon bow sit at the lower right against a flat black ground, and a red golden-ratio spiral with thin diagonal guide lines is overlaid across the whole composition.",
+      "gaping-maw",
+      "tooth-ring",
+      "nested-face"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Sideways tooth-ringed mouth aperture holding nested pierrot face"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "raspberry-canvas-gaping-maw-cobalt-cavity-red-spiral-ellipse",
+      "sideways tooth-ringed mouth aperture holding the nested cartoon face",
+      "tooth-ringed mouth aperture",
+      "nested pierrot face with red lips",
+      "speckled cobalt mouth interior",
+      "half-lidded pink-socket eye",
+      "cream ruffled collar",
+      "teal ribbon bow"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: raspberry-canvas-gaping-maw-cobalt-cavity-red-spiral-ellipse.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-sideways-tooth-ringed-mouth-aperture",
+      "kind": "hero",
+      "type": "aperture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.069,
+        "y": 0.202,
+        "w": 0.615,
+        "h": 0.625
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-sideways-tooth-ringed-mouth-aperture-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.069,
+        "y": 0.202,
+        "w": 0.615,
+        "h": 0.625
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

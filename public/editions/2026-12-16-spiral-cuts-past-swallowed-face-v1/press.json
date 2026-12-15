@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-15T14:20:04.222Z",
+  "go_live_at": "2026-12-16T09:00:00.000Z",
+  "source_key": "tweet:2118773280492360118",
+  "source_url": "https://x.com/automatdotart/status/2118773280492360118",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@Automatdotart: Coming Monday on Automat Research: Avant/Gay: An Artistic Movement of Interne...: An editorial announcement poster on a near-black field. Its main image is a collaged painted grotesque: a huge pink-hooded figure with a gaping, tooth-ringed mouth that frames a second, cartoonish face on mottled cobalt, overlaid with a red golden-spiral ellipse and hairline grid.; Source observation to recompose: gaping mouth ringed by small cream teeth framing a second face;…\nSOURCE-ASPECT NOTE: measured source is square (2160x2160); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nRaspberry-canvas grotesque on a soot-black field: an off-center wide-plate collage in which a vast tooth-ringed mouth opens sideways across the left two-thirds. Its cavity is a cobalt mottled pool holding a tilted cartoon face with black teardrop lids, a red dot and glossy red lips. A thin red golden-spiral ellipse and black hairline diagonals slice the empty right third above a drifting butter-yellow ruff and loose teal bow. Flat frontal scan light, ribbed canvas weave, smeared oil edges, hard black margins, no lettering.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through off-center horizontal aperture with a geometric overlay interruption / frontal flatbed-scan wide plate with hard black margins and tight crop pressure on the left. sideways tooth-ringed mouth spanning the left two-thirds, holding the ne…; red spiral ellipse and black hairlines slicing the open right third abov….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: sideways tooth-ringed mouth aperture holding the nested cartoon face. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nflat frontal scan light with no cast shadows; paint sheen catches softly on the lips and teeth against an absorbing black field; materials: ribbed raw canvas weave; smeared oil impasto; flat glossy cutout vinyl; cobalt mottled pigment; palette: soot black dominant, raspberry rose and cobalt core, butter-yellow and teal accents, a single signal red. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible lettering, logos or dates no full portrait restaging of hood, head and torso stack",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 57131,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 22333,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 36883,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

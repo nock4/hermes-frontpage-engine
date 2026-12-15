@@ -1,0 +1,110 @@
+{
+  "analysis_id": "analysis-2026-12-16-spiral-cuts-past-swallowed-face-v1",
+  "edition_id": "2026-12-16-spiral-cuts-past-swallowed-face-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A thickly impastoed pink, sideways-tilted face opens an enormous tooth-ringed mouth whose cobalt-blue interior cradles a pale pierrot face with black star eye marks and glossy red lips. A cream ruffled collar and teal ribbon bow sit at the lower right against a flat black ground, and a red golden-ratio spiral with thin diagonal guide lines is overlaid across the whole composition.",
+  "usable_surfaces": [
+    "tooth-ringed mouth aperture",
+    "nested pierrot face with red lips",
+    "speckled cobalt mouth interior",
+    "half-lidded pink-socket eye",
+    "cream ruffled collar",
+    "teal ribbon bow",
+    "red spiral over black ground"
+  ],
+  "detected_objects": [
+    {
+      "label": "Sideways tooth-ringed mouth aperture holding nested pierrot face",
+      "artifact_type": "aperture",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.069,
+        "y": 0.202,
+        "w": 0.615,
+        "h": 0.625
+      },
+      "polygon": [
+        [
+          0.088,
+          0.474
+        ],
+        [
+          0.145,
+          0.373
+        ],
+        [
+          0.221,
+          0.282
+        ],
+        [
+          0.315,
+          0.227
+        ],
+        [
+          0.41,
+          0.202
+        ],
+        [
+          0.517,
+          0.222
+        ],
+        [
+          0.605,
+          0.292
+        ],
+        [
+          0.668,
+          0.383
+        ],
+        [
+          0.684,
+          0.454
+        ],
+        [
+          0.662,
+          0.565
+        ],
+        [
+          0.605,
+          0.665
+        ],
+        [
+          0.536,
+          0.746
+        ],
+        [
+          0.441,
+          0.801
+        ],
+        [
+          0.334,
+          0.827
+        ],
+        [
+          0.24,
+          0.796
+        ],
+        [
+          0.151,
+          0.726
+        ],
+        [
+          0.088,
+          0.635
+        ],
+        [
+          0.069,
+          0.554
+        ]
+      ],
+      "confidence": 0.93,
+      "visual_evidence": "A continuous ring of cream-white painted teeth traces a large tilted oval opening in the pink face. Its blue speckled interior frames a second pale face with black star eye marks and glossy red lips, matching the planned aperture."
+    }
+  ],
+  "viewport": {
+    "base_width": 1586,
+    "base_height": 992,
+    "aspect_ratio": "1586:992"
+  }
+}
