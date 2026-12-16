@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-16T11:20:07.809Z",
+  "go_live_at": "2026-12-17T09:00:00.000Z",
+  "source_key": "tweet:2049670994734793184",
+  "source_url": "https://x.com/shl0ms/status/2049670994734793184",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@SHL0MS: nodes: A generative node-graph artwork: a grey-railed recursive square hub swarmed by tiny colored chips, orbited by rings of dark color-edged panels linked by hairline threads on black.; grey-railed central hub with recursive nested squares; dense swarm of tiny multicolored chips clustered around the core; satellite slabs holding wireframe globes, glowing orbs and sine traces; hairline filaments tying satellites into a ring\nSOURCE-ASPECT NOTE: measured source is square (1080x1080); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nNocturnal orbit of hovering slabs on velvet black: a wide-angle top-down plate, hub-and-satellite archetype pushed off-center left. A grey-railed recursive aperture of nested squares sinks into depth, shedding a drifting constellation of tiny colored chips eastward. Seven dark slabs edged with violet, moss, coral and ochre bars ride a tilted elliptical orbit, holding wireframe globes, glowing rose and jade orbs and faint sine threads; hairline grey filaments tether them, some trailing past the frame. Three soft yellow-green-red beads glow at the core. Cool, quiet, exacting light; no text.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through off-center hub-and-satellite orbit with trailing constellation / wide-angle top-down flat plate, slight perspective tilt on the orbit, edge-cropped outer nodes. hub displaced left with a recursive aperture sinking into depth; tilted elliptical ring of tethered slabs with filaments escaping the fra….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Grey-railed recursive aperture of nested squares at the hub. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nEmissive and directionless: soft halos from rose and jade orbs, faint luminous chips, grey rails catching a dim even glow against deep black; materials: matte black lacquer void; powder-coated grey rails; dark slate slabs with colored enamel edge bars; frosted glass orbs with soft inner glow; palette: deep matte black, muted greys, sparse saturated violet, moss, coral and ochre, with rose and jade glows. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no readable text, labels, numbers or icons no window chrome, cursors or literal software panels",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 71384,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 23381,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 32727,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

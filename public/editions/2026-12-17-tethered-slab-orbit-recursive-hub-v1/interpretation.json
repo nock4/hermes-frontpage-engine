@@ -1,0 +1,117 @@
+{
+  "interpretation_id": "interp-2026-12-17-tethered-slab-orbit-recursive-hub-v1",
+  "edition_id": "2026-12-17-tethered-slab-orbit-recursive-hub-v1",
+  "plate_read_timestamp": "2026-12-16T11:20:07.809Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "optical-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A tilted grey recursive aperture of nested square frames, with three glowing dots at its core, sits left of center inside a dense cloud of multicolored cubes. Seven dark glass tiles with globes, glowing spheres, and waveforms orbit it, joined by thin looping grey filaments, while a stream of colored chips flows rightward into black space.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "quiet, nocturnal, systemic wonder; a cosmos of linked thoughts humming in the dark",
+      "A tilted grey recursive aperture of nested square frames, with three glowing dots at its core, sits left of center inside a dense cloud of multicolored cubes. Seven dark glass tiles with globes, glowing spheres, and waveforms orbit it, joined by thin looping grey filaments, while a stream of colored chips flows rightward into black space.",
+      "recursive-aperture",
+      "tethered-orbit",
+      "chip-constellation"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Grey nested-square recursive aperture with glowing three-dot core"
+    ],
+    "dominant_surfaces": [
+      "glass",
+      "paint"
+    ],
+    "dominant_structures": [
+      "void-black-recursive-hub-tethered-slab-orbit",
+      "Grey-railed recursive aperture of nested squares at the hub",
+      "nested-square tunnel aperture",
+      "glowing three-dot core",
+      "orbiting dark glass tiles",
+      "rightward particle stream",
+      "looping grey filaments",
+      "wireframe globes"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: void-black-recursive-hub-tethered-slab-orbit.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-grey-nested-square-recursive-apertur",
+      "kind": "hero",
+      "type": "recursive-aperture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.176,
+        "y": 0.222,
+        "w": 0.272,
+        "h": 0.503
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-grey-nested-square-recursive-apertur-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.176,
+        "y": 0.222,
+        "w": 0.272,
+        "h": 0.503
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

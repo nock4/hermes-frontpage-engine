@@ -1,0 +1,86 @@
+{
+  "analysis_id": "analysis-2026-12-17-tethered-slab-orbit-recursive-hub-v1",
+  "edition_id": "2026-12-17-tethered-slab-orbit-recursive-hub-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A tilted grey recursive aperture of nested square frames, with three glowing dots at its core, sits left of center inside a dense cloud of multicolored cubes. Seven dark glass tiles with globes, glowing spheres, and waveforms orbit it, joined by thin looping grey filaments, while a stream of colored chips flows rightward into black space.",
+  "usable_surfaces": [
+    "nested-square tunnel aperture",
+    "glowing three-dot core",
+    "orbiting dark glass tiles",
+    "rightward particle stream",
+    "looping grey filaments",
+    "wireframe globes",
+    "glowing spheres on tiles"
+  ],
+  "detected_objects": [
+    {
+      "label": "Grey nested-square recursive aperture with glowing three-dot core",
+      "artifact_type": "recursive-aperture",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.176,
+        "y": 0.222,
+        "w": 0.272,
+        "h": 0.503
+      },
+      "polygon": [
+        [
+          0.25,
+          0.222
+        ],
+        [
+          0.33,
+          0.255
+        ],
+        [
+          0.44,
+          0.315
+        ],
+        [
+          0.448,
+          0.34
+        ],
+        [
+          0.432,
+          0.5
+        ],
+        [
+          0.4,
+          0.705
+        ],
+        [
+          0.39,
+          0.725
+        ],
+        [
+          0.3,
+          0.69
+        ],
+        [
+          0.185,
+          0.632
+        ],
+        [
+          0.176,
+          0.615
+        ],
+        [
+          0.205,
+          0.42
+        ],
+        [
+          0.24,
+          0.235
+        ]
+      ],
+      "confidence": 0.92,
+      "visual_evidence": "A thick matte grey outer square rail, tilted in perspective, encloses progressively smaller nested square frames that recede into a tunnel ending in three glowing dots (amber, green, red). It is the largest central mass, ringed by dense colored cubes, and the particle stream and filament network radiate from it, matching the planned hub."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}
