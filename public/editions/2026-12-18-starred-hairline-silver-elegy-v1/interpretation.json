@@ -1,0 +1,112 @@
+{
+  "interpretation_id": "interp-2026-12-18-starred-hairline-silver-elegy-v1",
+  "edition_id": "2026-12-18-starred-hairline-silver-elegy-v1",
+  "plate_read_timestamp": "2026-12-17T11:20:07.226Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A sepia-toned, grainy memorial plate with a softly rim-lit portrait of a young man with tousled wavy hair emerging from deep black on the left. A thin ivory hairline rule spans the full width near the bottom, broken right of center by a small glowing eight-point star, with a dark smoky band beneath and broad empty black space to the right.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "Hushed, tender, reverent; a single small light held steady in a vast warm dark",
+      "A sepia-toned, grainy memorial plate with a softly rim-lit portrait of a young man with tousled wavy hair emerging from deep black on the left. A thin ivory hairline rule spans the full width near the bottom, broken right of center by a small glowing eight-point star, with a dark smoky band beneath and broad empty black space to the right.",
+      "memorial-portrait",
+      "side-lit-silhouette",
+      "hairline-rule"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Ivory hairline rule broken by a small glowing eight-point star"
+    ],
+    "dominant_surfaces": [
+      "light-band"
+    ],
+    "dominant_structures": [
+      "silver-gelatin-elegy-offset-silhouette-starred-hairline",
+      "Ivory hairline rule broken by a small glowing eight-point star",
+      "empty black field upper right",
+      "dark smoky band below the rule",
+      "ivory hairline rule across lower frame",
+      "glowing star break in the rule"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: silver-gelatin-elegy-offset-silhouette-starred-hairline.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-ivory-hairline-rule-broken-by-a-smal",
+      "kind": "hero",
+      "type": "starred-hairline-rule",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.76,
+        "w": 1,
+        "h": 0.076
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-ivory-hairline-rule-broken-by-a-smal-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.76,
+        "w": 1,
+        "h": 0.076
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "analysis_id": "analysis-2026-12-18-starred-hairline-silver-elegy-v1",
+  "edition_id": "2026-12-18-starred-hairline-silver-elegy-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A sepia-toned, grainy memorial plate with a softly rim-lit portrait of a young man with tousled wavy hair emerging from deep black on the left. A thin ivory hairline rule spans the full width near the bottom, broken right of center by a small glowing eight-point star, with a dark smoky band beneath and broad empty black space to the right.",
+  "usable_surfaces": [
+    "empty black field upper right",
+    "dark smoky band below the rule",
+    "ivory hairline rule across lower frame",
+    "glowing star break in the rule"
+  ],
+  "detected_objects": [
+    {
+      "label": "Ivory hairline rule broken by a small glowing eight-point star",
+      "artifact_type": "starred-hairline-rule",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0,
+        "y": 0.76,
+        "w": 1,
+        "h": 0.076
+      },
+      "polygon": [
+        [
+          0,
+          0.76
+        ],
+        [
+          1,
+          0.76
+        ],
+        [
+          1,
+          0.836
+        ],
+        [
+          0,
+          0.836
+        ]
+      ],
+      "confidence": 0.95,
+      "visual_evidence": "A thin ivory horizontal line runs edge to edge at about 80% height. It breaks at about 74-81% of the width around a small luminous sparkle centered near (0.775, 0.798), which has long vertical and horizontal spikes, shorter diagonal rays and a warm glow, matching the planned starred rule."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}
