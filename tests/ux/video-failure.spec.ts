@@ -77,6 +77,8 @@ test(`denied direct video ${viewport.width}px switches to the canonical provider
   await page.route('https://video.twimg.com/denied-test.mp4', route => route.fulfill({ status: 403, body: 'Forbidden' }))
   await page.goto('/')
   await page.waitForSelector('button.artifact')
+  // Short-landscape plates scroll by design; bring the first mark on screen.
+  await page.locator('button.artifact').first().scrollIntoViewIfNeeded()
   const point = await page.locator('button.artifact').evaluateAll(nodes => {
     for (const node of nodes) {
       const r = node.getBoundingClientRect()

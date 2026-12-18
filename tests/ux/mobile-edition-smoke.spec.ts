@@ -420,6 +420,9 @@ for (const viewport of mobileViewports) {
       } else {
         await gotoLiveEdition(page)
         const primaryArtifactButton = page.locator('button.artifact').nth(primaryArtifactIndex)
+        // Short-landscape full-width plates scroll by design; a mark below the
+        // fold is reachable once the reader scrolls to it.
+        await primaryArtifactButton.scrollIntoViewIfNeeded()
         const point = await primaryArtifactButton.evaluate((node) => {
           const element = node as HTMLElement
           const rect = element.getBoundingClientRect()
