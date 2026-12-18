@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { INDEX_KEY, PARKED_KEY, mergeParked } from '../../shared/edition-index.js'
 import { currentBranch, publish } from '../../press/lib/git.mjs'
-import { hermesChat, hermesImage, hermesSettings } from '../../press/lib/hermes.mjs'
+import { hermesChat, hermesImage, hermesSettings, writeFailureLog } from '../../press/lib/hermes.mjs'
 import { createModels } from '../../press/lib/models.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, loadSource, markSkipped, normalizeLedger, orderCandidates, sourceKey } from '../../press/lib/pick.mjs'
 import { imagePrompt } from '../../press/lib/prompts.mjs'
@@ -161,6 +161,41 @@ describe('model answers', () => {
     const plate = await hermesImage({ prompt: 'a plate' }, settings, run)
     expect(plate).toEqual({ bytes: Buffer.from('png-bytes'), model: 'openai-codex/gpt-image-2-medium' })
     expect(runs[2].env.HERMES_HOME).toMatch(/profiles\/frontpage$/)
+  })
+})
+
+describe('model step failure log', () => {
+  it('keeps the whole output and the python-deciding environment, without other secrets', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'press-fail-'))
+    const stderr = Array.from({ length: 40 }, (_, i) => `frame ${i}`).join('\n') + "\nModuleNotFoundError: No module named 'ruamel'"
+    const file = await writeFailureLog({
+      command: '/venv/bin/python', args: ['helper.py', '--output', 'x.png'], cwd: '/tmp/w', code: 1, stdout: '', stderr,
+      env: { PATH: '/usr/bin', PYTHONPATH: '/elsewhere', TELEGRAM_BOT_TOKEN: 'secret-token' },
+    }, dir)
+    const text = await fs.readFile(file, 'utf8')
+    expect(text).toContain('command: /venv/bin/python helper.py --output x.png')
+    expect(text).toContain('PYTHONPATH: /elsewhere')
+    expect(text).toContain('VIRTUAL_ENV: (unset)')
+    expect(text).toContain('frame 0')
+    expect(text).toContain("No module named 'ruamel'")
+    expect(text).not.toContain('secret-token')
+  })
+
+  it('points the failure message at the saved log when a real child process fails', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'press-fail-'))
+    const previous = process.env.PRESS_FAILURE_LOG_DIR
+    process.env.PRESS_FAILURE_LOG_DIR = dir
+    try {
+      // node cannot run the Python helper, so this is a genuine nonzero exit.
+      const error = await hermesImage({ prompt: 'p' }, { python: process.execPath, profileHome: dir, agentDir: dir }).catch((e) => e)
+      expect(error.message).toMatch(/exited 1: .*\(full log: .+\.log\)$/)
+      const saved = (await fs.readdir(dir)).filter((name) => name.endsWith('.log'))
+      expect(saved).toHaveLength(1)
+      expect(await fs.readFile(path.join(dir, saved[0]), 'utf8')).toContain('hermes_image_generate.py')
+    } finally {
+      if (previous === undefined) delete process.env.PRESS_FAILURE_LOG_DIR
+      else process.env.PRESS_FAILURE_LOG_DIR = previous
+    }
   })
 })
 

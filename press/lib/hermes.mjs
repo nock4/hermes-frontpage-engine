@@ -30,6 +30,25 @@ export function hermesSettings(env = process.env) {
   }
 }
 
+// A failed model step keeps its whole output plus the environment facts that
+// decide which Python/Hermes ran, so a one-line Telegram tail is never the only
+// evidence. Secrets are not written: only the listed variables are recorded.
+const DIAGNOSTIC_ENV = ['PATH', 'PYTHONPATH', 'PYTHONHOME', 'VIRTUAL_ENV', 'HERMES_HOME', 'HERMES_AGENT_DIR', 'PRESS_HERMES_PYTHON']
+
+export async function writeFailureLog({ command, args, cwd, env = process.env, code, signal, stdout, stderr }, dir = env.PRESS_FAILURE_LOG_DIR || path.join(os.homedir(), '.local/state/frontpage-press/failures')) {
+  await fs.mkdir(dir, { recursive: true })
+  const file = path.join(dir, `${new Date().toISOString().replace(/[:.]/g, '-')}-${path.basename(command)}.log`)
+  const lines = [
+    `command: ${command} ${args.join(' ')}`,
+    `cwd: ${cwd || process.cwd()}`,
+    `exit: ${signal ? `signal ${signal}` : code}`,
+    ...DIAGNOSTIC_ENV.map((name) => `${name}: ${env[name] ?? '(unset)'}`),
+    '', '--- stderr ---', stderr || '', '', '--- stdout ---', stdout || '',
+  ]
+  await fs.writeFile(file, lines.join('\n'))
+  return file
+}
+
 function run(command, args, { input = '', env = process.env, cwd, timeoutMs }) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] })
@@ -43,7 +62,9 @@ function run(command, args, { input = '', env = process.env, cwd, timeoutMs }) {
       clearTimeout(timer)
       if (code === 0) return resolve(stdout)
       const tail = (stderr || stdout).trim().split('\n').slice(-3).join(' ').slice(0, 300)
-      reject(new Error(`${path.basename(command)} ${signal ? `killed (${signal}, ${timeoutMs / 1000}s limit)` : `exited ${code}`}: ${tail}`))
+      const summary = `${path.basename(command)} ${signal ? `killed (${signal}, ${timeoutMs / 1000}s limit)` : `exited ${code}`}: ${tail}`
+      writeFailureLog({ command, args, cwd, env, code, signal, stdout, stderr })
+        .then((file) => reject(new Error(`${summary} (full log: ${file})`)), () => reject(new Error(summary)))
     })
     child.stdin.on('error', () => {})
     child.stdin.end(input)
