@@ -13,7 +13,7 @@ import { hermesChat, hermesImage, hermesSettings } from '../../press/lib/hermes.
 import { createModels } from '../../press/lib/models.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, loadSource, markSkipped, normalizeLedger, orderCandidates, sourceKey } from '../../press/lib/pick.mjs'
 import { imagePrompt } from '../../press/lib/prompts.mjs'
-import { build, builtMessage, chooseDate, failedMessage, flip, shouldTellFailure } from '../../press/lib/run.mjs'
+import { build, builtMessage, chooseDate, failedMessage, flip, freshnessWarnings, shouldTellFailure } from '../../press/lib/run.mjs'
 import { acceptBrief, acceptMap, acceptPlate } from '../../press/lib/steps.mjs'
 import { LocalStore, RepoStore } from '../../press/lib/store.mjs'
 import { tell } from '../../press/lib/telegram.mjs'
@@ -161,6 +161,20 @@ describe('model answers', () => {
     const plate = await hermesImage({ prompt: 'a plate' }, settings, run)
     expect(plate).toEqual({ bytes: Buffer.from('png-bytes'), model: 'openai-codex/gpt-image-2-medium' })
     expect(runs[2].env.HERMES_HOME).toMatch(/profiles\/frontpage$/)
+  })
+})
+
+describe('bookmark freshness warnings', () => {
+  it('is quiet when new bookmarks keep arriving and the anchor is recent', () => {
+    expect(freshnessWarnings({ candidates: [{ note_date: '2026-12-17' }], source: { note_date: '2026-12-10' }, today: '2026-12-18' })).toEqual([])
+  })
+
+  it('warns when the feed stops and when the anchor is an old save', () => {
+    const warnings = freshnessWarnings({ candidates: [{ note_date: '2026-11-26' }, { note_date: '2026-05-01' }], source: { note_date: '2026-05-01' }, today: '2026-12-18' })
+    expect(warnings[0]).toContain('No new bookmarks have reached the vault since 2026-11-26')
+    expect(warnings[1]).toContain('Anchor is an older save (2026-05-01)')
+    const message = builtMessage({ date: '2026-12-19', title: 'T', liveNow: false, sourceUrl: 'https://x.com/a/status/1', notes: [], warnings })
+    expect(message).toContain('Warning: No new bookmarks')
   })
 })
 

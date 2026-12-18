@@ -64,6 +64,25 @@ export async function flip({ store, now = new Date(), seedIndex = null, siteUrl 
   return result
 }
 
+// The press is meant to distill what Nick has been looking at lately. Say so when
+// the bookmark feed has gone quiet or the anchor had to come from an old save,
+// instead of quietly reaching back months.
+export const STALE_FEED_DAYS = 4
+export const OLD_ANCHOR_DAYS = 21
+const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000)
+
+export function freshnessWarnings({ candidates, source, today }) {
+  const warnings = []
+  const newest = (candidates || []).map((candidate) => candidate?.note_date).filter(Boolean).sort().at(-1)
+  if (!newest || daysBetween(newest, today) > STALE_FEED_DAYS) {
+    warnings.push(`No new bookmarks have reached the vault since ${newest || 'ever'}. The bookmark sync may be down.`)
+  }
+  if (source?.note_date && daysBetween(source.note_date, today) > OLD_ANCHOR_DAYS) {
+    warnings.push(`Anchor is an older save (${source.note_date}); fresh bookmarks with images have run out.`)
+  }
+  return warnings
+}
+
 export async function build({
   store, models, now = new Date(), date = null, seedIndex = null, lookaheadDays = 1,
   deps = {}, log = console.log,
@@ -144,6 +163,7 @@ export async function build({
     return {
       status: 'built', date: target, editionId: edition.editionId, title: brief.edition_title, goLiveAt: liveAt,
       liveNow: Date.parse(liveAt) <= now.getTime(), sourceUrl: source.url, notes: edition.notes, smoke, calls: models.calls,
+      warnings: freshnessWarnings({ candidates, source, today: localDate(now) }),
     }
   } catch (error) {
     error.date = target
@@ -171,6 +191,7 @@ export function builtMessage(result, siteUrl = '') {
   if (result.liveNow && siteUrl) lines.push(siteUrl.replace(/\/+$/, '/'))
   lines.push(`Source: ${result.sourceUrl}`)
   for (const note of result.notes) lines.push(`Note: ${note}`)
+  for (const warning of result.warnings || []) lines.push(`Warning: ${warning}`)
   return lines.join('\n')
 }
 
