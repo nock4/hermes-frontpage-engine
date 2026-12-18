@@ -1,0 +1,114 @@
+{
+  "interpretation_id": "interp-2026-12-19-votive-tablet-rose-tide-v1",
+  "edition_id": "2026-12-19-votive-tablet-rose-tide-v1",
+  "plate_read_timestamp": "2026-12-18T11:20:07.509Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A photorealistic tropical beach at sunset with pink-lavender clouds, turquoise breaking waves, and a leaning coconut palm on the right. A large powder-blue plaque with a scalloped, notched-corner silhouette stands upright in the shallow surf at left-center. Its face is covered in centered rows of illegible dark scribbled pseudo-text, and the sun is framed in its top notch. A thin glowing looping light-stroke curves across the wet sand in the lower right.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "tender, hushed, devotional, sentimental calm at dusk",
+      "A photorealistic tropical beach at sunset with pink-lavender clouds, turquoise breaking waves, and a leaning coconut palm on the right. A large powder-blue plaque with a scalloped, notched-corner silhouette stands upright in the shallow surf at left-center. Its face is covered in centered rows of illegible dark scribbled pseudo-text, and the sun is framed in its top notch. A thin glowing looping light-stroke curves across the wet sand in the lower right.",
+      "notched-tablet",
+      "leaning-palm",
+      "low-sun"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Powder-blue notched-corner plaque with beveled rim and scribbled text rows"
+    ],
+    "dominant_surfaces": [
+      "wood"
+    ],
+    "dominant_structures": [
+      "peach-dusk-votive-tablet-palm-overhang-diagonal-surf",
+      "Notched-corner powder-blue tablet with beveled rim and dark striated face",
+      "powder-blue plaque face with striated pseudo-text rows",
+      "beveled plaque rim and notched corners",
+      "wet reflective sand foreground",
+      "breaking turquoise wave line",
+      "sunset sky with sun in plaque notch",
+      "leaning palm trunk and fronds"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: peach-dusk-votive-tablet-palm-overhang-diagonal-surf.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-powder-blue-notched-corner-plaque-wi",
+      "kind": "hero",
+      "type": "framed-plaque-surface",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.096,
+        "y": 0.096,
+        "w": 0.378,
+        "h": 0.748
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-powder-blue-notched-corner-plaque-wi-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.096,
+        "y": 0.096,
+        "w": 0.378,
+        "h": 0.748
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
