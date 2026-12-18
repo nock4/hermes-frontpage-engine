@@ -1,0 +1,89 @@
+{
+  "analysis_id": "analysis-2026-12-19-needle-halo-sleepless-corridor-v1",
+  "edition_id": "2026-12-19-needle-halo-sleepless-corridor-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A dim olive-toned surrealist room where a lone white candle on a plank floor emits a vast needle-rayed halo, encircled by three translucent fan-winged moths beside a starry crescent-moon window. To the right, a telescoping corridor of nested doorways recedes into darkness, each lintel bearing a pair of closed, sleeping eyes.",
+  "usable_surfaces": [
+    "needle-rayed light halo around candle flame",
+    "tall white candle and flame",
+    "three translucent fan-winged moths",
+    "night window with crescent moon",
+    "nested doorways with closed eyes",
+    "receding wooden floorboards"
+  ],
+  "detected_objects": [
+    {
+      "label": "Needle-rayed white halo bursting from the single candle flame",
+      "artifact_type": "radiant-light-burst",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.09,
+        "y": 0.14,
+        "w": 0.37,
+        "h": 0.67
+      },
+      "polygon": [
+        [
+          0.27,
+          0.15
+        ],
+        [
+          0.35,
+          0.18
+        ],
+        [
+          0.42,
+          0.27
+        ],
+        [
+          0.45,
+          0.4
+        ],
+        [
+          0.44,
+          0.55
+        ],
+        [
+          0.4,
+          0.68
+        ],
+        [
+          0.33,
+          0.77
+        ],
+        [
+          0.27,
+          0.8
+        ],
+        [
+          0.2,
+          0.76
+        ],
+        [
+          0.14,
+          0.66
+        ],
+        [
+          0.1,
+          0.5
+        ],
+        [
+          0.12,
+          0.35
+        ],
+        [
+          0.17,
+          0.22
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "Bright glowing core centered on the candle flame at roughly (0.27, 0.46), with dense fine white radial lines fanning out in all directions to about 0.10 to 0.45 in x and 0.15 to 0.80 in y; this is the brightest, most distinctive mark in the plate."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

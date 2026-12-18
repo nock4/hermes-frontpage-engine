@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-18T13:43:45.100Z",
+  "go_live_at": "2026-12-19T09:00:00.000Z",
+  "source_key": "tweet:2126361966344011823",
+  "source_url": "https://x.com/stephwakefield_/status/2126361966344011823",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@stephwakefield_: Remedios Varo 'Insomnia,' painted in 1947 as an ad for Bayer sleeping pills i...: A 1947 Remedios Varo surrealist painting of an olive-toned empty interior with nested receding doorways watched by painted eyes, a candle bursting into a needle-rayed halo, and fan-winged moths entering through a night window.; needle-rayed white halo bursting from a single taper flame; nested doorways shrinking toward a black slot; paired lidded eyes fading with depth above each threshold;…\nSOURCE-ASPECT NOTE: measured source is portrait/vertical (828x1103); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nOlive-umber insomnia corridor, deep-recession threshold composition on a wide painted plate: low static eye-level view, nested door apertures unfolding sideways across the right two-thirds, each narrower and darker, faint pairs of lidded eyes fading toward a black slot. Left, a pale disc floats above raking plank-grain floor beneath one needle-rayed white halo burst, ringed by three translucent fan-pleated moth wings. Matte gouache flatness, fine hatching, single cold flame glow; olive, umber, bone white, one night-blue notch.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through deep-recession threshold sequence unfolded laterally against a left-weighted light burst / low static eye-level view, wide painted plate, raking floor perspective. nested apertures stepping sideways, narrowing to a black slot; floating needle-rayed halo ringed by three fan-wing moths.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Needle-rayed white halo bursting from a single flame. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nSingle cold-white flame halo radiating fine needle rays, falling off fast into olive dusk; deep corridor slots sink to black.; materials: matte olive gouache wall planes; umber wood-plank grain; translucent pleated wing membrane; bone-white hatched light rays; palette: low-key olive and umber with bone-white light and one night-blue accent. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible signature or lettering no realistic furniture, candlestick or table rendering",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 64846,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 26293,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 29989,
+      "ok": true
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,95 @@
+{
+  "artifact_map_id": "map-2026-12-19-needle-halo-sleepless-corridor-v1",
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  },
+  "default_cluster_id": "olive-gouache-corridor-needle-halo-fan-wing-moths",
+  "default_artifact_id": "hero-needle-rayed-white-halo-bursting-fro",
+  "artifacts": [
+    {
+      "id": "hero-needle-rayed-white-halo-bursting-fro",
+      "kind": "hero",
+      "label": "Needle-rayed white halo bursting from the single candle flame",
+      "artifact_type": "radiant-light-burst",
+      "bounds": {
+        "x": 0.09,
+        "y": 0.14,
+        "w": 0.37,
+        "h": 0.67
+      },
+      "z_index": 10,
+      "polygon": [
+        [
+          0.27,
+          0.15
+        ],
+        [
+          0.35,
+          0.18
+        ],
+        [
+          0.42,
+          0.27
+        ],
+        [
+          0.45,
+          0.4
+        ],
+        [
+          0.44,
+          0.55
+        ],
+        [
+          0.4,
+          0.68
+        ],
+        [
+          0.33,
+          0.77
+        ],
+        [
+          0.27,
+          0.8
+        ],
+        [
+          0.2,
+          0.76
+        ],
+        [
+          0.14,
+          0.66
+        ],
+        [
+          0.1,
+          0.5
+        ],
+        [
+          0.12,
+          0.35
+        ],
+        [
+          0.17,
+          0.22
+        ]
+      ],
+      "cluster_id": "olive-gouache-corridor-needle-halo-fan-wing-moths",
+      "mask_path": "/editions/2026-12-19-needle-halo-sleepless-corridor-v1/assets/masks/hero-needle-rayed-white-halo-bursting-fro.svg",
+      "source_binding_ids": [
+        "binding-hero-needle-rayed-white-halo-bursting-fro"
+      ],
+      "geometry": {
+        "safe_hover_origin_px": [
+          422,
+          432
+        ],
+        "safe_stage_window_origin_px": [
+          468,
+          486
+        ],
+        "preferred_expansion_label": "right"
+      }
+    }
+  ]
+}

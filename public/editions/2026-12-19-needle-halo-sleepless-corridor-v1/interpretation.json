@@ -1,0 +1,119 @@
+{
+  "interpretation_id": "interp-2026-12-19-needle-halo-sleepless-corridor-v1",
+  "edition_id": "2026-12-19-needle-halo-sleepless-corridor-v1",
+  "plate_read_timestamp": "2026-12-18T13:43:45.100Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A dim olive-toned surrealist room where a lone white candle on a plank floor emits a vast needle-rayed halo, encircled by three translucent fan-winged moths beside a starry crescent-moon window. To the right, a telescoping corridor of nested doorways recedes into darkness, each lintel bearing a pair of closed, sleeping eyes.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "hushed, uncanny sleeplessness; a house that refuses to close its eyes",
+      "A dim olive-toned surrealist room where a lone white candle on a plank floor emits a vast needle-rayed halo, encircled by three translucent fan-winged moths beside a starry crescent-moon window. To the right, a telescoping corridor of nested doorways recedes into darkness, each lintel bearing a pair of closed, sleeping eyes.",
+      "needle-halo",
+      "nested-thresholds",
+      "receding-eyes"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Needle-rayed white halo bursting from the single candle flame"
+    ],
+    "dominant_surfaces": [
+      "wood",
+      "paint",
+      "light-band",
+      "paper"
+    ],
+    "dominant_structures": [
+      "olive-gouache-corridor-needle-halo-fan-wing-moths",
+      "Needle-rayed white halo bursting from a single flame",
+      "needle-rayed light halo around candle flame",
+      "tall white candle and flame",
+      "three translucent fan-winged moths",
+      "night window with crescent moon",
+      "nested doorways with closed eyes",
+      "receding wooden floorboards"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: olive-gouache-corridor-needle-halo-fan-wing-moths.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-needle-rayed-white-halo-bursting-fro",
+      "kind": "hero",
+      "type": "radiant-light-burst",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.09,
+        "y": 0.14,
+        "w": 0.37,
+        "h": 0.67
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-needle-rayed-white-halo-bursting-fro-surface",
+      "surface_type": "light-band",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.09,
+        "y": 0.14,
+        "w": 0.37,
+        "h": 0.67
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}
