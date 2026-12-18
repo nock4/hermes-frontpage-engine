@@ -29,12 +29,22 @@ function emptyLedger() {
 
 export function normalizeLedger(value) {
   if (!value || typeof value !== 'object') return emptyLedger()
-  return { version: 1, used: { ...(value.used || {}) }, skipped: { ...(value.skipped || {}) } }
+  const ledger = { version: 1, used: { ...(value.used || {}) }, skipped: { ...(value.skipped || {}) } }
+  // Supporting-window uses (PRESS_SUPPORTING_WINDOWS); absent until the first one.
+  if (value.supporting && typeof value.supporting === 'object') ledger.supporting = { ...value.supporting }
+  return ledger
 }
 
 export function markUsed(ledger, key, record) {
   ledger.used[key] = record
   delete ledger.skipped[key]
+}
+
+// A supporting window is not an anchor use: it is recorded apart, with its
+// date, so it can repeat after the cooldown (see supporting.mjs).
+export function markSupportingUsed(ledger, keys, record) {
+  ledger.supporting ||= {}
+  for (const key of new Set(keys)) ledger.supporting[key] = [...(ledger.supporting[key] || []), record]
 }
 
 export function markSkipped(ledger, key, reason, { permanent = false } = {}) {

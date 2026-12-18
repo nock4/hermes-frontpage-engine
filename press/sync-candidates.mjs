@@ -12,7 +12,8 @@ import fs from 'node:fs'
 
 import { CANDIDATES_KEY } from './lib/pick.mjs'
 import { storeFromEnv } from './lib/store.mjs'
-import { scanVault } from './lib/vault.mjs'
+import { SUPPORTING_KEY, supportingEnabled } from './lib/supporting.mjs'
+import { scanSupporting, scanVault } from './lib/vault.mjs'
 
 const dryRun = process.argv.includes('--dry-run')
 const vault = process.env.PRESS_VAULT
@@ -27,6 +28,17 @@ if (!fs.existsSync(vault) || !fs.statSync(vault).isDirectory()) {
 
 const { notes, candidates } = scanVault(vault)
 const summary = { notes, candidates: candidates.length, with_image: candidates.filter((candidate) => candidate.media_urls.length).length }
+// Supporting lanes are read only when PRESS_SUPPORTING_WINDOWS=1 (off by default).
+// A failure here never stops the bookmark list: the press simply has no extra windows.
+let supporting = null
+if (supportingEnabled()) {
+  try {
+    supporting = scanSupporting(vault).candidates
+    summary.supporting = supporting.length
+  } catch (error) {
+    console.error(`press-sync: supporting lanes not read: ${error.message}`)
+  }
+}
 if (dryRun) {
   console.log(`press-sync: dry run ${JSON.stringify(summary)}`)
   process.exit(0)
@@ -39,4 +51,8 @@ if (existing && JSON.stringify(existing.candidates) === JSON.stringify(candidate
 } else {
   await store.putJson(CANDIDATES_KEY, { generated_at: new Date().toISOString(), candidates })
   console.log(`press-sync: wrote ${JSON.stringify(summary)} to ${store.describe()}`)
+}
+if (supporting) {
+  const previous = await store.getJson(SUPPORTING_KEY).catch(() => null)
+  if (!previous || JSON.stringify(previous.candidates) !== JSON.stringify(supporting)) await store.putJson(SUPPORTING_KEY, { generated_at: new Date().toISOString(), candidates: supporting })
 }

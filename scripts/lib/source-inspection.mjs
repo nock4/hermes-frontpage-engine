@@ -48,7 +48,7 @@ function absoluteUrl(url, base) {
   }
 }
 
-function extractBandcampEmbedHtml(html) {
+export function extractBandcampEmbedHtml(html) {
   const raw = extractMeta(html, [/data-embed=["']([^"']+)["']/i])
   if (!raw) return null
   try {
