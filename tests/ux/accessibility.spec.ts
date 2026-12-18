@@ -12,16 +12,16 @@ async function clickArtifactByIndex(page, index: number) {
 }
 
 test.describe('live-stage accessibility checks', () => {
-  test('night observatory untouched live route has no serious axe violations', async ({ page }) => {
-    await gotoEdition(page, '/archive/night-observatory-v1')
+  test('six-window archived edition untouched live route has no serious axe violations', async ({ page }) => {
+    await gotoEdition(page, '/archive/2026-10-21-the-grip-leaves-a-gap-v1')
 
     const results = await new AxeBuilder({ page }).analyze()
     const seriousOrWorse = results.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''))
     expect(seriousOrWorse).toEqual([])
   })
 
-  test('night observatory article/source window state has no serious axe violations', async ({ page }) => {
-    await gotoEdition(page, '/archive/night-observatory-v1')
+  test('six-window archived edition article/source window state has no serious axe violations', async ({ page }) => {
+    await gotoEdition(page, '/archive/2026-10-21-the-grip-leaves-a-gap-v1')
     await clickArtifactByIndex(page, 2)
 
     const results = await new AxeBuilder({ page }).exclude('iframe').analyze()
@@ -29,8 +29,8 @@ test.describe('live-stage accessibility checks', () => {
     expect(seriousOrWorse).toEqual([])
   })
 
-  test('night observatory two-window stack keeps close controls and focusable overlays accessible', async ({ page }) => {
-    await gotoEdition(page, '/archive/night-observatory-v1')
+  test('six-window archived edition two-window stack keeps close controls and focusable overlays accessible', async ({ page }) => {
+    await gotoEdition(page, '/archive/2026-10-21-the-grip-leaves-a-gap-v1')
     await clickArtifactByIndex(page, 0)
     await clickArtifactByIndex(page, 2)
 
