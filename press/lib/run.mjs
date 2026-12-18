@@ -67,8 +67,8 @@ export async function flip({ store, now = new Date(), seedIndex = null, siteUrl 
 // The press is meant to distill what Nick has been looking at lately. Say so when
 // the bookmark feed has gone quiet or the anchor had to come from an old save,
 // instead of quietly reaching back months.
-export const STALE_FEED_DAYS = 4
-export const OLD_ANCHOR_DAYS = 21
+const STALE_FEED_DAYS = 4
+const OLD_ANCHOR_DAYS = 21
 const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000)
 
 export function freshnessWarnings({ candidates, source, today }) {
