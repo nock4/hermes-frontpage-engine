@@ -89,9 +89,16 @@ const WEAK_WORDS = new Set(['a', 'an', 'the', 'of', 'on', 'in', 'at', 'to', 'and
   // Colours and surface adjectives describe a thing; they are not one.
   'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'violet', 'pink', 'brown', 'black', 'white', 'grey', 'gray', 'beige', 'cream', 'gold', 'golden', 'silver', 'teal', 'coral', 'lavender', 'ochre', 'tan',
   'woven', 'rough', 'smooth', 'soft', 'glossy', 'matte', 'grainy', 'noisy', 'blurry', 'blurred', 'faded', 'warm', 'cool', 'pale', 'bright', 'deep', 'muted', 'mottled', 'speckled', 'abstract', 'random', 'various', 'some'])
+// The thing a mark names is the head of its first phrase ("end face" in "end
+// face of the middle log"). A surface treatment there (print, texture, grain,
+// haze...) names a slice of a continuous surface, not a thing.
+const SURFACE_TREATMENT = new Set(['print', 'prints', 'texture', 'textures', 'pattern', 'patterns', 'patterning', 'grain', 'finish', 'coating', 'wash', 'tone', 'tones', 'haze', 'fog', 'mist', 'glow', 'noise', 'blur', 'smear', 'smears', 'mottling', 'gradient', 'textile', 'sheen', 'shading', 'shadow', 'shadows', 'reflection', 'reflections', 'light', 'lighting', 'color', 'colour', 'colors', 'colours', 'stain', 'stains', 'camouflage', 'material', 'materials'])
+const markHead = (value) => value.split(/\s+(?:of|on|along|across|behind|in|at|over|under|beneath|below|above|around|near|from|with|by|against|between)\s+/)[0]
+  .split(/[^a-z0-9-]+/).filter(Boolean).at(-1) || ''
 export function genericMark(text) {
   const value = String(text || '').toLowerCase()
   if (!value.trim() || GENERIC_MARK.test(value)) return true
+  if (SURFACE_TREATMENT.has(markHead(value))) return true
   const concrete = value.split(/[^a-z0-9-]+/).filter((word) => word.length >= 3 && !WEAK_WORDS.has(word) && !/^\d+$/.test(word))
   return concrete.length === 0
 }

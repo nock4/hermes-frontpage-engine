@@ -180,6 +180,16 @@ describe('B2/N1: supporting marks are compact, named, tappable and clear of the 
     expect(accept([pick('s1', { x: 0.5, y: 0.6, w: 0.2, h: 0.25 }, { mark: 'background texture of the rug' })]).rejected).toEqual([{ candidate_id: 's1', check: 'generic-mark' }])
   })
 
+  it('rejects a mark that names a surface treatment rather than the thing (demo2 attempt 1)', () => {
+    // The live model's first demo2 pick boxed a slice of bark print on a log's side.
+    for (const text of ['pixelated bark-and-moss print on the side panel of the foreground log', 'patterned textile of the rug runner', 'smeared lichen texture along the trunk', 'wood grain on the tabletop', 'glossy finish of the floor', 'soft haze behind the figure', 'mottled moss coating on the stones']) {
+      expect(genericMark(text), text).toBe(true)
+    }
+    for (const text of ['plain camel suede octagonal end face of the middle log', 'row of pewter beads', 'bronze nailhead stud ring on the log face', 'printed map book on the desk', 'torn left edge of the red poster']) {
+      expect(genericMark(text), text).toBe(false)
+    }
+  })
+
   it('draws supporting marks under the anchor, so a shared point always opens the anchor', async () => {
     const brief = acceptBrief(await readFixture('brief.json'))
     const map = acceptMap(await readFixture('map.json'))
