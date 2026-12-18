@@ -164,7 +164,25 @@ async function defaultFetchText(url) {
   throw new Error('too many redirects')
 }
 
-const defaultYoutubeStatus = (url) => youtubeEmbedStatus(url, { verifyPlayback: false })
+// oEmbed alone passes videos whose embed says "Video unavailable"; the existing
+// helper's playback probe loads the real embed and reads it.
+export const YOUTUBE_STATUS_OPTIONS = { verifyPlayback: true }
+export const VERIFY_CONCURRENCY = 3
+const defaultYoutubeStatus = (url) => youtubeEmbedStatus(url, YOUTUBE_STATUS_OPTIONS)
+
+async function settleAll(items, work, limit) {
+  const results = new Array(items.length)
+  let next = 0
+  const worker = async () => {
+    while (next < items.length) {
+      const position = next
+      next += 1
+      try { results[position] = { status: 'fulfilled', value: await work(items[position]) } } catch (reason) { results[position] = { status: 'rejected', reason } }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
+  return results
+}
 
 async function decodeImage(url, fetchImage) {
   const original = await fetchImage(url, { referer: SITE_REFERER })
@@ -342,7 +360,7 @@ export async function collectSupporting({ store, models, brief, plate, map, sour
     const reservedKeys = anchorQueue.filter((candidate) => candidate.key !== source.key).slice(0, ANCHOR_RESERVE).map((candidate) => candidate.key)
     const { pool, audit } = buildSupportingPool({ xCandidates, notes, uses, date, previousEditionId: previous, anchor: source, reservedKeys, skipped: ledger.skipped })
     const verify = deps.verifySupporting || verifySupporting
-    const settled = await Promise.allSettled(pool.map((candidate) => verify(candidate)))
+    const settled = await settleAll(pool, (candidate) => verify(candidate), VERIFY_CONCURRENCY)
     const failed = []
     const offered = []
     settled.forEach((result, position) => {

@@ -204,6 +204,12 @@ describe('supporting verification', () => {
     await expect(verifySupporting({ ...x(5), channel: 'x-bookmark' }, { fetchImage: async () => picture(90, 90, '#000').jpeg().toBuffer() })).rejects.toThrow(/too small/)
   })
 
+  it('checks YouTube playback in a real embed, not just oEmbed, and verifies a few at a time', async () => {
+    const { YOUTUBE_STATUS_OPTIONS, VERIFY_CONCURRENCY } = await import('../../press/lib/supporting.mjs')
+    expect(YOUTUBE_STATUS_OPTIONS).toEqual({ verifyPlayback: true })
+    expect(VERIFY_CONCURRENCY).toBeLessThanOrEqual(4)
+  })
+
   it('fetches images the way the published page will, so hotlink-blocked media is never offered', async () => {
     const seen = []
     const museum = { channel: 'manual-curation', url: 'https://www.artic.edu/artworks/1/x', fallback_urls: [], title: 'museum' }
@@ -432,6 +438,18 @@ describe('press run with supporting windows', () => {
     expect(smokeContentType('editions/x/assets/source-originals/abc.jpeg')).toBe('image/jpeg')
     expect(smokeContentType('editions/x/assets/plate.png')).toBe('image/png')
     expect(smokeContentType('editions/x/edition.json')).toBe('application/json')
+  })
+
+  it('flag on: verifies candidates a few at a time', async () => {
+    const on = await workspace()
+    const notes = Array.from({ length: 10 }, (_, index) => yt(`v${index}`))
+    await on.store.putJson(SUPPORTING_KEY, { candidates: notes })
+    let active = 0
+    let peak = 0
+    const slow = async (candidate) => { active += 1; peak = Math.max(peak, active); await new Promise((resolve) => setTimeout(resolve, 5)); active -= 1; return fakeVerify(candidate) }
+    await run(on.store, on.models(), { supportingWindows: true, deps: { loadSource: fakeSource, verifySupporting: slow } })
+    expect(peak).toBeGreaterThan(1)
+    expect(peak).toBeLessThanOrEqual(4)
   })
 
   it('flag on: a crash anywhere in the supporting lane never blocks the edition', async () => {
