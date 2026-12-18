@@ -413,6 +413,27 @@ describe('press run with supporting windows', () => {
     expect(await on.store.getJson(PARKED_KEY)).toBeTruthy()
   })
 
+  it('flag on: a supporting window the viewer cannot load is dropped and the anchor-only edition ships', async () => {
+    const on = await workspace({ supportingAnswer: { picks: [{ candidate_id: 's1', reason: 'Its blue echoes the piano lid', mark: 'the blue piano lid', label: 'Blue piano lid', bounds: { x: 0.6, y: 0.1, w: 0.15, h: 0.2 } }] } })
+    const put = on.store.put.bind(on.store)
+    on.store.put = async (key, body) => put(key, key.includes('source-posters/binding-module-') ? Buffer.from('not an image') : body)
+    const result = await run(on.store, on.models(), { supportingWindows: true })
+    expect(result.status).toBe('built')
+    expect(result.smoke).toMatchObject({ artifacts: 1, bindings: 1 })
+    expect(result.supporting).toEqual([])
+    expect(result.notes.join(' ')).toMatch(/Supporting windows dropped/)
+    const files = await fs.readdir(path.join(on.store.root, 'editions', result.editionId, 'assets/source-posters'))
+    expect(files.some((name) => name.startsWith('binding-module-'))).toBe(false)
+    expect((await on.store.getJson(LEDGER_KEY)).supporting).toBeUndefined()
+  })
+
+  it('serves packaged originals to smoke with their image type, as the site does', async () => {
+    const { smokeContentType } = await import('../../press/lib/smoke.mjs')
+    expect(smokeContentType('editions/x/assets/source-originals/abc.jpeg')).toBe('image/jpeg')
+    expect(smokeContentType('editions/x/assets/plate.png')).toBe('image/png')
+    expect(smokeContentType('editions/x/edition.json')).toBe('application/json')
+  })
+
   it('flag on: a crash anywhere in the supporting lane never blocks the edition', async () => {
     const on = await workspace()
     await on.store.put(SUPPORTING_KEY, Buffer.from('{not json'))

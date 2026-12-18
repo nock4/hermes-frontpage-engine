@@ -139,23 +139,39 @@ export async function build({
       ? await collectSupporting({ store, models, brief, plate, map, source, index, parked, date: target, ledger, xCandidates: candidates, anchorQueue: queue, deps, log })
       : null
     const existingIds = new Set([...index.editions.map((item) => item.edition_id), ...parked.entries.map((entry) => entry.edition_id)])
-    const edition = await step('assemble', () => assembleEdition({
-      date: target, goLiveAt: liveAt, source, brief, plate, map, existingIds, builtAt: now.toISOString(),
-      provenance: { calls: models.calls, ...(supporting ? { notes: supporting.notes || [] } : {}) },
-      ...(supporting ? { supporting: supporting.picks } : {}),
-    }))
-
-    await step('write', async () => {
-      for (const [key, body] of edition.files) {
-        written.push(key)
-        await store.put(key, body)
-      }
-    })
-
-    const entry = { edition_id: edition.editionId, date: target, go_live_at: liveAt, built_at: now.toISOString(), manifest_item: edition.manifestItem }
+    const produce = async (picks, extraNotes = []) => {
+      const edition = await step('assemble', () => assembleEdition({
+        date: target, goLiveAt: liveAt, source, brief, plate, map, existingIds, builtAt: now.toISOString(),
+        provenance: { calls: models.calls, ...(supporting ? { notes: [...(supporting.notes || []), ...extraNotes] } : {}) },
+        ...(supporting ? { supporting: picks } : {}),
+      }))
+      await step('write', async () => {
+        for (const [key, body] of edition.files) {
+          written.push(key)
+          await store.put(key, body)
+        }
+      })
+      const entry = { edition_id: edition.editionId, date: target, go_live_at: liveAt, built_at: now.toISOString(), manifest_item: edition.manifestItem }
+      const liveIndex = mergeParked(index, { version: 1, entries: [...dueEntries(parked, Date.parse(liveAt)), entry] }, Date.parse(liveAt)).index
+      const smoke = await step('smoke', () => smokeEdition({ store, editionId: edition.editionId, index: liveIndex }))
+      return { edition, entry, smoke }
+    }
+    let produced
+    try {
+      produced = await produce(supporting?.picks || [])
+    } catch (error) {
+      // A supporting window must never block an edition: if the package with
+      // them fails, drop them all and ship the anchor-only package.
+      if (!supporting?.picks.length || !['assemble', 'write', 'smoke'].includes(error.step)) throw error
+      for (const key of written) await store.delete(key).catch(() => {})
+      written = []
+      const dropped = `Supporting windows dropped at ${error.step} (${String(error.message).slice(0, 160)}); anchor only.`
+      log(`press: ${dropped}`)
+      supporting.picks = []
+      produced = await produce([], [dropped])
+    }
+    const { edition, entry, smoke } = produced
     const nextParked = { version: 1, entries: [...parked.entries.filter((item) => item.date !== target), entry] }
-    const liveIndex = mergeParked(index, { version: 1, entries: [...dueEntries(parked, Date.parse(liveAt)), entry] }, Date.parse(liveAt)).index
-    const smoke = await step('smoke', () => smokeEdition({ store, editionId: edition.editionId, index: liveIndex }))
 
     // Commit point: once the ledger and parked list are written the edition is
     // scheduled. Everything before this can be rerun without leaving a trace
