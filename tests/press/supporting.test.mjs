@@ -203,6 +203,16 @@ describe('supporting verification', () => {
     await expect(verifySupporting({ channel: 'manual-curation', url: 'https://www.artic.edu/artworks/1/x', fallback_urls: [], title: 'museum' }, { fetchImage: image, fetchText: async () => '<p>no image</p>' })).rejects.toThrow(/no image/)
     await expect(verifySupporting({ ...x(5), channel: 'x-bookmark' }, { fetchImage: async () => picture(90, 90, '#000').jpeg().toBuffer() })).rejects.toThrow(/too small/)
   })
+
+  it('fetches images the way the published page will, so hotlink-blocked media is never offered', async () => {
+    const seen = []
+    const museum = { channel: 'manual-curation', url: 'https://www.artic.edu/artworks/1/x', fallback_urls: [], title: 'museum' }
+    const page = async () => '<meta property="og:image" content="https://www.artic.edu/iiif/2/abc/full/843,/0/default.jpg">'
+    await verifySupporting(museum, { fetchText: page, fetchImage: async (url, options) => { seen.push(options?.referer); return image() } })
+    expect(seen).toEqual(['https://daily.nockgarden.com/'])
+    const hotlinkBlocked = async (url, options) => { if (options?.referer) throw new Error('image HTTP 403'); return image() }
+    await expect(verifySupporting(museum, { fetchText: page, fetchImage: hotlinkBlocked })).rejects.toThrow(/403/)
+  })
 })
 
 describe('supporting placement', () => {
@@ -313,6 +323,19 @@ describe('assemble with supporting windows', () => {
     for (const binding of bindings) expect(edition.files.has(binding.source_visual.poster_asset_path.replace(/^\//, ''))).toBe(true)
     expect(read('brief.json').interaction_grammar.module_count).toBe(3)
     expect(read('press.json').supporting).toEqual(supporting.map((entry) => expect.objectContaining({ key: entry.candidate.key, channel: entry.candidate.channel, reason: 'tied to the plate' })))
+  })
+
+  it('ships a museum image as an attested same-edition original, so host hotlink rules cannot blank it', async () => {
+    const input = await parts()
+    const original = await picture(843, 600, '#884422').jpeg().toBuffer()
+    const museum = await supportingPick('m1', 'image', { x: 0.6, y: 0.1, w: 0.15, h: 0.2 })
+    museum.candidate = { ...museum.candidate, channel: 'manual-curation', url: 'https://www.artic.edu/artworks/1/x', media: { kind: 'image', url: 'https://www.artic.edu/artworks/1/x' }, image: { ...museum.candidate.image, url: 'https://www.artic.edu/iiif/2/abc/full/843,/0/default.jpg', original } }
+    const edition = await assembleEdition({ ...input, supporting: [museum] })
+    const binding = JSON.parse(edition.files.get(`editions/${edition.editionId}/source-bindings.json`).toString('utf8')).bindings[1]
+    const { assertOriginalImageContract } = await import('../../src/lib/originalImageContract.mjs')
+    const delivery = assertOriginalImageContract(binding, edition.editionId)
+    expect(binding).toMatchObject({ source_type: 'article', window_type: 'web', source_image_url: 'https://www.artic.edu/iiif/2/abc/full/843,/0/default.jpg' })
+    expect(edition.files.get(delivery.asset_path.replace(/^\//, '')).equals(original)).toBe(true)
   })
 })
 

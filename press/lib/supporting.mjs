@@ -42,6 +42,10 @@ const MIN_SIDE = 0.04
 const MIN_AREA = 0.004
 const MAX_OVERLAP = 0.3
 const MIN_IMAGE_SIDE = 200
+// Readers' browsers load supporting media from the published page, so check it
+// the same way: some hosts (for example museum IIIF servers) refuse images
+// requested with a cross-site Referer. Such media is never offered.
+const SITE_REFERER = 'https://daily.nockgarden.com/'
 
 export const supportingEnabled = (env = process.env) => env.PRESS_SUPPORTING_WINDOWS === '1'
 
@@ -135,8 +139,8 @@ export function buildSupportingPool({ xCandidates = [], notes = [], uses = [], d
 
 // --- verification -----------------------------------------------------------
 
-async function defaultFetchImage(url) {
-  const { response, body } = await fetchVettedImage(url, { lookup: dns.lookup })
+async function defaultFetchImage(url, { referer } = {}) {
+  const { response, body } = await fetchVettedImage(url, { lookup: dns.lookup, headers: referer ? { referer } : {} })
   if (!response.ok) throw new Error(`image HTTP ${response.status}`)
   return body
 }
@@ -163,12 +167,12 @@ async function defaultFetchText(url) {
 const defaultYoutubeStatus = (url) => youtubeEmbedStatus(url, { verifyPlayback: false })
 
 async function decodeImage(url, fetchImage) {
-  const original = await fetchImage(url)
+  const original = await fetchImage(url, { referer: SITE_REFERER })
   let metadata
   try { metadata = await sharp(original).metadata() } catch { throw new Error('image could not be decoded') }
   if (!(metadata.width >= MIN_IMAGE_SIDE && metadata.height >= MIN_IMAGE_SIDE)) throw new Error(`image too small (${metadata.width}x${metadata.height})`)
   const jpeg = await sharp(original).rotate().resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 86 }).toBuffer()
-  return { url, width: metadata.width, height: metadata.height, jpeg }
+  return { url, width: metadata.width, height: metadata.height, jpeg, original }
 }
 
 const decodeEntities = (value) => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
@@ -213,7 +217,7 @@ export async function verifySupporting(candidate, deps = {}) {
   const resolved = { fetchImage: defaultFetchImage, fetchText: defaultFetchText, youtubeStatus: defaultYoutubeStatus, ...deps }
   const family = familyKeys(candidate)
   if (candidate.channel === 'x-bookmark') {
-    const loaded = await loadSource({ ...candidate, key: family[0] }, { fetchImage: resolved.fetchImage })
+    const loaded = await loadSource({ ...candidate, key: family[0] }, { fetchImage: (url) => resolved.fetchImage(url, { referer: SITE_REFERER }) })
     return { ...candidate, key: family[0], family, title: loaded.title, text: loaded.text, media: { kind: 'image', url: candidate.url }, image: { url: loaded.image.url, width: loaded.image.width, height: loaded.image.height, jpeg: loaded.image.jpeg } }
   }
   const errors = []

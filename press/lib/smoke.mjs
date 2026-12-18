@@ -37,6 +37,7 @@ export async function smokeEdition({ store, editionId, index }) {
     loaded.edition.plate_asset_path,
     ...loaded.artifactMap.artifacts.map((artifact) => artifact.mask_path),
     ...loaded.sourceBindings.bindings.map((binding) => binding.source_visual?.poster_asset_path),
+    ...loaded.sourceBindings.bindings.map((binding) => binding.source_image_delivery?.asset_path),
     index.editions.find((entry) => entry.edition_id === editionId).preview_asset_path,
   ].filter(Boolean).map((assetPath) => assetPath.replace(/^\/+/, ''))
   for (const key of assetKeys) {

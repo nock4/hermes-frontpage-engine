@@ -10,6 +10,7 @@ import { sanitizeSourceText } from '../../shared/source-text.js'
 import { generateEnhancementPlan } from '../../src/lib/generateEnhancementPlan.ts'
 import { generateInterpretation } from '../../src/lib/generateInterpretation.ts'
 import { slugify } from '../../scripts/lib/string-utils.mjs'
+import { originalImageMime } from '../../src/lib/originalImageContract.mjs'
 import { chooseAboutTypography } from './typography.mjs'
 
 const json = (value) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`, 'utf8')
@@ -38,7 +39,22 @@ const SUPPORTING_LABELS = { 'x-bookmark': 'Saved X post', 'youtube-like': 'YouTu
 // shapes older multi-window editions already use: X image -> tweet window,
 // YouTube -> native video, Bandcamp/SoundCloud -> native audio player, museum
 // page -> web window led by its image.
-function supportingParts(picks, { base, dimensions, takenIds, clusterId }) {
+// Museum hosts may refuse images to other sites' pages (Referer / bot rules),
+// so a curated still ships as an attested same-edition original, the contract
+// the viewer already verifies (src/lib/originalImageContract.mjs).
+function originalDelivery({ candidate, editionId, sourceUrl }) {
+  const bytes = candidate.image.original
+  if (candidate.channel !== 'manual-curation' || candidate.media.kind !== 'image' || !Buffer.isBuffer(bytes)) return null
+  const mime = originalImageMime(bytes)
+  const sha = crypto.createHash('sha256').update(bytes).digest('hex')
+  const extension = { 'image/png': 'png', 'image/jpeg': 'jpeg', 'image/gif': 'gif', 'image/webp': 'webp' }[mime]
+  return {
+    record: { version: 1, kind: 'attested-full-original', edition_id: editionId, source_url: sourceUrl, media_url: candidate.image.url, capture_sha256: sha, mime_type: mime, byte_length: bytes.length, asset_path: `/editions/${editionId}/assets/source-originals/${sha}.${extension}` },
+    bytes,
+  }
+}
+
+function supportingParts(picks, { base, dimensions, takenIds, clusterId, editionId }) {
   return picks.map((pick, position) => {
     const { candidate } = pick
     let artifactId = `module-${slugify(pick.label).slice(0, 36) || `supporting-${position + 1}`}`
@@ -52,6 +68,7 @@ function supportingParts(picks, { base, dimensions, takenIds, clusterId }) {
       : candidate.media.kind === 'bandcamp' || candidate.media.kind === 'soundcloud' ? ['audio', 'audio']
         : candidate.channel === 'x-bookmark' ? ['tweet', 'social'] : ['article', 'web']
     const family = [candidate.url, ...(candidate.fallback_urls || [])].filter((url) => url && url !== mediaUrl)
+    const delivery = originalDelivery({ candidate, editionId, sourceUrl: mediaUrl })
     const artifact = {
       id: artifactId,
       kind: 'module',
@@ -93,6 +110,7 @@ function supportingParts(picks, { base, dimensions, takenIds, clusterId }) {
       source_image_alt: candidate.title,
       source_media_url: candidate.image.url,
       source_media_type: 'image',
+      ...(delivery ? { source_image_delivery: delivery.record } : {}),
       source_visual: {
         poster_asset_path: `${base}/assets/source-posters/${bindingId}.jpg`,
         render_mode: 'contain',
@@ -101,7 +119,7 @@ function supportingParts(picks, { base, dimensions, takenIds, clusterId }) {
         image_height: candidate.image.height,
       },
     }
-    return { pick, artifact, binding }
+    return { pick, artifact, binding, original: delivery }
   })
 }
 
@@ -172,7 +190,7 @@ export async function assembleEdition({ date, goLiveAt, source, brief, plate, ma
     default_artifact_id: artifactId,
     artifacts: [artifact],
   }
-  const extras = supportingParts(supporting, { base, dimensions, takenIds: new Set([artifactId]), clusterId: brief.scene_family })
+  const extras = supportingParts(supporting, { base, dimensions, takenIds: new Set([artifactId]), clusterId: brief.scene_family, editionId })
   artifactMap.artifacts.push(...extras.map((extra) => extra.artifact))
 
   const posterPath = `${base}/assets/source-posters/${bindingId}.jpg`
@@ -274,7 +292,8 @@ export async function assembleEdition({ date, goLiveAt, source, brief, plate, ma
     [key(`assets/masks/${artifactId}.svg`), maskSvg(object.polygon, plate.width, plate.height)],
     [key(`assets/source-posters/${bindingId}.jpg`), poster],
   ])
-  for (const { pick, artifact, binding } of extras) {
+  for (const { pick, artifact, binding, original } of extras) {
+    if (original) files.set(key(original.record.asset_path.slice(`/editions/${editionId}/`.length)), original.bytes)
     files.set(key(`assets/masks/${artifact.id}.svg`), maskSvg(pick.polygon, plate.width, plate.height))
     files.set(key(`assets/source-posters/${binding.id}.jpg`), await sharp(pick.candidate.image.jpeg).jpeg({ quality: 86 }).toBuffer())
   }
