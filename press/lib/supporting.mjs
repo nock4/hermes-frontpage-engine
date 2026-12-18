@@ -23,7 +23,7 @@ import sharp from 'sharp'
 
 import { fetchVettedImage } from '../../scripts/lib/fetch-vetted-image.mjs'
 import { SUPPORTING_REPEAT_COOLDOWN_DAYS } from '../../scripts/lib/source-ledger.mjs'
-import { extractBandcampEmbedHtml, youtubeEmbedStatus } from '../../scripts/lib/source-inspection.mjs'
+import { extractBandcampEmbedHtml, youtubePlaybackStatus } from '../../scripts/lib/source-inspection.mjs'
 import { fetchVettedRemoteUrl } from '../../scripts/lib/source-image-network-policy.mjs'
 import { youtubeId } from '../../scripts/lib/source-url-policy.mjs'
 import { slugify } from '../../scripts/lib/string-utils.mjs'
@@ -37,10 +37,23 @@ const CHANNELS = ['x-bookmark', 'youtube-like', 'nts-like', 'manual-curation']
 const MAX_OFFERED = 8
 const MAX_NOMINATED = 12
 const MAX_PICKS = 5
+// The next unused bookmarks stay out of the X lane so fresh saves keep going to
+// anchors. A supporting use now spends a bookmark as an anchor for good (see
+// pick.mjs orderCandidates), so without this the lane would eat the newest saves.
 const ANCHOR_RESERVE = 7
-const MIN_SIDE = 0.04
-const MIN_AREA = 0.004
+// A supporting mark is a compact visible thing, not a region of the plate.
+export const MAX_MARK_SIDE = 0.45
+export const MAX_MARK_AREA = 0.15
+// Anchor marks keep their hit area: a supporting mark may touch, not cover, it.
+export const ANCHOR_OVERLAP_TOLERANCE = 0.02
 const MAX_OVERLAP = 0.3
+// Tap targets. Landscape plates render as one full-width field
+// (src/styles/runtime-base.css .stage--full-width-plate .plate-field:
+// width 100%, aspect-ratio = plate), so a mark's CSS size is its plate fraction
+// times the viewport width (height: times width x plate height / plate width).
+// The narrowest phone layout the QA covers decides the minimum.
+export const MIN_TAP_PX = 44
+export const PHONE_VIEWPORT_WIDTHS = [375, 390, 852]
 const MIN_IMAGE_SIDE = 200
 // Readers' browsers load supporting media from the published page, so check it
 // the same way: some hosts (for example museum IIIF servers) refuse images
@@ -48,6 +61,40 @@ const MIN_IMAGE_SIDE = 200
 const SITE_REFERER = 'https://daily.nockgarden.com/'
 
 export const supportingEnabled = (env = process.env) => env.PRESS_SUPPORTING_WINDOWS === '1'
+
+// Fixed note strings. Model and network text never reaches notes, review.json
+// or Telegram; details stay in the press log.
+export const SUPPORTING_NOTES = Object.freeze({
+  unmapped: 'Supporting windows skipped: the anchor mark could not be mapped.',
+  noCandidates: 'Supporting windows: no candidate passed history and media checks.',
+  noneChosen: 'Supporting windows: placement chose none.',
+  someRejected: 'Supporting windows: some picks failed placement checks.',
+  callFailed: 'Supporting windows skipped: the placement call failed.',
+  laneFailed: 'Supporting windows skipped: the supporting lane failed.',
+  dropped: 'Supporting windows dropped: the package with them failed a check; anchor only.',
+})
+
+// Smallest plate fractions whose rendered size is at least MIN_TAP_PX on every
+// phone layout, for a landscape plate of this size.
+export function minMarkFractions({ width, height }) {
+  const narrowest = Math.min(...PHONE_VIEWPORT_WIDTHS)
+  const ratio = width > 0 && height > 0 ? height / width : 1
+  const up = (value) => Math.ceil(value * 1000) / 1000
+  return { w: up(MIN_TAP_PX / narrowest), h: up(MIN_TAP_PX / (narrowest * ratio)) }
+}
+
+// A mark must name a specific visible thing. Plain word checks, no model call.
+const GENERIC_MARK = /\b(background|backdrop|empty|blank|negative space|general|generic|overall|whole|entire|anywhere|somewhere|area|region|zone|quadrant|section|portion|expanse|space)\b/i
+const WEAK_WORDS = new Set(['a', 'an', 'the', 'of', 'on', 'in', 'at', 'to', 'and', 'with', 'by', 'from', 'its', 'this', 'that', 'part', 'side', 'left', 'right', 'top', 'bottom', 'upper', 'lower', 'middle', 'center', 'centre', 'corner', 'half', 'plate', 'scene', 'image', 'picture', 'composition', 'texture', 'textured', 'pattern', 'patterned', 'surface', 'field', 'ground', 'color', 'colour', 'colored', 'coloured', 'tone', 'light', 'dark', 'visible', 'mark', 'thing', 'stuff', 'detail', 'details', 'element', 'elements', 'feature', 'object', 'shape', 'form',
+  // Colours and surface adjectives describe a thing; they are not one.
+  'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'violet', 'pink', 'brown', 'black', 'white', 'grey', 'gray', 'beige', 'cream', 'gold', 'golden', 'silver', 'teal', 'coral', 'lavender', 'ochre', 'tan',
+  'woven', 'rough', 'smooth', 'soft', 'glossy', 'matte', 'grainy', 'noisy', 'blurry', 'blurred', 'faded', 'warm', 'cool', 'pale', 'bright', 'deep', 'muted', 'mottled', 'speckled', 'abstract', 'random', 'various', 'some'])
+export function genericMark(text) {
+  const value = String(text || '').toLowerCase()
+  if (!value.trim() || GENERIC_MARK.test(value)) return true
+  const concrete = value.split(/[^a-z0-9-]+/).filter((word) => word.length >= 3 && !WEAK_WORDS.has(word) && !/^\d+$/.test(word))
+  return concrete.length === 0
+}
 
 export function familyKeys(candidate) {
   return [...new Set([candidate.url, ...(candidate.fallback_urls || [])].filter(Boolean).map(sourceKey))]
@@ -164,11 +211,11 @@ async function defaultFetchText(url) {
   throw new Error('too many redirects')
 }
 
-// oEmbed alone passes videos whose embed says "Video unavailable"; the existing
-// helper's playback probe loads the real embed and reads it.
-export const YOUTUBE_STATUS_OPTIONS = { verifyPlayback: true }
+// oEmbed alone passes videos whose embed says "Video unavailable"; the real
+// embed is loaded and read. The check fails closed: only 'playable' is offered,
+// so a browser that cannot launch or a timeout drops the video.
 export const VERIFY_CONCURRENCY = 3
-const defaultYoutubeStatus = (url) => youtubeEmbedStatus(url, YOUTUBE_STATUS_OPTIONS)
+const defaultYoutubeStatus = (url) => youtubePlaybackStatus(url)
 
 async function settleAll(items, work, limit) {
   const results = new Array(items.length)
@@ -204,7 +251,9 @@ function ogImage(html, base) {
 async function verifyUrl(url, candidate, deps) {
   const host = new URL(url).hostname.replace(/^www\./, '')
   if (youtubeId(url) && /(^|\.)youtube\.com$|^youtu\.be$/.test(host)) {
-    if ((await deps.youtubeStatus(url)) === 'unavailable') throw new Error('YouTube video is not embeddable')
+    const status = await Promise.resolve().then(() => deps.youtubeStatus(url)).catch(() => 'unverified')
+    if (status === 'unavailable') throw new Error('YouTube video is not embeddable')
+    if (status !== 'playable') throw new Error('YouTube playback could not be verified')
     const image = await decodeImage(`https://i.ytimg.com/vi/${youtubeId(url)}/hqdefault.jpg`, deps.fetchImage)
     return { media: { kind: 'youtube', url }, image }
   }
@@ -259,41 +308,62 @@ const overlap = (a, b) => {
 }
 const words = (value, limit) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, limit) : '')
 
-// Plain checks on the model's picks. A bad pick is dropped with a reason; only
-// an answer with no picks list at all is a failed attempt.
-export function acceptPlacement(raw, { candidates, anchorBounds }) {
+const polygonArea = (points) => Math.abs(points.reduce((sum, [x1, y1], index) => {
+  const [x2, y2] = points[(index + 1) % points.length]
+  return sum + x1 * y2 - x2 * y1
+}, 0)) / 2
+
+// Plain checks on the model's picks. A bad pick is dropped with a fixed reason
+// code; only an answer with no picks list at all is a failed attempt.
+export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width: 1536, height: 1024 } }) {
   if (!Array.isArray(raw?.picks)) throw new Error('Supporting answer held no picks list')
   const byId = new Map(candidates.map((candidate) => [candidate.id, candidate]))
+  const minimum = minMarkFractions(plate)
   const picks = []
   const rejected = []
-  const reject = (entry, why) => rejected.push(`${words(entry?.candidate_id, 24) || '?'}: ${why}`)
+  // Only an offered id ever leaves here; model text is never echoed.
+  const reject = (entry, check) => rejected.push({ candidate_id: byId.has(entry?.candidate_id) ? entry.candidate_id : null, check })
   for (const entry of raw.picks) {
     const candidate = byId.get(entry?.candidate_id)
-    if (!candidate) { reject(entry, 'not one of the offered candidates'); continue }
-    if (picks.some((pick) => pick.candidate.id === candidate.id)) { reject(entry, 'same source twice'); continue }
+    if (!candidate) { reject(entry, 'not-offered'); continue }
+    if (picks.some((pick) => pick.candidate.id === candidate.id)) { reject(entry, 'same-source-twice'); continue }
     const reason = words(entry.reason, 240)
     const mark = words(entry.mark, 120)
-    if (reason.length < 8 || !mark) { reject(entry, 'no reason tied to a visible mark'); continue }
+    if (reason.length < 8 || !mark) { reject(entry, 'no-reason-or-mark'); continue }
+    if (genericMark(mark)) { reject(entry, 'generic-mark'); continue }
     const b = entry.bounds || {}
     const box = { x: Number(b.x), y: Number(b.y), w: Number(b.w), h: Number(b.h) }
     if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.x < 0 || box.y < 0 || box.w <= 0 || box.h <= 0 || box.x + box.w > 1.001 || box.y + box.h > 1.001) {
-      reject(entry, 'bounds out of range'); continue
+      reject(entry, 'out-of-range'); continue
     }
-    if (box.w < MIN_SIDE || box.h < MIN_SIDE || box.w * box.h < MIN_AREA) { reject(entry, 'mark too small to be a target'); continue }
-    if (anchorBounds && overlap(box, anchorBounds) > MAX_OVERLAP) { reject(entry, 'overlaps the anchor'); continue }
-    if (picks.some((pick) => overlap(box, pick.bounds) > MAX_OVERLAP)) { reject(entry, 'overlaps another supporting mark'); continue }
-    if (picks.length >= MAX_PICKS) { reject(entry, `more than ${MAX_PICKS} picks`); continue }
-    const mapped = acceptMap({ detected_object: { label: entry.label || mark, artifact_type: entry.artifact_type, bounds: box, polygon: entry.polygon } })
+    if (box.w < minimum.w || box.h < minimum.h) { reject(entry, 'too-small-for-phone-tap'); continue }
+    if (box.w > MAX_MARK_SIDE || box.h > MAX_MARK_SIDE || box.w * box.h > MAX_MARK_AREA) { reject(entry, 'too-large'); continue }
+    if (anchorBounds && overlap(box, anchorBounds) > ANCHOR_OVERLAP_TOLERANCE) { reject(entry, 'overlaps-anchor'); continue }
+    if (picks.some((pick) => overlap(box, pick.bounds) > MAX_OVERLAP)) { reject(entry, 'overlaps-supporting'); continue }
+    if (picks.length >= MAX_PICKS) { reject(entry, 'more-than-max'); continue }
+    let mapped
+    try {
+      mapped = acceptMap({ detected_object: { label: entry.label || mark, artifact_type: entry.artifact_type, bounds: box, polygon: entry.polygon } })
+    } catch {
+      reject(entry, 'unmappable'); continue
+    }
+    const bounds = mapped.object.bounds
+    if (bounds.w < minimum.w || bounds.h < minimum.h) { reject(entry, 'too-small-for-phone-tap'); continue }
+    // The viewer clips the tap target to the polygon; a thin contour would
+    // shrink it below the phone minimum, so keep the box then.
+    const polygon = polygonArea(mapped.object.polygon) >= bounds.w * bounds.h * 0.6 ? mapped.object.polygon : rectPolygon(bounds)
     picks.push({
       candidate, reason, mark,
       label: words(entry.label, 80) || mark.slice(0, 80),
       artifact_type: slugify(words(entry.artifact_type, 60) || 'supporting-mark'),
-      bounds: mapped.object.bounds,
-      polygon: mapped.object.polygon,
+      bounds,
+      polygon,
     })
   }
   return { picks, rejected }
 }
+
+const rectPolygon = ({ x, y, w, h }) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map((point) => point.map((value) => Number(value.toFixed(4))))
 
 // The model sees the plate with a numbered strip of candidate images under it.
 // It answers in coordinates of that whole image; picks are mapped back onto
@@ -312,7 +382,7 @@ async function placementSheet(plate, candidates) {
   return { png, scale: (plate.height + strip) / plate.height }
 }
 
-const toPlate = (raw, scale) => (Array.isArray(raw?.picks)
+export const toPlate = (raw, scale) => (Array.isArray(raw?.picks)
   ? { ...raw, picks: raw.picks.map((entry) => (entry?.bounds ? {
       ...entry,
       bounds: { ...entry.bounds, y: Number(entry.bounds.y) * scale, h: Number(entry.bounds.h) * scale },
@@ -320,23 +390,24 @@ const toPlate = (raw, scale) => (Array.isArray(raw?.picks)
     } : entry)) }
   : raw)
 
-// One bounded call. Never throws: a failure is a note and zero picks.
-export async function placeSupporting({ models, brief, plate, map, candidates }) {
-  if (!candidates.length) return { picks: [], rejected: [], asked: false, notes: ['Supporting windows: no candidate passed history and media checks; anchor only.'] }
+// One bounded call. Never throws: a failure is a fixed note and zero picks.
+export async function placeSupporting({ models, brief, plate, map, candidates, log = () => {} }) {
+  if (!candidates.length) return { picks: [], rejected: [], asked: false, notes: [SUPPORTING_NOTES.noCandidates] }
   try {
     const sheet = await placementSheet(plate, candidates)
-    const { system, user } = supportingRequest({ brief, map, candidates })
+    const { system, user } = supportingRequest({ brief, map, candidates, minimum: minMarkFractions(plate), scale: sheet.scale })
     const { picks, rejected } = await models.chatJson({
       step: 'supporting', system, user,
       imageDataUrl: `data:image/png;base64,${sheet.png.toString('base64')}`,
-      accept: (raw) => acceptPlacement(toPlate(raw, sheet.scale), { candidates, anchorBounds: map.object.bounds }),
+      accept: (raw) => acceptPlacement(toPlate(raw, sheet.scale), { candidates, anchorBounds: map.object.bounds, plate }),
     })
     const notes = []
-    if (rejected.length) notes.push(`Supporting picks rejected: ${rejected.join('; ').slice(0, 400)}`)
-    if (!picks.length) notes.push('Supporting windows: placement chose none; anchor only.')
+    if (rejected.length) notes.push(SUPPORTING_NOTES.someRejected)
+    if (!picks.length) notes.push(SUPPORTING_NOTES.noneChosen)
     return { picks, rejected, asked: true, notes }
   } catch (error) {
-    return { picks: [], rejected: [], asked: true, notes: [`Supporting windows skipped: ${String(error.message || error).slice(0, 240)}`] }
+    log(`press: supporting placement failed: ${String(error?.message || error).replace(/\s+/g, ' ').slice(0, 240)}`)
+    return { picks: [], rejected: [], asked: true, notes: [SUPPORTING_NOTES.callFailed] }
   }
 }
 
@@ -345,7 +416,7 @@ export async function placeSupporting({ models, brief, plate, map, candidates })
 // Gathers, verifies and places supporting windows for one edition. Never throws.
 export async function collectSupporting({ store, models, brief, plate, map, source, index, parked, date, ledger, xCandidates, anchorQueue, deps = {}, log = () => {} }) {
   try {
-    if (map.inspection_mode !== 'vision') return { picks: [], notes: ['Supporting windows skipped: the anchor mark could not be mapped.'] }
+    if (map.inspection_mode !== 'vision') return { picks: [], rejected: [], notes: [SUPPORTING_NOTES.unmapped] }
     const cutoff = addDays(date, -SUPPORTING_REPEAT_COOLDOWN_DAYS)
     const previous = previousEditionId({ index, parked, date })
     const editions = [...(parked?.entries || []).map((entry) => entry.manifest_item || entry), ...(index?.editions || [])]
@@ -369,9 +440,28 @@ export async function collectSupporting({ store, models, brief, plate, map, sour
     })
     const candidates = offered.slice(0, MAX_OFFERED).map((candidate, position) => ({ ...candidate, id: `s${position + 1}` }))
     log(`press: supporting pool ${JSON.stringify({ ...audit, verified: offered.length, offered: candidates.length })}`)
-    const placed = await placeSupporting({ models, brief, plate, map, candidates })
+    const placed = await placeSupporting({ models, brief, plate, map, candidates, log })
     return { ...placed, audit: { ...audit, verified: offered.length, offered: candidates.length, media_failed: failed.slice(0, 12) } }
   } catch (error) {
-    return { picks: [], notes: [`Supporting windows skipped: ${String(error.message || error).slice(0, 240)}`] }
+    log(`press: supporting lane failed: ${String(error?.message || error).replace(/\s+/g, ' ').slice(0, 240)}`)
+    return { picks: [], rejected: [], notes: [SUPPORTING_NOTES.laneFailed] }
   }
+}
+
+// Every source family any published or parked edition has shown, anchor or
+// supporting. With supporting windows on, none of them may seed a plate again
+// (Nick: a bookmark shown as a supporting window is used up as an anchor).
+export async function shownSourceKeys({ store, index, parked }) {
+  const keys = new Set()
+  const editions = [...(parked?.entries || []).map((entry) => entry.manifest_item || entry), ...(index?.editions || [])]
+  for (const edition of editions) {
+    if (!edition?.edition_id) continue
+    const bindings = await store.getJson(`editions/${edition.edition_id}/source-bindings.json`).catch(() => null)
+    for (const binding of bindings?.bindings || []) {
+      for (const url of [binding?.source_url, ...(binding?.track_family_urls || [])]) {
+        if (typeof url === 'string' && /^https?:\/\//.test(url)) keys.add(sourceKey(url))
+      }
+    }
+  }
+  return keys
 }

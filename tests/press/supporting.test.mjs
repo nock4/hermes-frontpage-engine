@@ -187,7 +187,7 @@ describe('supporting verification', () => {
     const tweet = await verifySupporting({ ...x(5), channel: 'x-bookmark' }, { fetchImage: image })
     expect(tweet).toMatchObject({ media: { kind: 'image' }, image: { width: 640, height: 480 } })
 
-    const video = await verifySupporting(yt('abc'), { fetchImage: image, youtubeStatus: async () => null })
+    const video = await verifySupporting(yt('abc'), { fetchImage: image, youtubeStatus: async () => 'playable' })
     expect(video).toMatchObject({ media: { kind: 'youtube', url: 'https://www.youtube.com/watch?v=abc' }, image: { url: 'https://i.ytimg.com/vi/abc/hqdefault.jpg' } })
     await expect(verifySupporting(yt('abc'), { fetchImage: image, youtubeStatus: async () => 'unavailable' })).rejects.toThrow(/not embeddable/)
 
@@ -204,9 +204,8 @@ describe('supporting verification', () => {
     await expect(verifySupporting({ ...x(5), channel: 'x-bookmark' }, { fetchImage: async () => picture(90, 90, '#000').jpeg().toBuffer() })).rejects.toThrow(/too small/)
   })
 
-  it('checks YouTube playback in a real embed, not just oEmbed, and verifies a few at a time', async () => {
-    const { YOUTUBE_STATUS_OPTIONS, VERIFY_CONCURRENCY } = await import('../../press/lib/supporting.mjs')
-    expect(YOUTUBE_STATUS_OPTIONS).toEqual({ verifyPlayback: true })
+  it('verifies a few at a time', async () => {
+    const { VERIFY_CONCURRENCY } = await import('../../press/lib/supporting.mjs')
     expect(VERIFY_CONCURRENCY).toBeLessThanOrEqual(4)
   })
 
@@ -248,16 +247,17 @@ describe('supporting placement', () => {
     }, { candidates, anchorBounds })
     expect(picks.map((entry) => entry.candidate.id)).toEqual(['s2'])
     expect(rejected).toHaveLength(7)
-    expect(rejected.join(' ')).toMatch(/range/)
-    expect(rejected.join(' ')).toMatch(/small/)
-    expect(rejected.join(' ')).toMatch(/anchor/)
-    expect(rejected.join(' ')).toMatch(/twice/)
+    const checks = rejected.map((entry) => entry.check).join(' ')
+    expect(checks).toMatch(/range/)
+    expect(checks).toMatch(/small/)
+    expect(checks).toMatch(/anchor/)
+    expect(checks).toMatch(/twice/)
   })
 
   it('takes at most five picks and accepts zero', () => {
     const many = Array.from({ length: 7 }, (_, index) => ({ id: `c${index}`, key: `k${index}` }))
-    const spots = [[0.56, 0.02], [0.76, 0.02], [0.56, 0.4], [0.76, 0.4], [0.56, 0.75], [0.76, 0.75], [0.3, 0.9]]
-    const answer = { picks: many.map((candidate, index) => pick(candidate.id, { x: spots[index][0], y: spots[index][1], w: 0.18, h: 0.09 })) }
+    const spots = [[0.56, 0.0], [0.76, 0.0], [0.56, 0.3], [0.76, 0.3], [0.56, 0.6], [0.76, 0.6], [0.56, 0.8]]
+    const answer = { picks: many.map((candidate, index) => pick(candidate.id, { x: spots[index][0], y: spots[index][1], w: 0.18, h: 0.19 })) }
     expect(acceptPlacement(answer, { candidates: many, anchorBounds }).picks).toHaveLength(5)
     expect(acceptPlacement({ picks: [] }, { candidates, anchorBounds })).toEqual({ picks: [], rejected: [] })
     expect(() => acceptPlacement({ nothing: true }, { candidates, anchorBounds })).toThrow(/picks/)
@@ -400,8 +400,9 @@ describe('press run with supporting windows', () => {
     expect(ledger.used[supportingKey]).toBeUndefined()
     expect(ledger.supporting[supportingKey]).toEqual([{ edition_id: result.editionId, date: '2026-11-11' }])
     expect(builtMessage(result)).toMatch(/^Supporting: /m)
-    const review = await on.store.getJson(`editions/${result.editionId}/review.json`)
-    expect(review.notes.join(' ')).toMatch(/rejected/)
+    const press = await on.store.getJson(`editions/${result.editionId}/press.json`)
+    expect(press.supporting_run.rejected).toEqual([{ candidate_id: null, check: 'not-offered' }]) // only one candidate was offered
+    expect(press.supporting_run.notes.join(' ')).toMatch(/failed placement checks/)
     // The next unused bookmarks are held back for future anchors, so the
     // supporting window here is the YouTube like, and the anchor queue is untouched.
     expect(supportingKey).toBe('youtube.com/watch/vid1')
@@ -414,8 +415,8 @@ describe('press run with supporting windows', () => {
     expect(result.status).toBe('built')
     expect(result.smoke).toMatchObject({ artifacts: 1, bindings: 1 })
     expect(result.supporting).toEqual([])
-    expect(result.notes.join(' ')).toMatch(/Supporting windows skipped/)
-    expect((await on.store.getJson(`editions/${result.editionId}/press.json`)).notes.join(' ')).toMatch(/Supporting windows skipped/)
+    expect(result.notes.join(' ')).not.toMatch(/Supporting/)
+    expect((await on.store.getJson(`editions/${result.editionId}/press.json`)).supporting_run.notes.join(' ')).toMatch(/Supporting windows skipped/)
     expect(await on.store.getJson(PARKED_KEY)).toBeTruthy()
   })
 
@@ -427,7 +428,7 @@ describe('press run with supporting windows', () => {
     expect(result.status).toBe('built')
     expect(result.smoke).toMatchObject({ artifacts: 1, bindings: 1 })
     expect(result.supporting).toEqual([])
-    expect(result.notes.join(' ')).toMatch(/Supporting windows dropped/)
+    expect((await on.store.getJson(`editions/${result.editionId}/press.json`)).supporting_run.notes.join(' ')).toMatch(/Supporting windows dropped/)
     const files = await fs.readdir(path.join(on.store.root, 'editions', result.editionId, 'assets/source-posters'))
     expect(files.some((name) => name.startsWith('binding-module-'))).toBe(false)
     expect((await on.store.getJson(LEDGER_KEY)).supporting).toBeUndefined()
@@ -458,6 +459,6 @@ describe('press run with supporting windows', () => {
     const result = await run(on.store, on.models(), { supportingWindows: true, deps: { loadSource: fakeSource, verifySupporting: async () => { throw new Error('boom') } } })
     expect(result.status).toBe('built')
     expect(result.smoke).toMatchObject({ artifacts: 1 })
-    expect(result.notes.join(' ')).toMatch(/Supporting windows/)
+    expect((await on.store.getJson(`editions/${result.editionId}/press.json`)).supporting_run.notes.join(' ')).toMatch(/Supporting windows/)
   })
 })

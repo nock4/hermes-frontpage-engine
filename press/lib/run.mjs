@@ -15,7 +15,7 @@ import { assembleEdition } from './assemble.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, loadSource, markSkipped, markSupportingUsed, markUsed, normalizeLedger, orderCandidates } from './pick.mjs'
 import { smokeEdition, smokeSite } from './smoke.mjs'
 import { UnusableSource, composeBrief, generatePlate, mapPlate } from './steps.mjs'
-import { collectSupporting } from './supporting.mjs'
+import { SUPPORTING_NOTES, collectSupporting, shownSourceKeys } from './supporting.mjs'
 import { addDays, goLiveAt, localDate } from './time.mjs'
 
 const STATE_KEY = 'press/state.json'
@@ -84,6 +84,17 @@ export function freshnessWarnings({ candidates, source, today }) {
   return warnings
 }
 
+// What press.json keeps about the supporting step: fixed notes and check codes
+// only; the model's own words are limited to each placed pick's mark and reason.
+function supportingRecord(supporting, picks, extraNotes) {
+  return {
+    status: picks.length ? 'placed' : 'none',
+    notes: [...(supporting.notes || []), ...extraNotes],
+    rejected: supporting.rejected || [],
+    ...(supporting.audit ? { audit: supporting.audit } : {}),
+  }
+}
+
 export async function build({
   store, models, now = new Date(), date = null, seedIndex = null, lookaheadDays = 1,
   supportingWindows = false, deps = {}, log = console.log,
@@ -97,7 +108,9 @@ export async function build({
 
   const ledger = normalizeLedger(await store.getJson(LEDGER_KEY))
   const candidates = (await store.getJson(CANDIDATES_KEY))?.candidates || []
-  const queue = orderCandidates(candidates, ledger)
+  // With supporting windows on, any source an edition has already shown
+  // (anchor or supporting) can never seed a plate.
+  const queue = orderCandidates(candidates, ledger, supportingWindows ? { exclude: await shownSourceKeys({ store, index, parked }) } : {})
   const recentEditions = [...parked.entries.map((entry) => entry.manifest_item), ...index.editions].slice(0, 8)
 
   let source = null
@@ -142,8 +155,8 @@ export async function build({
     const produce = async (picks, extraNotes = []) => {
       const edition = await step('assemble', () => assembleEdition({
         date: target, goLiveAt: liveAt, source, brief, plate, map, existingIds, builtAt: now.toISOString(),
-        provenance: { calls: models.calls, ...(supporting ? { notes: [...(supporting.notes || []), ...extraNotes] } : {}) },
-        ...(supporting ? { supporting: picks } : {}),
+        provenance: { calls: models.calls },
+        ...(supporting ? { supporting: picks, supportingRecord: supportingRecord(supporting, picks, extraNotes) } : {}),
       }))
       await step('write', async () => {
         for (const [key, body] of edition.files) {
@@ -165,10 +178,9 @@ export async function build({
       if (!supporting?.picks.length || !['assemble', 'write', 'smoke'].includes(error.step)) throw error
       for (const key of written) await store.delete(key).catch(() => {})
       written = []
-      const dropped = `Supporting windows dropped at ${error.step} (${String(error.message).slice(0, 160)}); anchor only.`
-      log(`press: ${dropped}`)
+      log(`press: supporting windows dropped at ${error.step} (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor only.`)
       supporting.picks = []
-      produced = await produce([], [dropped])
+      produced = await produce([], [SUPPORTING_NOTES.dropped])
     }
     const { edition, entry, smoke } = produced
     const nextParked = { version: 1, entries: [...parked.entries.filter((item) => item.date !== target), entry] }

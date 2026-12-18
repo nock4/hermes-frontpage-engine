@@ -75,7 +75,8 @@ function supportingParts(picks, { base, dimensions, takenIds, clusterId, edition
       label: pick.label,
       artifact_type: pick.artifact_type,
       bounds: pick.bounds,
-      z_index: 20 + position,
+      // Below the anchor (10): the anchor's mark always wins a shared point.
+      z_index: Math.max(1, 9 - position),
       polygon: pick.polygon,
       cluster_id: clusterId,
       mask_path: `${base}/assets/masks/${artifactId}.svg`,
@@ -123,7 +124,7 @@ function supportingParts(picks, { base, dimensions, takenIds, clusterId, edition
   })
 }
 
-export async function assembleEdition({ date, goLiveAt, source, brief, plate, map, existingIds, builtAt = new Date().toISOString(), provenance = {}, supporting = [] }) {
+export async function assembleEdition({ date, goLiveAt, source, brief, plate, map, existingIds, builtAt = new Date().toISOString(), provenance = {}, supporting = [], supportingRecord = null }) {
   const slug = `${brief.slug_base}-v${nextVersion(existingIds, date, brief.slug_base)}`
   const editionId = `${date}-${slug}`
   const base = `/editions/${editionId}`
@@ -286,7 +287,7 @@ export async function assembleEdition({ date, goLiveAt, source, brief, plate, ma
     [key('effects.json'), json({ schema_version: 1, edition_id: editionId, effects: [] })],
     [key('interpretation.json'), json(interpretation)],
     [key('enhancement-plan.json'), json(enhancementPlan)],
-    [key('press.json'), json({ built_at: builtAt, go_live_at: goLiveAt, source_key: source.key, source_url: source.url, image_prompt: plate.prompt || null, model_calls: provenance.calls || [], notes, ...(extras.length ? { supporting: extras.map(({ pick, artifact }) => ({ key: pick.candidate.key, family: pick.candidate.family || [pick.candidate.key], channel: pick.candidate.channel, url: pick.candidate.media.url, artifact_id: artifact.id, mark: pick.mark, reason: pick.reason })) } : {}) })],
+    [key('press.json'), json({ built_at: builtAt, go_live_at: goLiveAt, source_key: source.key, source_url: source.url, image_prompt: plate.prompt || null, model_calls: provenance.calls || [], notes, ...(supportingRecord ? { supporting_run: supportingRecord } : {}), ...(extras.length ? { supporting: extras.map(({ pick, artifact }) => ({ key: pick.candidate.key, family: pick.candidate.family || [pick.candidate.key], channel: pick.candidate.channel, url: pick.candidate.media.url, artifact_id: artifact.id, mark: pick.mark, reason: pick.reason })) } : {}) })],
     [key('assets/plate.png'), plate.png],
     [key('assets/preview.png'), preview],
     [key(`assets/masks/${artifactId}.svg`), maskSvg(object.polygon, plate.width, plate.height)],

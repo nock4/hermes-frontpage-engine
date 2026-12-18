@@ -54,13 +54,15 @@ export function markSkipped(ledger, key, reason, { permanent = false } = {}) {
 
 // Unused first-class candidates, newest first. A candidate with an image saved
 // in the note outranks one whose image still has to be looked up.
-export function orderCandidates(candidates, ledger) {
+// A source already shown as a supporting window is used up as an anchor for
+// good (it may still repeat as supporting); `exclude` adds archive families.
+export function orderCandidates(candidates, ledger, { exclude = null } = {}) {
   const seen = new Set()
   return (Array.isArray(candidates) ? candidates : [])
     .filter((candidate) => candidate && typeof candidate.url === 'string' && tweetId(candidate.url))
     .map((candidate) => ({ ...candidate, key: sourceKey(candidate.url), media_urls: Array.isArray(candidate.media_urls) ? candidate.media_urls : [] }))
     .filter((candidate) => {
-      if (seen.has(candidate.key) || ledger.used[candidate.key] || (ledger.skipped[candidate.key]?.count || 0) >= MAX_SKIPS) return false
+      if (seen.has(candidate.key) || ledger.used[candidate.key] || ledger.supporting?.[candidate.key] || exclude?.has(candidate.key) || (ledger.skipped[candidate.key]?.count || 0) >= MAX_SKIPS) return false
       seen.add(candidate.key)
       return true
     })
