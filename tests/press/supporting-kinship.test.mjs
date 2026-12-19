@@ -24,7 +24,7 @@ import { acceptBrief, acceptMap } from '../../press/lib/steps.mjs'
 import { LocalStore } from '../../press/lib/store.mjs'
 import {
   MAX_OFFERED, SUPPORTING_KEY, VISUAL_LINKS, acceptPlacement, buildSupportingPool, collectSupporting, dateCloseness,
-  imageSignature, minMarkFractions, placementSheet, rankSupporting, visualKinship,
+  imageSignature, minMarkFractions, placementSheet, rankSupporting, toPlate, visualKinship,
 } from '../../press/lib/supporting.mjs'
 
 const fixtureDir = fileURLToPath(new URL('../../press/fixtures/2026-11-10-alliharvard/', import.meta.url))
@@ -245,5 +245,26 @@ describe('kinship: press.json keeps what each pick claims to see', () => {
     })
     const press = JSON.parse(edition.files.get(`editions/${edition.editionId}/press.json`).toString('utf8'))
     expect(press.supporting[0]).toMatchObject({ source_shows: 'a brass hand bell on a table', visual_link: 'silhouette', kinship: { score: 0.61, visual: 0.7, date_days: 3 } })
+  })
+})
+
+describe('kinship: demo4 live answers', () => {
+  it('12-21: a relation naming the object by its concrete words (painted face on the easel board) is about the object', () => {
+    // Live answer, sheet coordinates: rejected relation-not-about-object at e55a208
+    // because the relation says "painted face" while the object head is "painting".
+    const raw = { candidate_id: 's6', source_shows: 'Dimly lit man with bass guitar, head tilted back, mouth wide open mid-shout under warm stage light against dark background', visual_link: 'pose',
+      object: 'pop-art face painting on the easel board', mark: 'screaming open-mouthed face on the easel board painting',
+      relation: 'The painted face on the easel board tips its head back with its mouth flung wide open, the same open-mouthed shouting pose as the singer in the source.',
+      label: 'Screaming pop-art face on the easel board', artifact_type: 'painted-face', bounds: { x: 0.834, y: 0.12, w: 0.146, h: 0.18 } }
+    const candidates = [{ id: 's6', key: 'youtube.com/watch/xuoi2-fbzcy', channel: 'youtube-like', title: 'Seefeel - Polyfusion [Live at Britronica, Moscow, Russia 4/12/1993]', text: '' }]
+    const { picks, rejected } = acceptPlacement(toPlate({ picks: [raw] }, 1.4697), { candidates, anchorBounds: { x: 0.1, y: 0.3, w: 0.3, h: 0.4 }, plate: plateSize })
+    expect(rejected).toEqual([])
+    expect(picks).toHaveLength(1)
+  })
+
+  it('still rejects a relation that names nothing of the object', () => {
+    const candidates = [{ id: 's1', key: 'k', channel: 'youtube-like', title: 'v', text: '' }]
+    const { rejected } = acceptPlacement({ picks: [{ candidate_id: 's1', source_shows: 'a singer with head tilted back mid-shout on a dark stage', visual_link: 'pose', object: 'pop-art face painting on the easel board', mark: 'screaming face on the easel board painting', relation: 'The singer tips his head back with his mouth flung wide open in a shout.', bounds: { x: 0.6, y: 0.1, w: 0.18, h: 0.22 } }] }, { candidates, anchorBounds: { x: 0.1, y: 0.3, w: 0.3, h: 0.4 }, plate: plateSize })
+    expect(rejected).toEqual([{ candidate_id: 's1', check: 'relation-not-about-object' }])
   })
 })

@@ -202,8 +202,11 @@ const ECHO = words_(`echo echoes echoing echoed mirror mirrors mirroring match m
   aesthetic style kind sort`)
 function relationCheck(relation, object) {
   const said = tokens(relation.toLowerCase()).map(singular)
-  const objectNouns = ownerWords(object)
-  if (!objectNouns.some((noun) => said.includes(noun))) return 'relation-not-about-object'
+  // The relation names the object by its owner noun or any concrete word of
+  // the object phrase, in any form ("painted face" for "face painting").
+  const objectNouns = [...ownerWords(object), ...tokens(object.toLowerCase()).filter(isObject).map(singular)]
+  const saidStems = new Set(said.map(stem))
+  if (!objectNouns.some((noun) => said.includes(noun) || saidStems.has(stem(noun)))) return 'relation-not-about-object'
   const objectTokens = new Set(tokens(object.toLowerCase()).map(singular))
   const rest = said.filter((word) => !objectTokens.has(word) && !within(ECHO, word) && isObject(word))
   return rest.length ? null : 'relation-surface-echo-only'
