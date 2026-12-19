@@ -91,7 +91,7 @@ describe('B1: a supporting window is used up as an anchor', () => {
           calls.push({ step })
           if (step === 'brief') return accept(brief)
           if (step === 'map') return accept(map)
-          return accept({ picks: [{ candidate_id: 's1', label: 'brass bell', artifact_type: 'object', mark: 'small brass bell on the piano lid', reason: 'The post shows a hand ringing a brass bell, like this bell on the piano lid', bounds: { x: 0.62, y: 0.1, w: 0.2, h: 0.2 } }] })
+          return accept({ picks: [{ candidate_id: 's1', label: 'brass bell', artifact_type: 'object', mark: 'small brass bell on the piano lid', reason: 'The post shows a hand raising a brass bell with the same flared domed silhouette as this bell on the piano lid', source_shows: 'a polished brass hand bell standing on a wooden table', visual_link: 'silhouette', bounds: { x: 0.62, y: 0.1, w: 0.2, h: 0.2 } }] })
         },
         async generateImage({ accept }) { calls.push({ step: 'plate' }); return accept(png) },
       }
@@ -117,7 +117,7 @@ describe('B1: a supporting window is used up as an anchor', () => {
 describe('B2/N1: supporting marks are compact, named, tappable and clear of the anchor', () => {
   const anchorBounds = { x: 0.05, y: 0.1, w: 0.3, h: 0.4 }
   const candidates = Array.from({ length: 8 }, (_, index) => ({ id: `s${index + 1}`, key: `k${index}` }))
-  const pick = (id, bounds, extra = {}) => ({ candidate_id: id, label: `mark ${id}`, artifact_type: 'object', mark: 'brass doorknob on the green door', reason: 'The post photographs an antique brass doorknob, the same kind as this doorknob', bounds, ...extra })
+  const pick = (id, bounds, extra = {}) => ({ candidate_id: id, label: `mark ${id}`, artifact_type: 'object', mark: 'brass doorknob on the green door', reason: 'The post photographs an antique brass doorknob with the same round polished knob as this doorknob', source_shows: 'an antique round brass doorknob on a green painted door', visual_link: 'form', bounds, ...extra })
   const accept = (picks) => acceptPlacement({ picks }, { candidates, anchorBounds, plate: plateSize })
 
   it('derives the phone minimum from the full-width plate layout so marks render at least 44 CSS px', () => {
@@ -211,7 +211,8 @@ describe('B2/N1: supporting marks are compact, named, tappable and clear of the 
 describe('N3/N5: placement call', () => {
   const W = 1536
   const H = 1024
-  const scale = (H + Math.round(H * 0.24)) / H
+  // Four candidates fill one row of the placement grid.
+  const scale = (H + Math.max(280, Math.round(H * 0.3))) / H
   const toSheet = (bounds) => ({ x: bounds.x, w: bounds.w, y: bounds.y / scale, h: bounds.h / scale })
   const map = { object: { label: 'anchor', bounds: { x: 0.05, y: 0.1, w: 0.3, h: 0.4 } } }
   const brief = { edition_title: 'T', scene_prompt: 'x' }
@@ -221,11 +222,11 @@ describe('N3/N5: placement call', () => {
     const candidates = Array.from({ length: 4 }, (_, index) => ({ id: `s${index + 1}`, key: `k${index}`, channel: 'youtube-like', title: `t${index}`, text: '', image: { jpeg: thumb } }))
     return { plate, candidates }
   }
-  const pick = (id, bounds, extra = {}) => ({ candidate_id: id, label: `mark ${id}`, artifact_type: 'object', mark: 'brass doorknob on the green door', reason: 'The post photographs an antique brass doorknob, the same kind as this doorknob', bounds: toSheet(bounds), ...extra })
+  const pick = (id, bounds, extra = {}) => ({ candidate_id: id, label: `mark ${id}`, artifact_type: 'object', mark: 'brass doorknob on the green door', reason: 'The post photographs an antique brass doorknob with the same round polished knob as this doorknob', source_shows: 'an antique round brass doorknob on a green painted door', visual_link: 'form', bounds: toSheet(bounds), ...extra })
 
   it('N5: maps sheet y and h (and polygon y) back onto the plate by the sheet scale', async () => {
     const { plate, candidates } = await setup()
-    const sheetPick = { candidate_id: 's1', mark: 'brass bell', reason: 'The video is a bell-ringing performance on a brass bell', bounds: { x: 0.6, y: 0.4, w: 0.2, h: 0.2 }, polygon: [[0.6, 0.4], [0.8, 0.4], [0.8, 0.6]] }
+    const sheetPick = { candidate_id: 's1', mark: 'brass bell', reason: 'The video shows a brass bell with the same flared domed silhouette as this brass bell', source_shows: 'a polished brass hand bell standing on a wooden table', visual_link: 'silhouette', bounds: { x: 0.6, y: 0.4, w: 0.2, h: 0.2 }, polygon: [[0.6, 0.4], [0.8, 0.4], [0.8, 0.6]] }
     const mapped = toPlate({ picks: [sheetPick] }, scale)
     expect(mapped.picks[0].bounds).toEqual({ x: 0.6, y: 0.4 * scale, w: 0.2, h: 0.2 * scale })
     expect(mapped.picks[0].polygon[2]).toEqual([0.8, 0.6 * scale])
@@ -359,7 +360,7 @@ describe('N4: fixed notes, nothing from the model in Telegram', () => {
   })
 
   it('placed picks give one Supporting line of source URLs and no Note line', async () => {
-    const { message, press } = await runWith((accept) => accept({ picks: [{ candidate_id: 's1', mark: 'small brass bell on the piano lid', reason: 'The post shows a hand ringing a brass bell, like this bell on the piano lid', label: 'Brass bell', bounds: { x: 0.6, y: 0.1, w: 0.15, h: 0.2 } }] }))
+    const { message, press } = await runWith((accept) => accept({ picks: [{ candidate_id: 's1', mark: 'small brass bell on the piano lid', reason: 'The post shows a hand raising a brass bell with the same flared domed silhouette as this bell on the piano lid', source_shows: 'a polished brass hand bell standing on a wooden table', visual_link: 'silhouette', label: 'Brass bell', bounds: { x: 0.6, y: 0.1, w: 0.15, h: 0.2 } }] }))
     expect(message).toMatch(/^Supporting: https:\/\/www\.youtube\.com\/watch\?v=vid1$/m)
     expect(message).not.toMatch(/^Note: Supporting/m)
     expect(press.supporting_run.status).toBe('placed')
