@@ -1,0 +1,116 @@
+{
+  "interpretation_id": "interp-2026-12-20-ring-faces-past-blurred-bark-v1",
+  "edition_id": "2026-12-20-ring-faces-past-blurred-bark-v1",
+  "plate_read_timestamp": "2026-12-19T11:20:06.364Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "Three octagonal upholstered 'log' segments lie end to end diagonally across a herringbone parquet floor in front of distressed, peeling paneled doors. Their sides are wrapped in a blurred moss-and-lichen bark print, and the ends are tan suede trimmed with metal studs. The nearest end face is large and shows faint concentric growth rings imitating a cut tree.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "wry, hushed, tactile, softly uncanny",
+      "Three octagonal upholstered 'log' segments lie end to end diagonally across a herringbone parquet floor in front of distressed, peeling paneled doors. Their sides are wrapped in a blurred moss-and-lichen bark print, and the ends are tan suede trimmed with metal studs. The nearest end face is large and shows faint concentric growth rings imitating a cut tree.",
+      "octagonal-log",
+      "suede-growth-rings",
+      "low-res-bark"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Large tan suede octagonal end face with faint concentric growth rings"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "tan-suede-octagon-blurred-bark-studded-seam-herringbone",
+      "Large tan suede octagonal end face with faint concentric growth rings",
+      "large tan suede octagonal end face with concentric rings",
+      "moss-print upholstered log sides",
+      "shadowed suede end faces at segment joints",
+      "studded upholstery edge trim",
+      "herringbone oak parquet floor",
+      "peeling painted paneled wall"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: tan-suede-octagon-blurred-bark-studded-seam-herringbone.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-large-tan-suede-octagonal-end-face-w",
+      "kind": "hero",
+      "type": "ringed-suede-aperture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.05,
+        "y": 0.234,
+        "w": 0.362,
+        "h": 0.686
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-large-tan-suede-octagonal-end-face-w-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.05,
+        "y": 0.234,
+        "w": 0.362,
+        "h": 0.686
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

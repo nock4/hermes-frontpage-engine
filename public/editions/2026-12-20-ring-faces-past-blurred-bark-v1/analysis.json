@@ -1,0 +1,85 @@
+{
+  "analysis_id": "analysis-2026-12-20-ring-faces-past-blurred-bark-v1",
+  "edition_id": "2026-12-20-ring-faces-past-blurred-bark-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "Three octagonal upholstered 'log' segments lie end to end diagonally across a herringbone parquet floor in front of distressed, peeling paneled doors. Their sides are wrapped in a blurred moss-and-lichen bark print, and the ends are tan suede trimmed with metal studs. The nearest end face is large and shows faint concentric growth rings imitating a cut tree.",
+  "usable_surfaces": [
+    "large tan suede octagonal end face with concentric rings",
+    "moss-print upholstered log sides",
+    "shadowed suede end faces at segment joints",
+    "studded upholstery edge trim",
+    "herringbone oak parquet floor",
+    "peeling painted paneled wall"
+  ],
+  "detected_objects": [
+    {
+      "label": "Large tan suede octagonal end face with faint concentric growth rings",
+      "artifact_type": "ringed-suede-aperture",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.05,
+        "y": 0.234,
+        "w": 0.362,
+        "h": 0.686
+      },
+      "polygon": [
+        [
+          0.154,
+          0.236
+        ],
+        [
+          0.227,
+          0.24
+        ],
+        [
+          0.301,
+          0.246
+        ],
+        [
+          0.406,
+          0.44
+        ],
+        [
+          0.411,
+          0.579
+        ],
+        [
+          0.411,
+          0.714
+        ],
+        [
+          0.307,
+          0.918
+        ],
+        [
+          0.227,
+          0.91
+        ],
+        [
+          0.148,
+          0.9
+        ],
+        [
+          0.051,
+          0.672
+        ],
+        [
+          0.052,
+          0.543
+        ],
+        [
+          0.058,
+          0.414
+        ]
+      ],
+      "confidence": 0.95,
+      "visual_evidence": "The foreground log ends in a clearly bounded octagon of tan suede with a ring of metal upholstery studs along all eight edges. Faint concentric growth rings radiate from a small center point near its middle, which matches the planned feature directly."
+    }
+  ],
+  "viewport": {
+    "base_width": 1627,
+    "base_height": 967,
+    "aspect_ratio": "1627:967"
+  }
+}

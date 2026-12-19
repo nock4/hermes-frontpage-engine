@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-12-19T11:20:06.364Z",
+  "go_live_at": "2026-12-20T09:00:00.000Z",
+  "source_key": "tweet:2126444203974557758",
+  "source_url": "https://x.com/solisolsoli/status/2126444203974557758",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@solisolsoli: Low-res objects: A photograph of an octagonal upholstered log sculpture with a tan suede ringed end face and blurry bark-print sides, lying diagonally on herringbone parquet in a room with chipped grey-white panelled doors.; Source observation to recompose: octagonal log silhouette with flat faceted sides; Source observation to recompose: tan suede end face with soft growth rings facing viewer; Source observation to recompose: blurred bark-foliage print wrapping the facets;…\nSOURCE-ASPECT NOTE: measured source is portrait/vertical (1160x1450); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nBlurred-bark log world: an octagonal suede-ended trunk sliced into three staggered segments drifting across a tilted herringbone oak field, wide landscape plate, low three-quarter camera, diagonal recession from lower left to upper right, a staggered diagonal procession. Sides wrapped in smeared, low-resolution bark-and-foliage blur of moss green, violet-grey and soot black with pale specks; seams edged in tiny gunmetal studs. Dominant anchor: one large tan suede octagonal face with faint concentric rings facing the viewer. Soft overcast window light, chipped grey-white paint haze dissolving at the top edge.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through staggered diagonal procession / low three-quarter wide landscape plate with diagonal recession from lower left to upper right. log sliced into three staggered octagonal segments with open gaps; oversized ringed suede end face dominating the left third.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Large tan suede octagonal end face with faint concentric growth rings. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nLIMITS\nsoft overcast window daylight, diffuse and shadowless, gentle sheen on suede and oak grain; materials: tan napped suede; blurred photographic bark-print fabric; gunmetal nailhead studs; honey herringbone oak parquet; palette: tan suede and honey oak against moss green, violet-grey and soot black blur, under a grey-white haze. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible text or labels no realistic forest or real tree bark",
+  "model_calls": [
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 63083,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 16707,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 32319,
+      "ok": true
+    }
+  ],
+  "notes": []
+}
