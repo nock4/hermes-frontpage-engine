@@ -581,18 +581,21 @@ export function visualKinship(a, b) {
   return Number(Math.min(1, score).toFixed(4))
 }
 
-const VISUAL_WEIGHT = 0.6
+// Visual kinship leads; save-date closeness scales it by 0.7..1. Bookmarks
+// synced in one batch all read 0 days from the anchor (demo4), so a date can
+// lift a look-alike but never carry a source that does not look related.
+const DATE_FLOOR = 0.7
 
-// Verified candidates ranked by visual kinship with the anchor's source image
-// plus closeness to the anchor's save date; at most MAX_OFFERED. Never throws:
-// an unreadable image ranks last.
+// Verified candidates ranked by visual kinship with the anchor's source image,
+// scaled by closeness to the anchor's save date; at most MAX_OFFERED. Never
+// throws: an unreadable image ranks last.
 export async function rankSupporting(verified, { anchorImage, anchorDate, limit = MAX_OFFERED }) {
   const anchor = anchorImage ? await imageSignature(anchorImage).catch(() => null) : null
   const scored = await Promise.all(verified.map(async (candidate) => {
     const signature = candidate.image?.jpeg ? await imageSignature(candidate.image.jpeg).catch(() => null) : null
     const visual = signature && anchor ? visualKinship(anchor, signature) : 0
     const days = candidate.note_date && anchorDate ? daysApart(candidate.note_date, anchorDate) : null
-    const score = signature ? VISUAL_WEIGHT * visual + (1 - VISUAL_WEIGHT) * dateCloseness(candidate.note_date, anchorDate) : -1
+    const score = signature ? visual * (DATE_FLOOR + (1 - DATE_FLOOR) * dateCloseness(candidate.note_date, anchorDate)) : -1
     return { ...candidate, kinship: { score: Number(score.toFixed(4)), visual, date_days: Number.isFinite(days) ? days : null } }
   }))
   return scored.sort((a, b) => b.kinship.score - a.kinship.score || String(a.key).localeCompare(String(b.key))).slice(0, limit)

@@ -17,9 +17,10 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
-import { normalizeLedger } from '../../press/lib/pick.mjs'
+import { assembleEdition } from '../../press/lib/assemble.mjs'
+import { loadSource, normalizeLedger } from '../../press/lib/pick.mjs'
 import { supportingRequest } from '../../press/lib/prompts.mjs'
-import { acceptMap } from '../../press/lib/steps.mjs'
+import { acceptBrief, acceptMap } from '../../press/lib/steps.mjs'
 import { LocalStore } from '../../press/lib/store.mjs'
 import {
   MAX_OFFERED, SUPPORTING_KEY, VISUAL_LINKS, acceptPlacement, buildSupportingPool, collectSupporting, dateCloseness,
@@ -73,12 +74,19 @@ describe('kinship: a cheap visual signal against the anchor source image', () =>
       await make('far-orange', '#e8623a', '2026-08-01'),
       await make('near-orange', '#e8623a', '2026-12-11'),
       ...await Promise.all(Array.from({ length: 8 }, (_, index) => make(`grey${index}`, '#777777', '2026-10-01'))),
+      // demo4: X bookmarks synced the same day as the anchor all read 0 days
+      // apart; a same-day save that does not look related must not outrank an
+      // older one that clearly does (demo4 12-21: an X post at visual 0.49
+      // ranked above Cindy Sherman at 0.67).
+      await make('today-half', '#2a5bd7', '2026-12-10'),
     ]
     const ranked = await rankSupporting(verified, { anchorImage, anchorDate: '2026-12-10' })
     expect(ranked).toHaveLength(MAX_OFFERED)
     expect(MAX_OFFERED).toBeLessThanOrEqual(8)
     expect(ranked[0].key).toBe('near-orange')
-    expect(ranked.findIndex((entry) => entry.key === 'far-orange')).toBeLessThan(ranked.findIndex((entry) => entry.key === 'near-blue'))
+    const position = (key) => { const found = ranked.findIndex((entry) => entry.key === key); return found === -1 ? Infinity : found }
+    expect(position('far-orange')).toBeLessThan(position('near-blue'))
+    expect(position('far-orange')).toBeLessThan(position('today-half'))
     expect(ranked[0].kinship).toEqual({ score: expect.any(Number), visual: expect.any(Number), date_days: 1 })
     const again = await rankSupporting([...verified].reverse(), { anchorImage, anchorDate: '2026-12-10' })
     expect(again.map((entry) => entry.key)).toEqual(ranked.map((entry) => entry.key))
@@ -215,5 +223,27 @@ describe('kinship: the lane offers candidates in kinship order', () => {
     expect(result.audit.ranking.map((entry) => entry.key)[0]).toMatch(/orange/)
     expect(result.audit.ranking[0]).toMatchObject({ id: 's1', visual: expect.any(Number), date_days: 20 })
     expect(result.notes).toEqual(['Supporting windows: placement chose none.'])
+  })
+})
+
+describe('kinship: press.json keeps what each pick claims to see', () => {
+  it('records source_shows, visual_link and the kinship scores of every placed pick', async () => {
+    const candidate = { ...(await readFixture('candidates.json')).candidates[0], key: 'tweet:2112561050310824352' }
+    const source = await loadSource(candidate, { fetchImage: async () => picture(380, 310, '#f26b3a').jpeg().toBuffer() })
+    const bounds = { x: 0.6, y: 0.1, w: 0.15, h: 0.2 }
+    const pick = {
+      candidate: { id: 's1', key: 'k-s1', family: ['k-s1'], channel: 'youtube-like', title: 't', text: '', url: 'https://www.youtube.com/watch?v=abc', fallback_urls: [],
+        media: { kind: 'youtube', url: 'https://www.youtube.com/watch?v=abc' }, image: { url: 'https://i.ytimg.com/vi/abc/hqdefault.jpg', width: 480, height: 360, jpeg: await jpeg(480, 360, '#224466') },
+        kinship: { score: 0.61, visual: 0.7, date_days: 3 } },
+      label: 'Bell', artifact_type: 'object', reason: 'The bell has the same domed silhouette as the bell in the video.', mark: 'brass bell', object: 'brass bell',
+      source_shows: 'a brass hand bell on a table', visual_link: 'silhouette', bounds, polygon: [[0.6, 0.1], [0.75, 0.1], [0.75, 0.3], [0.6, 0.3]],
+    }
+    const edition = await assembleEdition({
+      date: '2026-12-21', goLiveAt: '2026-12-21T09:00:00.000Z', source, brief: acceptBrief(await readFixture('brief.json')),
+      plate: { png: await picture(1536, 1024, '#e8623a').png().toBuffer(), width: 1536, height: 1024, prompt: 'p' },
+      map: acceptMap(await readFixture('map.json')), existingIds: new Set(), builtAt: '2026-12-20T12:00:00.000Z', supporting: [pick],
+    })
+    const press = JSON.parse(edition.files.get(`editions/${edition.editionId}/press.json`).toString('utf8'))
+    expect(press.supporting[0]).toMatchObject({ source_shows: 'a brass hand bell on a table', visual_link: 'silhouette', kinship: { score: 0.61, visual: 0.7, date_days: 3 } })
   })
 })
