@@ -223,7 +223,7 @@ describe('supporting verification', () => {
 describe('supporting placement', () => {
   const anchorBounds = { x: 0.029, y: 0.138, w: 0.511, h: 0.742 }
   const candidates = [{ id: 's1', key: 'tweet:5' }, { id: 's2', key: 'youtube.com/watch/abc' }, { id: 's3', key: 'x' }]
-  const pick = (id, bounds, extra = {}) => ({ candidate_id: id, reason: 'The post shows a grand piano with its lid raised, like this piano lid edge', mark: 'blue piano lid edge', label: 'Blue piano lid', bounds, ...extra })
+  const pick = (id, bounds, extra = {}) => ({ candidate_id: id, reason: 'The post shows a grand piano with its lid raised, like this piano lid edge', source_shows: 'a black grand piano with its lid raised in a bright hall', visual_link: 'form', mark: 'blue piano lid edge', label: 'Blue piano lid', bounds, ...extra })
 
   it('accepts distinct, in-range, large-enough marks clear of the anchor', () => {
     const { picks, rejected } = acceptPlacement({ picks: [pick('s1', { x: 0.6, y: 0.1, w: 0.15, h: 0.2 }), pick('s2', { x: 0.78, y: 0.5, w: 0.15, h: 0.3 })] }, { candidates, anchorBounds })
@@ -387,7 +387,7 @@ describe('press run with supporting windows', () => {
 
   it('flag on: ships the anchor plus validated picks, records them as supporting uses, and says so', async () => {
     const on = await workspace({ supportingAnswer: { picks: [
-      { candidate_id: 's1', reason: 'The video is a piano recital filmed beside a raised lid like this piano lid', mark: 'the blue piano lid', label: 'Blue piano lid', bounds: { x: 0.6, y: 0.1, w: 0.15, h: 0.2 } },
+      { candidate_id: 's1', reason: 'The video is a piano recital filmed beside a raised lid like this piano lid', source_shows: 'a black grand piano with its lid raised in a bright hall', visual_link: 'form', mark: 'the blue piano lid', label: 'Blue piano lid', bounds: { x: 0.6, y: 0.1, w: 0.15, h: 0.2 } },
       { candidate_id: 's2', reason: 'Too close to the turtle', mark: 'turtle', label: 'Turtle', bounds: { x: 0.1, y: 0.2, w: 0.3, h: 0.4 } },
     ] } })
     const result = await run(on.store, on.models(), { supportingWindows: true })
@@ -421,7 +421,7 @@ describe('press run with supporting windows', () => {
   })
 
   it('flag on: a supporting window the viewer cannot load is dropped and the anchor-only edition ships', async () => {
-    const on = await workspace({ supportingAnswer: { picks: [{ candidate_id: 's1', reason: 'The video is a piano recital filmed beside a raised lid like this piano lid', mark: 'the blue piano lid', label: 'Blue piano lid', bounds: { x: 0.6, y: 0.1, w: 0.15, h: 0.2 } }] } })
+    const on = await workspace({ supportingAnswer: { picks: [{ candidate_id: 's1', reason: 'The video is a piano recital filmed beside a raised lid like this piano lid', source_shows: 'a black grand piano with its lid raised in a bright hall', visual_link: 'form', mark: 'the blue piano lid', label: 'Blue piano lid', bounds: { x: 0.6, y: 0.1, w: 0.15, h: 0.2 } }] } })
     const put = on.store.put.bind(on.store)
     on.store.put = async (key, body) => put(key, key.includes('source-posters/binding-module-') ? Buffer.from('not an image') : body)
     const result = await run(on.store, on.models(), { supportingWindows: true })

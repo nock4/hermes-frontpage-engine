@@ -34,8 +34,8 @@ import { addDays } from './time.mjs'
 
 export const SUPPORTING_KEY = 'press/supporting.json'
 const CHANNELS = ['x-bookmark', 'youtube-like', 'nts-like', 'manual-curation']
-const MAX_OFFERED = 8
-const MAX_NOMINATED = 12
+export const MAX_OFFERED = 8
+const MAX_NOMINATED = 16
 const MAX_PICKS = 5
 // An X supporting pick spends a future anchor for good (pick.mjs), so few per day.
 export const MAX_X_PICKS = 2
@@ -209,6 +209,57 @@ function relationCheck(relation, object) {
   return rest.length ? null : 'relation-surface-echo-only'
 }
 
+// --- visual relation --------------------------------------------------------
+//
+// A pick must say what the source image visibly shows (source_shows), what kind
+// of visual property it shares with the object (visual_link) and, in the
+// relation, name at least one concrete visual property beyond the object's own
+// words. A relation that leans on a title, caption or lyric, or reuses a title
+// word the source image does not visibly show, is a keyword pun, not kinship.
+export const VISUAL_LINKS = Object.freeze(['form', 'shape', 'silhouette', 'gesture', 'pose', 'composition', 'palette', 'colour', 'material', 'texture', 'pattern', 'light', 'scale', 'rhythm'])
+const VISUAL_LINK_ALIASES = { color: 'colour', colours: 'colour', colors: 'colour', shapes: 'shape', forms: 'form', materials: 'material', lighting: 'light', posture: 'pose' }
+const FORM = words_(`shape shapes form forms silhouette silhouettes outline contour profile mass masses curve curves curved curving curl curled
+  curling coil coils coiled spiral spirals spiralling spiraling round rounded circle circles circular ring rings oval ovals sphere spherical
+  orb dome domed arch arches arched arc arcs loop loops looped hoop crescent disc disk cone conical cylinder cylindrical tube tubular column
+  columns pillar vertical vertically horizontal horizontally diagonal diagonals upright tilted tilt slanted slanting angled angular triangle
+  triangular rectangle rectangular grid grids lattice stacked stack stacks layered layers tiered tiers row rows radiating radial fan fanned
+  symmetrical symmetric symmetry mirrored repeated repeating repetition clustered cluster scattered jagged spiky spiked spike spikes spine
+  spines pointed points serrated ridged ridge ridges ribbed rib ribs fold folded folds pleat pleated draped drape drapes knotted knot
+  tangled twisted twist braided braid zigzag wavy wave waves ripple ripples rippled branching branched petal petals segmented bulbous
+  swollen elongated tapering tapered hollow cavity outstretched raised lifted reaching bent bowed crouched crouching kneeling reclining
+  sprawled sprawling seated striding stride mid-stride leaning hunched lunging lunge gazing gaze upturned downturned facing frontal pose
+  posed posture gesture gestures splayed clasped cupped open-armed bulging stretched hanging dangling suspended floating perched coiling
+  centered centred framed cropped close-up closeup overhead aerial backlit silhouetted lit glowing glow shadow shadows shadowed contrast
+  monochrome monochromatic saturated desaturated neon pastel glossy matte translucent transparent reflective metallic iridescent
+  fluffy furry hairy feathered feathery scaly scales smooth rough cracked crackled knobbly knobby lumpy bumpy gnarled faceted chequered
+  checkered dotted spotted striped banded concentric nested interlocking overlapping fringed tasselled tufted spindly bristling`)
+const VISUAL = new Set([...FORM, ...MATERIAL, ...TREATMENT, ...ADJECTIVE])
+const CITES_TITLE = /\b(title|titled|titles|named|name|names|called|caption|captioned|lyric|lyrics|pun|wordplay|says|reads|spelled|literally)\b/
+const STOP = new Set([...FUNCTION, ...ECHO, 'photo', 'photograph', 'song', 'album', 'cover', 'music', 'official', 'the', 'and', 'with', 'from', 'into', 'than', 'then', 'what', 'when', 'like', 'about', 'more', 'most', 'very', 'just', 'over', 'your', 'you', 'not', 'no', 'for'])
+const stem = (word) => {
+  let value = singular(word.toLowerCase().replace(/[^a-z]/g, ''))
+  for (const suffix of ['ing', 'ed', 'er']) if (value.length > suffix.length + 3 && value.endsWith(suffix)) { value = value.slice(0, -suffix.length); break }
+  return value.replace(/(.)\1$/, '$1')
+}
+const contentStems = (text) => tokens(String(text || '').toLowerCase()).filter((word) => word.length >= 3 && !STOP.has(word) && !within(FUNCTION, word)).map(stem)
+const isVisual = (word) => within(VISUAL, word) || VISUAL.has(word.replace(/-/g, ''))
+
+function visualCheck({ relation, object, sourceShows, visualLink, candidate }) {
+  const shows = tokens(sourceShows.toLowerCase())
+  if (shows.filter((word) => word.length >= 3 && !within(FUNCTION, word)).length < 3 || !shows.some(isObject)) return 'no-source-description'
+  if (CITES_TITLE.test(relation.toLowerCase())) return 'relation-cites-title'
+  const titleStems = new Set(contentStems(`${candidate.title || ''} ${candidate.text || ''}`).filter((word) => word.length >= 3))
+  const showStems = new Set(contentStems(sourceShows))
+  const relationStems = contentStems(relation)
+  if (relationStems.some((word) => titleStems.has(word) && !showStems.has(word))) return 'relation-title-pun'
+  const link = VISUAL_LINK_ALIASES[visualLink] || visualLink
+  if (!VISUAL_LINKS.includes(link)) return 'relation-not-visual'
+  const objectStems = new Set(contentStems(object))
+  const said = String(relation).toLowerCase().split(/[^a-z-]+/).filter(Boolean).flatMap((word) => [word, ...word.split('-')])
+  if (!said.some((word) => isVisual(word) && !objectStems.has(stem(word)))) return 'relation-not-visual'
+  return null
+}
+
 export function familyKeys(candidate) {
   return [...new Set([candidate.url, ...(candidate.fallback_urls || [])].filter(Boolean).map(sourceKey))]
 }
@@ -285,8 +336,12 @@ export function buildSupportingPool({ xCandidates = [], notes = [], uses = [], d
   }
   for (const note of notes) if (note && typeof note.url === 'string' && CHANNELS.includes(note.channel) && note.channel !== 'x-bookmark') consider(note)
 
-  // Fresh before repeats; newest saves first; a per-day rotation among equals.
+  // Fresh before repeats; then what Nick saved around the anchor's save date
+  // (newest first when the anchor has no date); a per-day rotation among equals.
+  const anchorDate = anchor?.note_date || null
+  const distance = (candidate) => (anchorDate ? daysApart(candidate.note_date, anchorDate) : 0)
   const ordered = [...lanes.values()].map((lane) => lane.sort((a, b) => Number(a.repeat) - Number(b.repeat)
+    || distance(a) - distance(b)
     || String(b.note_date || '').localeCompare(String(a.note_date || ''))
     || rotation(date, a.key).localeCompare(rotation(date, b.key))))
   const pool = []
@@ -412,6 +467,137 @@ export async function verifySupporting(candidate, deps = {}) {
   throw new Error(errors.join('; ') || 'no media')
 }
 
+// --- kinship ----------------------------------------------------------------
+//
+// A cheap deterministic signal of whether a source LOOKS like it belongs with
+// the anchor: colour distribution (hue x saturation x value histogram),
+// colourfulness, brightness, busyness (edge density: photo vs flat graphic) and
+// aspect. Video posters are judged without their letterbox bars.
+
+const DAY_MS = 86_400_000
+const daysApart = (a, b) => {
+  const left = Date.parse(`${a}T00:00:00Z`)
+  const right = Date.parse(`${b}T00:00:00Z`)
+  return Number.isFinite(left) && Number.isFinite(right) ? Math.round(Math.abs(left - right) / DAY_MS) : Infinity
+}
+
+// 1 for the same days, then the same week, the same fortnight, the same month.
+export function dateCloseness(noteDate, anchorDate) {
+  const days = noteDate && anchorDate ? daysApart(noteDate, anchorDate) : Infinity
+  if (days <= 1) return 1
+  if (days <= 3) return 0.85
+  if (days <= 7) return 0.7
+  if (days <= 14) return 0.5
+  if (days <= 31) return 0.35
+  if (Number.isFinite(days)) return 0.2
+  return 0.1
+}
+
+const HUE_BINS = 12
+const GREY_BINS = 4
+const BINS = HUE_BINS * 4 + GREY_BINS
+const SIDE = 64
+
+export async function imageSignature(buffer) {
+  let input = buffer
+  try {
+    // Cut uniform near-black bars (YouTube hqdefault letterbox) off the edges.
+    // Only whole-width top/bottom bars count; dark picture content stays.
+    const meta = await sharp(buffer).metadata()
+    const trimmed = await sharp(buffer).trim({ background: '#000000', threshold: 20 }).toBuffer({ resolveWithObject: true })
+    if (trimmed.info.width >= meta.width * 0.97 && trimmed.info.height >= 32) input = trimmed.data
+  } catch { /* nothing to trim */ }
+  const { data, info } = await sharp(input).rotate().removeAlpha().resize(SIDE, SIDE, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true })
+  const meta = await sharp(input).metadata()
+  const hist = new Float64Array(BINS)
+  const grey = new Float64Array(SIDE * SIDE)
+  let satSum = 0
+  let valSum = 0
+  for (let index = 0; index < SIDE * SIDE; index += 1) {
+    const r = data[index * info.channels] / 255
+    const g = data[index * info.channels + 1] / 255
+    const b = data[index * info.channels + 2] / 255
+    const max = Math.max(r, g, b)
+    const min = Math.min(r, g, b)
+    const v = max
+    const s = max === 0 ? 0 : (max - min) / max
+    satSum += s
+    valSum += v
+    grey[index] = 0.299 * r + 0.587 * g + 0.114 * b
+    if (s < 0.2 || v < 0.15) { hist[HUE_BINS * 4 + Math.min(GREY_BINS - 1, Math.floor(v * GREY_BINS))] += 1; continue }
+    let h = 0
+    if (max === r) h = ((g - b) / (max - min)) % 6
+    else if (max === g) h = (b - r) / (max - min) + 2
+    else h = (r - g) / (max - min) + 4
+    h = ((h * 60) + 360) % 360
+    const hueBin = Math.floor(h / (360 / HUE_BINS)) % HUE_BINS
+    hist[hueBin * 4 + (s >= 0.55 ? 2 : 0) + (v >= 0.6 ? 1 : 0)] += 1
+  }
+  const total = SIDE * SIDE
+  for (let index = 0; index < BINS; index += 1) hist[index] /= total
+  let edges = 0
+  for (let y = 0; y < SIDE; y += 1) {
+    for (let x = 0; x < SIDE; x += 1) {
+      const here = grey[y * SIDE + x]
+      if (x + 1 < SIDE) edges += Math.abs(here - grey[y * SIDE + x + 1])
+      if (y + 1 < SIDE) edges += Math.abs(here - grey[(y + 1) * SIDE + x])
+    }
+  }
+  return {
+    hist: [...hist], saturation: satSum / total, brightness: valSum / total,
+    busyness: Math.min(1, (edges / (2 * total)) * 6),
+    aspect: meta.width && meta.height ? meta.width / meta.height : 1,
+  }
+}
+
+// Hue-tolerant histogram intersection: neighbouring hues count for half.
+function histogramOverlap(a, b) {
+  let total = 0
+  for (let index = 0; index < BINS; index += 1) {
+    let best = Math.min(a[index], b[index])
+    if (index < HUE_BINS * 4) {
+      const hue = Math.floor(index / 4)
+      const cell = index % 4
+      for (const step of [-1, 1]) {
+        const other = (((hue + step) % HUE_BINS) + HUE_BINS) % HUE_BINS * 4 + cell
+        best = Math.max(best, 0.5 * Math.min(a[index], b[other]))
+      }
+    }
+    total += best
+  }
+  return Math.min(1, total)
+}
+
+// 0..1: how much two images look like relatives.
+export function visualKinship(a, b) {
+  if (!a || !b) return 0
+  const near = (x, y, span) => Math.max(0, 1 - Math.abs(x - y) / span)
+  const aspect = Math.min(a.aspect, b.aspect) / Math.max(a.aspect, b.aspect)
+  const score = 0.62 * histogramOverlap(a.hist, b.hist)
+    + 0.14 * near(a.saturation, b.saturation, 0.5)
+    + 0.1 * near(a.brightness, b.brightness, 0.5)
+    + 0.1 * near(a.busyness, b.busyness, 0.6)
+    + 0.04 * aspect
+  return Number(Math.min(1, score).toFixed(4))
+}
+
+const VISUAL_WEIGHT = 0.6
+
+// Verified candidates ranked by visual kinship with the anchor's source image
+// plus closeness to the anchor's save date; at most MAX_OFFERED. Never throws:
+// an unreadable image ranks last.
+export async function rankSupporting(verified, { anchorImage, anchorDate, limit = MAX_OFFERED }) {
+  const anchor = anchorImage ? await imageSignature(anchorImage).catch(() => null) : null
+  const scored = await Promise.all(verified.map(async (candidate) => {
+    const signature = candidate.image?.jpeg ? await imageSignature(candidate.image.jpeg).catch(() => null) : null
+    const visual = signature && anchor ? visualKinship(anchor, signature) : 0
+    const days = candidate.note_date && anchorDate ? daysApart(candidate.note_date, anchorDate) : null
+    const score = signature ? VISUAL_WEIGHT * visual + (1 - VISUAL_WEIGHT) * dateCloseness(candidate.note_date, anchorDate) : -1
+    return { ...candidate, kinship: { score: Number(score.toFixed(4)), visual, date_days: Number.isFinite(days) ? days : null } }
+  }))
+  return scored.sort((a, b) => b.kinship.score - a.kinship.score || String(a.key).localeCompare(String(b.key))).slice(0, limit)
+}
+
 // --- placement --------------------------------------------------------------
 
 const overlap = (a, b) => {
@@ -468,6 +654,10 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
     if (!tokens(object.toLowerCase()).filter(isObject).some((word) => markWords.has(singular(word)))) { reject(entry, 'mark-not-on-object'); continue }
     const relation = relationCheck(reason, object)
     if (relation) { reject(entry, relation); continue }
+    const sourceShows = words(entry.source_shows, 200)
+    const visualLink = words(entry.visual_link, 30).toLowerCase()
+    const visual = visualCheck({ relation: reason, object, sourceShows, visualLink, candidate })
+    if (visual) { reject(entry, visual); continue }
     const b = entry.bounds || {}
     const box = { x: Number(b.x), y: Number(b.y), w: Number(b.w), h: Number(b.h) }
     if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.x < 0 || box.y < 0 || box.w <= 0 || box.h <= 0 || box.x + box.w > 1.001 || box.y + box.h > 1.001) {
@@ -494,7 +684,7 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
       && spanAt(contour, 'x', bounds.y + bounds.h / 2) >= minimum.w && spanAt(contour, 'y', bounds.x + bounds.w / 2) >= minimum.h
     const polygon = keepContour ? contour : rectPolygon(bounds)
     picks.push({
-      candidate, reason, mark, object,
+      candidate, reason, mark, object, source_shows: sourceShows, visual_link: VISUAL_LINK_ALIASES[visualLink] || visualLink,
       label: words(entry.label, 80) || mark.slice(0, 80),
       artifact_type: slugify(words(entry.artifact_type, 60) || 'supporting-mark'),
       bounds,
@@ -506,21 +696,31 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
 
 const rectPolygon = ({ x, y, w, h }) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map((point) => point.map((value) => Number(value.toFixed(4))))
 
-// The model sees the plate with a numbered strip of candidate images under it.
-// It answers in coordinates of that whole image; picks are mapped back onto
-// the plate and anything that reaches into the strip is out of range.
-async function placementSheet(plate, candidates) {
-  const strip = Math.round(plate.height * 0.24)
-  const cell = Math.floor(plate.width / Math.max(4, candidates.length))
+// The model sees the plate with a labelled grid of the candidate images under
+// it, four to a row and large enough to judge what each image shows. It
+// answers in coordinates of that whole image; picks are mapped back onto the
+// plate and anything that reaches into the grid is out of range.
+const SHEET_COLUMNS = 4
+export async function placementSheet(plate, candidates) {
+  const cell = { w: Math.floor(plate.width / SHEET_COLUMNS), h: Math.max(280, Math.round(plate.height * 0.3)) }
+  const rows = Math.max(1, Math.ceil(candidates.length / SHEET_COLUMNS))
+  const height = plate.height + rows * cell.h
+  const label = 44
   const tiles = await Promise.all(candidates.map(async (candidate, index) => {
-    const thumb = await sharp(candidate.image.jpeg).resize({ width: cell - 12, height: strip - 52, fit: 'inside' }).jpeg().toBuffer()
-    return { input: thumb, left: index * cell + 6, top: plate.height + 46 }
+    const left = (index % SHEET_COLUMNS) * cell.w
+    const top = plate.height + Math.floor(index / SHEET_COLUMNS) * cell.h
+    const thumb = await sharp(candidate.image.jpeg).resize({ width: cell.w - 16, height: cell.h - label - 10, fit: 'inside' }).jpeg().toBuffer()
+    return { input: thumb, left: left + 8, top: top + label }
   }))
-  const labels = candidates.map((candidate, index) => `<text x="${index * cell + 10}" y="${plate.height + 36}" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">${candidate.id}</text>`).join('')
-  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${plate.width}" height="${plate.height + strip}"><rect x="0" y="${plate.height}" width="${plate.width}" height="${strip}" fill="#111"/>${labels}</svg>`)
-  const png = await sharp({ create: { width: plate.width, height: plate.height + strip, channels: 3, background: '#111' } })
+  const labels = candidates.map((candidate, index) => {
+    const left = (index % SHEET_COLUMNS) * cell.w
+    const top = plate.height + Math.floor(index / SHEET_COLUMNS) * cell.h
+    return `<rect x="${left + 1}" y="${top + 1}" width="${cell.w - 2}" height="${cell.h - 2}" fill="none" stroke="#444" stroke-width="2"/><text x="${left + 10}" y="${top + 34}" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#fff">${candidate.id}</text>`
+  }).join('')
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${plate.width}" height="${height}"><rect x="0" y="${plate.height}" width="${plate.width}" height="${height - plate.height}" fill="#111"/>${labels}</svg>`)
+  const png = await sharp({ create: { width: plate.width, height, channels: 3, background: '#111' } })
     .composite([{ input: plate.png, left: 0, top: 0 }, { input: svg, left: 0, top: 0 }, ...tiles]).png().toBuffer()
-  return { png, scale: (plate.height + strip) / plate.height }
+  return { png, scale: height / plate.height, cell, rows }
 }
 
 export const toPlate = (raw, scale) => (Array.isArray(raw?.picks)
@@ -579,10 +779,13 @@ export async function collectSupporting({ store, models, brief, plate, map, sour
       if (result.status === 'fulfilled' && result.value?.image?.jpeg) offered.push(result.value)
       else failed.push(`${pool[position].key}: ${String(result.reason?.message || 'no media').slice(0, 80)}`)
     })
-    const candidates = offered.slice(0, MAX_OFFERED).map((candidate, position) => ({ ...candidate, id: `s${position + 1}` }))
+    const ranked = await rankSupporting(offered, { anchorImage: source.image?.jpeg, anchorDate: source.note_date || null })
+    const candidates = ranked.map((candidate, position) => ({ ...candidate, id: `s${position + 1}` }))
+    const ranking = candidates.map((candidate) => ({ id: candidate.id, key: candidate.key, channel: candidate.channel, ...candidate.kinship }))
     log(`press: supporting pool ${JSON.stringify({ ...audit, verified: offered.length, offered: candidates.length })}`)
+    log(`press: supporting ranking ${JSON.stringify(ranking)}`)
     const placed = await placeSupporting({ models, brief, plate, map, candidates, log })
-    return { ...placed, audit: { ...audit, verified: offered.length, offered: candidates.length, media_failed: failed.slice(0, 12) } }
+    return { ...placed, audit: { ...audit, verified: offered.length, offered: candidates.length, media_failed: failed.slice(0, 12), ranking } }
   } catch (error) {
     log(`press: supporting lane failed: ${String(error?.message || error).replace(/\s+/g, ' ').slice(0, 240)}`)
     return { picks: [], rejected: [], notes: [SUPPORTING_NOTES.laneFailed] }

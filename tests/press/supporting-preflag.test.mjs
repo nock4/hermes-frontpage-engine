@@ -80,13 +80,14 @@ describe('NB1: a supporting mark names a concrete object', () => {
   const candidates = [{ id: 's1', key: 'k1', channel: 'youtube-like' }, { id: 's2', key: 'k2', channel: 'youtube-like' }]
   const anchorBounds = { x: 0.05, y: 0.1, w: 0.3, h: 0.4 }
   const bounds = { x: 0.6, y: 0.55, w: 0.2, h: 0.25 }
-  const accept = (entry) => acceptPlacement({ picks: [{ candidate_id: 's1', label: 'Bell', artifact_type: 'object', bounds, ...entry }] }, { candidates, anchorBounds, plate: plateSize })
+  // Kinship: every pick says what the source image shows and the kind of visual link.
+  const accept = (entry) => acceptPlacement({ picks: [{ candidate_id: 's1', label: 'Bell', artifact_type: 'object', bounds, source_shows: 'a polished brass hand bell standing on a wooden table', visual_link: 'silhouette', ...entry }] }, { candidates, anchorBounds, plate: plateSize })
 
   it('takes the object the window sits on and a relation to that object', () => {
-    const { picks, rejected } = accept({ object: 'brass bell', mark: 'brass bell on the piano lid', relation: 'The video is a bell-ringing performance and this brass bell is the instrument it rings.' })
+    const { picks, rejected } = accept({ object: 'brass bell', mark: 'brass bell on the piano lid', relation: 'The brass bell has the same flared, domed silhouette as the hand bell in the video.' })
     expect(rejected).toEqual([])
     expect(picks[0]).toMatchObject({ object: 'brass bell', mark: 'brass bell on the piano lid' })
-    expect(picks[0].reason).toMatch(/brass bell is the instrument/)
+    expect(picks[0].reason).toMatch(/domed silhouette/)
   })
 
   it('rejects a generic object, a mark that is not on the object, and a relation not about the object', () => {
@@ -100,14 +101,14 @@ describe('NB1: a supporting mark names a concrete object', () => {
     expect(genericMark('upturned profile and draped pink gown of the woman in pink gown')).toBe(false)
     expect(genericMark('far end segment and side')).toBe(true)
     expect(accept({ object: 'woman in pink gown', mark: 'upturned profile and draped pink gown of the woman in pink gown', relation: 'The woman in the pink gown is a costumed figure gazing upward, the same staged pose Cindy Sherman takes in Untitled #92.' }).rejected).toEqual([])
-    expect(accept({ object: 'bald man\'s serene head', mark: 'closed-eyed smiling face of the bald strolling man', relation: 'The bald man\'s calm head stays untroubled while three figures lunge at him, as in the song title.' }).rejected).toEqual([])
+    expect(accept({ object: 'bald man\'s serene head', mark: 'closed-eyed smiling face of the bald strolling man', relation: 'The bald man\'s closed-eyed head tilts back in the same calm upturned pose as the figure on the cover.' }).rejected).toEqual([])
   })
 
   it('rejects a relation that is only a palette or texture echo', () => {
     for (const relation of ['The warm orange tones of the log echo the colours of the image.', 'The log shares the same pixel texture and palette.', 'Its mottled green pattern matches the log.']) {
       expect(accept({ object: 'middle log', mark: 'end face of the middle log', relation }).rejected, relation).toEqual([{ candidate_id: 's1', check: 'relation-surface-echo-only' }])
     }
-    expect(accept({ object: 'middle log', mark: 'end face of the middle log', relation: 'The post shows a felled log being split, and this log is the one in the plate.' }).picks).toHaveLength(1)
+    expect(accept({ object: 'middle log', mark: 'end face of the middle log', relation: 'The post shows a felled log split open with the same pale concentric rings as this log.' }).picks).toHaveLength(1)
   })
 
   it('the prompt asks for the object the window sits on and a relation to that object', () => {
@@ -159,7 +160,7 @@ describe('NB2: the anchor keeps its taps because supporting marks barely touch i
 describe('NB3: archive-only history and the max-side rule', () => {
   it('rejects a long thin mark under the area cap (max side 45%)', () => {
     const candidates = [{ id: 's1', key: 'k1', channel: 'youtube-like' }]
-    const entry = (bounds) => ({ candidate_id: 's1', label: 'Rail', artifact_type: 'object', object: 'brass rail', mark: 'brass rail of the balcony', relation: 'The video is a tour of brass balcony rails like this brass rail.', bounds })
+    const entry = (bounds) => ({ candidate_id: 's1', label: 'Rail', artifact_type: 'object', object: 'brass rail', mark: 'brass rail of the balcony', relation: 'The video shows brass balcony rails with the same curved, polished bars as this brass rail.', source_shows: 'a curved brass balcony rail on a stone building', visual_link: 'form', bounds })
     const run = (bounds) => acceptPlacement({ picks: [entry(bounds)] }, { candidates, anchorBounds: { x: 0, y: 0, w: 0.1, h: 0.1 }, plate: plateSize })
     expect(MAX_MARK_SIDE).toBe(0.45)
     for (const bounds of [{ x: 0.3, y: 0.5, w: 0.6, h: 0.2 }, { x: 0.3, y: 0.5, w: 0.46, h: 0.2 }, { x: 0.6, y: 0.2, w: 0.13, h: 0.6 }]) {
@@ -195,7 +196,7 @@ describe('NB3: archive-only history and the max-side rule', () => {
 
 describe('NB4: at most two supporting X posts per edition', () => {
   const spots = [[0.56, 0.0], [0.76, 0.0], [0.56, 0.3], [0.76, 0.3], [0.56, 0.6], [0.76, 0.6]]
-  const pickAt = (id, index) => ({ candidate_id: id, label: `Bell ${id}`, artifact_type: 'object', object: 'brass bell', mark: 'brass bell on the shelf', relation: 'The post is a photo of a brass bell like this brass bell.', bounds: { x: spots[index][0], y: spots[index][1], w: 0.18, h: 0.19 } })
+  const pickAt = (id, index) => ({ candidate_id: id, label: `Bell ${id}`, artifact_type: 'object', object: 'brass bell', mark: 'brass bell on the shelf', relation: 'The post photographs a brass bell with the same flared domed silhouette as this brass bell.', source_shows: 'a polished brass hand bell standing on a wooden table', visual_link: 'silhouette', bounds: { x: spots[index][0], y: spots[index][1], w: 0.18, h: 0.19 } })
   const anchorBounds = { x: 0.029, y: 0.138, w: 0.511, h: 0.742 }
 
   it('drops a third X pick with its own check but keeps other platforms up to five', () => {
@@ -236,7 +237,7 @@ describe('NB5: minimum marks fit a 360-wide phone', () => {
   it('a contour that pinches the tap span below 44 px at 360 falls back to the box (demo3 2026-12-22 woman in pink gown)', () => {
     const scale = 1.24
     // The live answer, in sheet coordinates, as recorded.
-    const raw = { candidate_id: 's1', object: 'woman in pink gown', mark: 'upturned profile and draped pink gown of the woman in pink gown', relation: 'The woman in the pink gown is a costumed figure gazing upward, the same staged pose Cindy Sherman takes in Untitled #92.', label: 'Woman in pink gown', artifact_type: 'figure',
+    const raw = { candidate_id: 's1', object: 'woman in pink gown', mark: 'upturned profile and draped pink gown of the woman in pink gown', relation: 'The woman in the pink gown is a costumed figure gazing upward, the same staged pose Cindy Sherman takes in Untitled #92.', source_shows: 'a staged photograph of a woman lying on a floor gazing upward', visual_link: 'pose', label: 'Woman in pink gown', artifact_type: 'figure',
       bounds: { x: 0.364, y: 0.472, w: 0.132, h: 0.328 }, polygon: [[0.41, 0.475], [0.43, 0.5], [0.47, 0.53], [0.494, 0.52], [0.49, 0.6], [0.47, 0.8], [0.37, 0.8], [0.395, 0.65], [0.4, 0.52]] }
     const plate = { width: 1536, height: 1024 }
     const { picks } = acceptPlacement(toPlate({ picks: [raw] }, scale), { candidates: [{ id: 's1', key: 'k', channel: 'manual-curation' }], anchorBounds: { x: 0.498, y: 0.221, w: 0.088, h: 0.416 }, plate })
