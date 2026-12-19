@@ -14,6 +14,7 @@ import fs from 'node:fs/promises'
 
 import { INDEX_KEY, PARKED_KEY, normalizeParked } from '../shared/edition-index.js'
 import { currentBranch, publish } from './lib/git.mjs'
+import { ingredientsEnabled } from './lib/ingredients.mjs'
 import { createModels } from './lib/models.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, normalizeLedger, orderCandidates } from './lib/pick.mjs'
 import { build, builtMessage, failedMessage, flip, shouldTellFailure } from './lib/run.mjs'
@@ -100,6 +101,7 @@ async function main() {
         date: option(args, '--date'),
         lookaheadDays: Number.parseInt(env.PRESS_LOOKAHEAD_DAYS || '1', 10),
         supportingWindows: supportingEnabled(env),
+        plateIngredients: ingredientsEnabled(env),
       })
       if (result.status === 'nothing-to-do') {
         console.log('press: nothing to build')

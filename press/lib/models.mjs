@@ -63,6 +63,12 @@ export function createModels({ env = process.env, hermes = { chat: hermesChat, i
         replayed(step)
         return accept(JSON.parse(await fs.readFile(path.join(replayDir, `${step}.json`), 'utf8')))
       }
+      if (recordDir) {
+        // What the model saw: the request and its one image.
+        await record(`${step}-request.json`, `${user}\n`)
+        const image = /^data:image\/(png|jpeg);base64,(.+)$/s.exec(imageDataUrl || '')
+        if (image) await record(`${step}-input.${image[1] === 'png' ? 'png' : 'jpg'}`, Buffer.from(image[2], 'base64'))
+      }
       let raw
       const value = await twice(step, async () => {
         raw = parseJsonObject(await hermes.chat({ system, user, imageDataUrl }, settings))

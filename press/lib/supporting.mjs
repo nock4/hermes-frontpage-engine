@@ -247,14 +247,23 @@ const stem = (word) => {
 const contentStems = (text) => tokens(String(text || '').toLowerCase()).filter((word) => word.length >= 3 && !STOP.has(word) && !within(FUNCTION, word)).map(stem)
 const isVisual = (word) => within(VISUAL, word) || VISUAL.has(word.replace(/-/g, ''))
 
-function visualCheck({ relation, object, sourceShows, visualLink, candidate }) {
-  const shows = tokens(sourceShows.toLowerCase())
-  if (shows.filter((word) => word.length >= 3 && !within(FUNCTION, word)).length < 3 || !shows.some(isObject)) return 'no-source-description'
-  if (CITES_TITLE.test(relation.toLowerCase())) return 'relation-cites-title'
+// A source description names at least three words and one concrete thing.
+export function describesSource(sourceShows) {
+  const shows = tokens(String(sourceShows || '').toLowerCase())
+  return shows.filter((word) => word.length >= 3 && !within(FUNCTION, word)).length >= 3 && shows.some(isObject)
+}
+export const citesTitle = (text) => CITES_TITLE.test(String(text || '').toLowerCase())
+// A word of the title or post text that the source image does not visibly show.
+export function titlePun(text, { candidate, sourceShows }) {
   const titleStems = new Set(contentStems(`${candidate.title || ''} ${candidate.text || ''}`).filter((word) => word.length >= 3))
   const showStems = new Set(contentStems(sourceShows))
-  const relationStems = contentStems(relation)
-  if (relationStems.some((word) => titleStems.has(word) && !showStems.has(word))) return 'relation-title-pun'
+  return contentStems(text).some((word) => titleStems.has(word) && !showStems.has(word))
+}
+
+function visualCheck({ relation, object, sourceShows, visualLink, candidate }) {
+  if (!describesSource(sourceShows)) return 'no-source-description'
+  if (citesTitle(relation)) return 'relation-cites-title'
+  if (titlePun(relation, { candidate, sourceShows })) return 'relation-title-pun'
   const link = VISUAL_LINK_ALIASES[visualLink] || visualLink
   if (!VISUAL_LINKS.includes(link)) return 'relation-not-visual'
   const objectStems = new Set(contentStems(object))
@@ -700,6 +709,31 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
   return { picks, rejected }
 }
 
+// The geometry checks of a mark, shared with plate ingredients: in range,
+// tappable on the narrowest phone, compact, clear of the anchor and of the
+// marks already kept. Returns { bounds, polygon } or { check }.
+export function fitMark({ bounds: b = {}, polygon, label, artifact_type, plate, anchorBounds, others = [] }) {
+  const minimum = minMarkFractions(plate)
+  const box = { x: Number(b?.x), y: Number(b?.y), w: Number(b?.w), h: Number(b?.h) }
+  if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.x < 0 || box.y < 0 || box.w <= 0 || box.h <= 0 || box.x + box.w > 1.001 || box.y + box.h > 1.001) return { check: 'out-of-range' }
+  if (box.w < minimum.w || box.h < minimum.h) return { check: 'too-small-for-phone-tap' }
+  if (box.w > MAX_MARK_SIDE || box.h > MAX_MARK_SIDE || box.w * box.h > MAX_MARK_AREA) return { check: 'too-large' }
+  if (anchorBounds && overlap(box, anchorBounds) > ANCHOR_OVERLAP_TOLERANCE) return { check: 'overlaps-anchor' }
+  if (others.some((other) => overlap(box, other) > MAX_OVERLAP)) return { check: 'overlaps-supporting' }
+  let mapped
+  try {
+    mapped = acceptMap({ detected_object: { label, artifact_type, bounds: box, polygon } })
+  } catch {
+    return { check: 'unmappable' }
+  }
+  const bounds = mapped.object.bounds
+  if (bounds.w < minimum.w || bounds.h < minimum.h) return { check: 'too-small-for-phone-tap' }
+  const contour = mapped.object.polygon
+  const keepContour = polygonArea(contour) >= bounds.w * bounds.h * 0.6
+    && spanAt(contour, 'x', bounds.y + bounds.h / 2) >= minimum.w && spanAt(contour, 'y', bounds.x + bounds.w / 2) >= minimum.h
+  return { bounds, polygon: keepContour ? contour : rectPolygon(bounds) }
+}
+
 const rectPolygon = ({ x, y, w, h }) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map((point) => point.map((value) => Number(value.toFixed(4))))
 
 // The model sees the plate with a labelled grid of the candidate images under
@@ -760,31 +794,39 @@ export async function placeSupporting({ models, brief, plate, map, candidates, l
 
 // --- the whole lane, for run.mjs ---------------------------------------------
 
+// History, pool and media checks shared by supporting windows and plate
+// ingredients (ingredients.mjs): every candidate that may appear today, with
+// real media. Throws only on a broken store; callers turn that into a note.
+export async function verifiedPool({ store, source, index, parked, date, ledger, xCandidates, anchorQueue, deps = {} }) {
+  const cutoff = addDays(date, -SUPPORTING_REPEAT_COOLDOWN_DAYS)
+  const previous = previousEditionId({ index, parked, date })
+  const editions = [...(parked?.entries || []).map((entry) => entry.manifest_item || entry), ...(index?.editions || [])]
+    .filter((edition) => edition?.edition_id && edition.date && (edition.date >= cutoff || edition.edition_id === previous))
+  const archive = []
+  for (const edition of editions) {
+    const bindings = await store.getJson(`editions/${edition.edition_id}/source-bindings.json`).catch(() => null)
+    if (bindings?.bindings) archive.push({ edition_id: edition.edition_id, date: edition.date, bindings: bindings.bindings })
+  }
+  const uses = historyFromArchive({ ledger, archive })
+  const notes = (await store.getJson(SUPPORTING_KEY))?.candidates || []
+  const reservedKeys = anchorQueue.filter((candidate) => candidate.key !== source.key).slice(0, ANCHOR_RESERVE).map((candidate) => candidate.key)
+  const { pool, audit } = buildSupportingPool({ xCandidates, notes, uses, date, previousEditionId: previous, anchor: source, reservedKeys, skipped: ledger.skipped })
+  const verify = deps.verifySupporting || verifySupporting
+  const settled = await settleAll(pool, (candidate) => verify(candidate), VERIFY_CONCURRENCY)
+  const failed = []
+  const offered = []
+  settled.forEach((result, position) => {
+    if (result.status === 'fulfilled' && result.value?.image?.jpeg) offered.push(result.value)
+    else failed.push(`${pool[position].key}: ${String(result.reason?.message || 'no media').slice(0, 80)}`)
+  })
+  return { offered, failed, audit }
+}
+
 // Gathers, verifies and places supporting windows for one edition. Never throws.
 export async function collectSupporting({ store, models, brief, plate, map, source, index, parked, date, ledger, xCandidates, anchorQueue, deps = {}, log = () => {} }) {
   try {
     if (map.inspection_mode !== 'vision') return { picks: [], rejected: [], notes: [SUPPORTING_NOTES.unmapped] }
-    const cutoff = addDays(date, -SUPPORTING_REPEAT_COOLDOWN_DAYS)
-    const previous = previousEditionId({ index, parked, date })
-    const editions = [...(parked?.entries || []).map((entry) => entry.manifest_item || entry), ...(index?.editions || [])]
-      .filter((edition) => edition?.edition_id && edition.date && (edition.date >= cutoff || edition.edition_id === previous))
-    const archive = []
-    for (const edition of editions) {
-      const bindings = await store.getJson(`editions/${edition.edition_id}/source-bindings.json`).catch(() => null)
-      if (bindings?.bindings) archive.push({ edition_id: edition.edition_id, date: edition.date, bindings: bindings.bindings })
-    }
-    const uses = historyFromArchive({ ledger, archive })
-    const notes = (await store.getJson(SUPPORTING_KEY))?.candidates || []
-    const reservedKeys = anchorQueue.filter((candidate) => candidate.key !== source.key).slice(0, ANCHOR_RESERVE).map((candidate) => candidate.key)
-    const { pool, audit } = buildSupportingPool({ xCandidates, notes, uses, date, previousEditionId: previous, anchor: source, reservedKeys, skipped: ledger.skipped })
-    const verify = deps.verifySupporting || verifySupporting
-    const settled = await settleAll(pool, (candidate) => verify(candidate), VERIFY_CONCURRENCY)
-    const failed = []
-    const offered = []
-    settled.forEach((result, position) => {
-      if (result.status === 'fulfilled' && result.value?.image?.jpeg) offered.push(result.value)
-      else failed.push(`${pool[position].key}: ${String(result.reason?.message || 'no media').slice(0, 80)}`)
-    })
+    const { offered, failed, audit } = await verifiedPool({ store, source, index, parked, date, ledger, xCandidates, anchorQueue, deps })
     const ranked = await rankSupporting(offered, { anchorImage: source.image?.jpeg, anchorDate: source.note_date || null })
     const candidates = ranked.map((candidate, position) => ({ ...candidate, id: `s${position + 1}` }))
     const ranking = candidates.map((candidate) => ({ id: candidate.id, key: candidate.key, channel: candidate.channel, ...candidate.kinship }))
