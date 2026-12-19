@@ -95,6 +95,14 @@ describe('NB1: a supporting mark names a concrete object', () => {
     expect(accept({ object: 'brass bell', mark: 'brass bell on the piano lid', relation: 'The video is about a long walk through the city at night.' }).rejected).toEqual([{ candidate_id: 's1', check: 'relation-not-about-object' }])
   })
 
+  it('demo3 live answers: coordinated parts of a named figure, and a mark naming the object\'s owner, are on the object', () => {
+    // 2026-12-22 s3 and 2026-12-23 s2 were dropped by the first version of these checks.
+    expect(genericMark('upturned profile and draped pink gown of the woman in pink gown')).toBe(false)
+    expect(genericMark('far end segment and side')).toBe(true)
+    expect(accept({ object: 'woman in pink gown', mark: 'upturned profile and draped pink gown of the woman in pink gown', relation: 'The woman in the pink gown is a costumed figure gazing upward, the same staged pose Cindy Sherman takes in Untitled #92.' }).rejected).toEqual([])
+    expect(accept({ object: 'bald man\'s serene head', mark: 'closed-eyed smiling face of the bald strolling man', relation: 'The bald man\'s calm head stays untroubled while three figures lunge at him, as in the song title.' }).rejected).toEqual([])
+  })
+
   it('rejects a relation that is only a palette or texture echo', () => {
     for (const relation of ['The warm orange tones of the log echo the colours of the image.', 'The log shares the same pixel texture and palette.', 'Its mottled green pattern matches the log.']) {
       expect(accept({ object: 'middle log', mark: 'end face of the middle log', relation }).rejected, relation).toEqual([{ candidate_id: 's1', check: 'relation-surface-echo-only' }])

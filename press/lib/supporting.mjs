@@ -174,24 +174,14 @@ function ownerWords(text) {
   for (let index = 0; index < list.length; index += 1) {
     const { words } = list[index]
     const head = words.at(-1)
-    if (index > 0 && !OWNER_LINK.has(list[index].link)) return []
+    // "profile and gown of the woman": coordinated parts share the owner.
+    if (index > 0 && !OWNER_LINK.has(list[index].link) && !['and', 'or'].includes(list[index].link)) return []
     if (isObject(head) || (index > 0 && within(MATERIAL, head))) return [singular(head)]
     if (!isPartLike(head) && !(index > 0 && within(POSITION, head))) return []
     const modifiers = words.slice(0, -1).filter(within(MATERIAL, head) ? isObject : isObjectModifier).map(singular)
     if (modifiers.length) return modifiers
   }
   return []
-}
-
-// Every concrete object word a phrase names (for matching mark, object and relation).
-function objectWords(text) {
-  const found = []
-  for (const { words } of phrases(String(text || '').toLowerCase())) {
-    const head = words.at(-1)
-    if (isObject(head)) found.push(singular(head))
-    else if (isPartLike(head)) for (const word of words.slice(0, -1)) if (isObjectModifier(word)) found.push(singular(word))
-  }
-  return [...new Set(found)]
 }
 
 export function genericMark(text) {
@@ -457,8 +447,10 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
     const object = words(entry.object, 80) || mark
     if (reason.length < 8 || !mark) { reject(entry, 'no-reason-or-mark'); continue }
     if (genericMark(object) || genericMark(mark)) { reject(entry, 'generic-mark'); continue }
-    const markNouns = new Set(objectWords(mark))
-    if (!ownerWords(object).some((noun) => markNouns.has(noun))) { reject(entry, 'mark-not-on-object'); continue }
+    // The mark must name the object: some concrete word of the object phrase
+    // (its head or owner, e.g. "man" in "bald man's serene head") appears in it.
+    const markWords = new Set(tokens(mark.toLowerCase()).map(singular))
+    if (!tokens(object.toLowerCase()).filter(isObject).some((word) => markWords.has(singular(word)))) { reject(entry, 'mark-not-on-object'); continue }
     const relation = relationCheck(reason, object)
     if (relation) { reject(entry, relation); continue }
     const b = entry.bounds || {}
