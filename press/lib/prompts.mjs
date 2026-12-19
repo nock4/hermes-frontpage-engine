@@ -121,6 +121,7 @@ const INGREDIENT_BRIEF_RULES = [
   'The anchor source still leads the plate: its anchor feature is the largest and most important thing in the scene.',
   'Plant each ingredient as exactly one distinct, compact, nameable object (its `object`), carrying its `borrow` element, clearly separate from the anchor feature and from the other ingredient objects: not touching, not overlapping, not merged into a pattern.',
   'Each planted object must belong physically to the same world as the anchor: the same light, scale logic, materials and space, so the plate reads as one coherent scene, not a collage or a mood board.',
+  'Re-make each object in the anchor world\'s own medium, material and light, so it is recognisably from its source but native to this plate; never a photographic cut-out, sticker or specimen set on top. Tie each into the scene: resting on, held by, reflected in or lit by something in it.',
   'Borrow only the named element (form, material, palette, object, gesture or pattern). Never a copy of the other source image: no framed pictures, posters, screens, covers, photos or restaged scenes of it.',
   'Name every planted object in the scene_prompt and place each one where it is fully visible, each roughly a sixth to a quarter of the image width.',
 ]
@@ -173,6 +174,7 @@ function plantedLines(planted) {
     'PLANTED',
     `Also plant ${planted.length} smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), and roughly a sixth to a quarter of the image width:`,
     ...planted.map((entry, position) => `${position + 1}. ${compactText(entry.object, 80)}, borrowing ${compactText(entry.borrow, 100)} (${entry.borrow_kind}).`),
+    "Render each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.",
     'Borrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.',
     '',
   ]
@@ -230,6 +232,7 @@ export function ingredientsRequest({ candidates, maxIngredients = 3, maxX = 2 })
       `Choose 0 to ${maxIngredients} saves, at most ${maxX} of them X posts. Zero is fine. Prefer 2 that clearly fit over 3 that stretch: choose a save only when its element would sit naturally in the anchor's world (the same kind of light, material logic and scale), so the plate stays one tight, coherent scene. Never stitch unrelated aesthetics together.`,
       'borrow: the concrete visual element taken from that source image (a form, material, palette, object, gesture or pattern), as seen in the image, in under 15 words. Borrow grammar, not the picture: never a copy of the source image, its framing or its composition.',
       'borrow_kind: one of form, shape, silhouette, gesture, pose, material, texture, pattern, palette, colour, object, light.',
+      'The element is re-made in the anchor\'s world, in its medium, material and light, so it is native to the plate yet recognisable from the source. Prefer a borrowed form, material, pattern or gesture carried by a new object over transplanting the source\'s whole subject as it is.',
       'object: the compact, nameable physical object the element becomes in the plate, 2 to 6 words (for example "coiled copper lantern", "striped paper kite"). One separable thing that a stranger could point at; never a background, wall, floor, sky, region, texture, pattern, light or colour on its own; never a framed picture, poster, screen, cover or photo of the source; different from the anchor\'s own main subject.',
       'source_shows: what that source image itself visibly shows, concretely (subjects, shapes, materials, colours), in under 25 words. Describe the picture, not its title.',
       'why: one sentence on how a stranger would recognise the source in the planted object: a visible property, never a title, caption, word, pun, name, theme or mood.',

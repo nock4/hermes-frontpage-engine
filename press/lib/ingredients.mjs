@@ -181,7 +181,8 @@ export async function chooseIngredients({ store, models, source, index, parked, 
 // The tap box of a found planted object. The object is really there (the map
 // found it), so its box may be adjusted before the usual mark checks:
 //   - an object at least half the phone minimum gets a box padded up to the
-//     minimum around it (demo5 12-21: a flat candy heap 0.146 tall);
+//     minimum, growing away from the anchor (demo5 12-21: a flat candy heap
+//     0.146 tall);
 //   - a box that clips a loose anchor box is trimmed clear of it when at least
 //     half of it remains (demo5 12-21: a mask beside a wide hair column).
 // An adjusted box drops the contour and uses the box itself.
@@ -192,18 +193,29 @@ function tapBox(raw, { plate, anchorBounds }) {
   if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.w <= 0 || box.h <= 0) return { box: raw, adjusted: false }
   const minimum = minMarkFractions(plate)
   let adjusted = false
+  const a = anchorBounds
+  const anchorShare = (candidate) => {
+    if (!a) return 0
+    const iw = Math.max(0, Math.min(candidate.x + candidate.w, a.x + a.w) - Math.max(candidate.x, a.x))
+    const ih = Math.max(0, Math.min(candidate.y + candidate.h, a.y + a.h) - Math.max(candidate.y, a.y))
+    return (iw * ih) / Math.max(1e-9, Math.min(candidate.w * candidate.h, a.w * a.h))
+  }
   for (const [pos, size] of [['x', 'w'], ['y', 'h']]) {
     if (box[size] >= minimum[size] || box[size] < minimum[size] / 2) continue
-    const centre = box[pos] + box[size] / 2
-    box[size] = ceil4(minimum[size])
-    box[pos] = round4(Math.min(Math.max(0, centre - box[size] / 2), 1 - box[size]))
+    const start = box[pos]
+    const end = box[pos] + box[size]
+    const padded = ceil4(minimum[size])
+    const place = (value) => round4(Math.min(Math.max(0, value), 1 - padded))
+    // Centred, or grown from the object's start or its end: whichever covers
+    // least of the anchor (demo5 12-21: centring pushed a box into it).
+    const options = [place((start + end) / 2 - padded / 2), place(start), place(end - padded)]
+      .map((value) => ({ ...box, [pos]: value, [size]: padded }))
+    const best = options.reduce((chosen, option) => (anchorShare(option) < anchorShare(chosen) - 1e-9 ? option : chosen))
+    Object.assign(box, best)
     adjusted = true
   }
-  const a = anchorBounds
   if (a) {
-    const iw = Math.max(0, Math.min(box.x + box.w, a.x + a.w) - Math.max(box.x, a.x))
-    const ih = Math.max(0, Math.min(box.y + box.h, a.y + a.h) - Math.max(box.y, a.y))
-    if ((iw * ih) / Math.max(1e-9, Math.min(box.w * box.h, a.w * a.h)) > ANCHOR_OVERLAP_TOLERANCE) {
+    if (anchorShare(box) > ANCHOR_OVERLAP_TOLERANCE) {
       const right = box.x + box.w
       const bottom = box.y + box.h
       const trims = [

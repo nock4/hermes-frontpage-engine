@@ -169,6 +169,17 @@ describe('ingredients: brief, image prompt and map plant and find each one', () 
     expect(prompt).toMatch(/striped paper kite/)
     expect(prompt).toMatch(/2 smaller/)
     expect(prompt).toMatch(/never a copy|not a copy/i)
+    // demo5 12-22/12-23: planted objects came out as photographic cut-outs in their own light.
+    expect(prompt).toMatch(/plate's own medium/)
+    expect(prompt).toMatch(/cut-out|sticker/)
+  })
+
+  it('the brief and the choice call ask for the element re-made in the plate\'s world, not a transplanted object', () => {
+    const brief = JSON.stringify(JSON.parse(briefRequest({ date: '2026-12-21', source, recentEditions: [], ingredients }).user).ingredient_rules)
+    expect(brief).toMatch(/own medium/)
+    expect(brief).toMatch(/cut-out|sticker/)
+    const choice = JSON.stringify(JSON.parse(ingredientsRequest({ candidates: [] }).user).rules)
+    expect(choice).toMatch(/re-made|remade/)
   })
 
   it('the map is asked for the anchor and each planted object; its raw answer is kept for the checks', async () => {
@@ -227,6 +238,14 @@ describe('ingredients: planted marks must pass the same mark checks', () => {
     const low = check([{ ...candies, bounds: { x: 0.6, y: 0.9, w: 0.2, h: 0.1 } }]).found[0]
     expect(low.bounds.y + low.bounds.h).toBeLessThanOrEqual(1)
     expect(low.bounds.h).toBeGreaterThanOrEqual(min.h)
+  })
+
+  it('demo5 12-21: padding grows away from the anchor instead of cutting through the object', () => {
+    const anchor = { x: 0.176, y: 0, w: 0.573, h: 0.771 }
+    const candies = { id: 'i1', found: true, label: 'heap of candies', bounds: { x: 0.052, y: 0.767, w: 0.212, h: 0.146 } }
+    const [pick] = acceptPlantedMarks([candies], { ingredients, anchorBounds: anchor, plate }).found
+    expect(pick.bounds).toMatchObject({ x: 0.052, y: 0.767, w: 0.212 })
+    expect(pick.bounds.h).toBeGreaterThanOrEqual(minMarkFractions(plate).h)
   })
 
   it('demo5 12-21: a mark whose box clips a corner of a loose anchor box is trimmed clear of it; a mostly covered one is dropped', () => {
