@@ -426,6 +426,21 @@ const polygonArea = (points) => Math.abs(points.reduce((sum, [x1, y1], index) =>
   return sum + x1 * y2 - x2 * y1
 }, 0)) / 2
 
+// Width ('x') or height ('y') of a polygon along the line through `at`
+// (a y for 'x', an x for 'y'): the tap span a finger gets across the mark.
+function spanAt(polygon, axis, at) {
+  const hits = []
+  polygon.forEach((point, index) => {
+    const next = polygon[(index + 1) % polygon.length]
+    const [a, b] = axis === 'x' ? [point[1], next[1]] : [point[0], next[0]]
+    if ((a <= at && b > at) || (b <= at && a > at)) {
+      const t = (at - a) / (b - a)
+      hits.push(axis === 'x' ? point[0] + t * (next[0] - point[0]) : point[1] + t * (next[1] - point[1]))
+    }
+  })
+  return hits.length >= 2 ? Math.max(...hits) - Math.min(...hits) : 0
+}
+
 // Plain checks on the model's picks. A bad pick is dropped with a fixed reason
 // code; only an answer with no picks list at all is a failed attempt.
 export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width: 1536, height: 1024 } }) {
@@ -472,9 +487,12 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
     }
     const bounds = mapped.object.bounds
     if (bounds.w < minimum.w || bounds.h < minimum.h) { reject(entry, 'too-small-for-phone-tap'); continue }
-    // The viewer clips the tap target to the polygon; a thin contour would
-    // shrink it below the phone minimum, so keep the box then.
-    const polygon = polygonArea(mapped.object.polygon) >= bounds.w * bounds.h * 0.6 ? mapped.object.polygon : rectPolygon(bounds)
+    // The viewer clips the tap target to the polygon; a thin or pinched
+    // contour would shrink it below the phone minimum, so keep the box then.
+    const contour = mapped.object.polygon
+    const keepContour = polygonArea(contour) >= bounds.w * bounds.h * 0.6
+      && spanAt(contour, 'x', bounds.y + bounds.h / 2) >= minimum.w && spanAt(contour, 'y', bounds.x + bounds.w / 2) >= minimum.h
+    const polygon = keepContour ? contour : rectPolygon(bounds)
     picks.push({
       candidate, reason, mark, object,
       label: words(entry.label, 80) || mark.slice(0, 80),

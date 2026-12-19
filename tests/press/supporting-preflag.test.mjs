@@ -26,7 +26,7 @@ import { acceptBrief, acceptMap } from '../../press/lib/steps.mjs'
 import { LocalStore } from '../../press/lib/store.mjs'
 import {
   ANCHOR_OVERLAP_TOLERANCE, MAX_MARK_AREA, MAX_MARK_SIDE, MAX_X_PICKS, MIN_TAP_PX, PHONE_VIEWPORT_WIDTHS,
-  acceptPlacement, genericMark, minMarkFractions,
+  acceptPlacement, genericMark, minMarkFractions, toPlate,
 } from '../../press/lib/supporting.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -219,6 +219,35 @@ describe('NB4: at most two supporting X posts per edition', () => {
 // --- NB5 ---------------------------------------------------------------------
 
 describe('NB5: minimum marks fit a 360-wide phone', () => {
+  // Width/height of a polygon along the horizontal/vertical line through its box centre.
+  const span = (polygon, axis, at) => {
+    const hits = []
+    polygon.forEach((point, index) => {
+      const next = polygon[(index + 1) % polygon.length]
+      const [a, b] = axis === 'x' ? [point[1], next[1]] : [point[0], next[0]]
+      if ((a <= at && b > at) || (b <= at && a > at)) {
+        const t = (at - a) / (b - a)
+        hits.push(axis === 'x' ? point[0] + t * (next[0] - point[0]) : point[1] + t * (next[1] - point[1]))
+      }
+    })
+    return hits.length >= 2 ? Math.max(...hits) - Math.min(...hits) : 0
+  }
+
+  it('a contour that pinches the tap span below 44 px at 360 falls back to the box (demo3 2026-12-22 woman in pink gown)', () => {
+    const scale = 1.24
+    // The live answer, in sheet coordinates, as recorded.
+    const raw = { candidate_id: 's1', object: 'woman in pink gown', mark: 'upturned profile and draped pink gown of the woman in pink gown', relation: 'The woman in the pink gown is a costumed figure gazing upward, the same staged pose Cindy Sherman takes in Untitled #92.', label: 'Woman in pink gown', artifact_type: 'figure',
+      bounds: { x: 0.364, y: 0.472, w: 0.132, h: 0.328 }, polygon: [[0.41, 0.475], [0.43, 0.5], [0.47, 0.53], [0.494, 0.52], [0.49, 0.6], [0.47, 0.8], [0.37, 0.8], [0.395, 0.65], [0.4, 0.52]] }
+    const plate = { width: 1536, height: 1024 }
+    const { picks } = acceptPlacement(toPlate({ picks: [raw] }, scale), { candidates: [{ id: 's1', key: 'k', channel: 'manual-curation' }], anchorBounds: { x: 0.498, y: 0.221, w: 0.088, h: 0.416 }, plate })
+    expect(picks).toHaveLength(1)
+    const { bounds, polygon } = picks[0]
+    const width = 360
+    const heightPx = width * (plate.height / plate.width)
+    expect(span(polygon, 'x', bounds.y + bounds.h / 2) * width).toBeGreaterThanOrEqual(MIN_TAP_PX)
+    expect(span(polygon, 'y', bounds.x + bounds.w / 2) * heightPx).toBeGreaterThanOrEqual(MIN_TAP_PX)
+  })
+
   it('includes 360 in the phone widths and a minimum mark renders at least 44 CSS px there', () => {
     expect(PHONE_VIEWPORT_WIDTHS).toContain(360)
     for (const plate of [plateSize, { width: 1536, height: 864 }, { width: 1024, height: 1024 }]) {
