@@ -12,9 +12,10 @@
 
 import { INDEX_KEY, PARKED_KEY, dueEntries, editionDates, mergeParked, normalizeParked, pendingEntries } from '../../shared/edition-index.js'
 import { assembleEdition } from './assemble.mjs'
-import { CANDIDATES_KEY, LEDGER_KEY, loadSource, markSkipped, markUsed, normalizeLedger, orderCandidates } from './pick.mjs'
+import { CANDIDATES_KEY, LEDGER_KEY, loadSource, markSkipped, markSupportingUsed, markUsed, normalizeLedger, orderCandidates } from './pick.mjs'
 import { smokeEdition, smokeSite } from './smoke.mjs'
 import { UnusableSource, composeBrief, generatePlate, mapPlate } from './steps.mjs'
+import { SUPPORTING_NOTES, collectSupporting, shownSourceKeys } from './supporting.mjs'
 import { addDays, goLiveAt, localDate } from './time.mjs'
 
 const STATE_KEY = 'press/state.json'
@@ -83,9 +84,20 @@ export function freshnessWarnings({ candidates, source, today }) {
   return warnings
 }
 
+// What press.json keeps about the supporting step: fixed notes and check codes
+// only; the model's own words are limited to each placed pick's mark and reason.
+function supportingRecord(supporting, picks, extraNotes) {
+  return {
+    status: picks.length ? 'placed' : 'none',
+    notes: [...(supporting.notes || []), ...extraNotes],
+    rejected: supporting.rejected || [],
+    ...(supporting.audit ? { audit: supporting.audit } : {}),
+  }
+}
+
 export async function build({
   store, models, now = new Date(), date = null, seedIndex = null, lookaheadDays = 1,
-  deps = {}, log = console.log,
+  supportingWindows = false, deps = {}, log = console.log,
 }) {
   const sourceLoader = deps.loadSource || loadSource
   const { index } = await step('load', () => readManifest(store, seedIndex))
@@ -96,7 +108,9 @@ export async function build({
 
   const ledger = normalizeLedger(await store.getJson(LEDGER_KEY))
   const candidates = (await store.getJson(CANDIDATES_KEY))?.candidates || []
-  const queue = orderCandidates(candidates, ledger)
+  // With supporting windows on, any source an edition has already shown
+  // (anchor or supporting) can never seed a plate.
+  const queue = orderCandidates(candidates, ledger, supportingWindows ? { exclude: await shownSourceKeys({ store, index, parked }) } : {})
   const recentEditions = [...parked.entries.map((entry) => entry.manifest_item), ...index.editions].slice(0, 8)
 
   let source = null
@@ -133,28 +147,50 @@ export async function build({
 
     const plate = await step('plate', () => generatePlate({ models, brief, source }))
     const map = await step('map', () => mapPlate({ models, brief, plate }))
+    // Supporting windows (PRESS_SUPPORTING_WINDOWS=1) never throw and never block.
+    const supporting = supportingWindows
+      ? await collectSupporting({ store, models, brief, plate, map, source, index, parked, date: target, ledger, xCandidates: candidates, anchorQueue: queue, deps, log })
+      : null
     const existingIds = new Set([...index.editions.map((item) => item.edition_id), ...parked.entries.map((entry) => entry.edition_id)])
-    const edition = await step('assemble', () => assembleEdition({
-      date: target, goLiveAt: liveAt, source, brief, plate, map, existingIds, builtAt: now.toISOString(), provenance: { calls: models.calls },
-    }))
-
-    await step('write', async () => {
-      for (const [key, body] of edition.files) {
-        written.push(key)
-        await store.put(key, body)
-      }
-    })
-
-    const entry = { edition_id: edition.editionId, date: target, go_live_at: liveAt, built_at: now.toISOString(), manifest_item: edition.manifestItem }
+    const produce = async (picks, extraNotes = []) => {
+      const edition = await step('assemble', () => assembleEdition({
+        date: target, goLiveAt: liveAt, source, brief, plate, map, existingIds, builtAt: now.toISOString(),
+        provenance: { calls: models.calls },
+        ...(supporting ? { supporting: picks, supportingRecord: supportingRecord(supporting, picks, extraNotes) } : {}),
+      }))
+      await step('write', async () => {
+        for (const [key, body] of edition.files) {
+          written.push(key)
+          await store.put(key, body)
+        }
+      })
+      const entry = { edition_id: edition.editionId, date: target, go_live_at: liveAt, built_at: now.toISOString(), manifest_item: edition.manifestItem }
+      const liveIndex = mergeParked(index, { version: 1, entries: [...dueEntries(parked, Date.parse(liveAt)), entry] }, Date.parse(liveAt)).index
+      const smoke = await step('smoke', () => smokeEdition({ store, editionId: edition.editionId, index: liveIndex }))
+      return { edition, entry, smoke }
+    }
+    let produced
+    try {
+      produced = await produce(supporting?.picks || [])
+    } catch (error) {
+      // A supporting window must never block an edition: if the package with
+      // them fails, drop them all and ship the anchor-only package.
+      if (!supporting?.picks.length || !['assemble', 'write', 'smoke'].includes(error.step)) throw error
+      for (const key of written) await store.delete(key).catch(() => {})
+      written = []
+      log(`press: supporting windows dropped at ${error.step} (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor only.`)
+      supporting.picks = []
+      produced = await produce([], [SUPPORTING_NOTES.dropped])
+    }
+    const { edition, entry, smoke } = produced
     const nextParked = { version: 1, entries: [...parked.entries.filter((item) => item.date !== target), entry] }
-    const liveIndex = mergeParked(index, { version: 1, entries: [...dueEntries(parked, Date.parse(liveAt)), entry] }, Date.parse(liveAt)).index
-    const smoke = await step('smoke', () => smokeEdition({ store, editionId: edition.editionId, index: liveIndex }))
 
     // Commit point: once the ledger and parked list are written the edition is
     // scheduled. Everything before this can be rerun without leaving a trace
     // that readers can see.
     await step('park', async () => {
       markUsed(ledger, source.key, { edition_id: edition.editionId, date: target })
+      for (const pick of supporting?.picks || []) markSupportingUsed(ledger, pick.candidate.family || [pick.candidate.key], { edition_id: edition.editionId, date: target })
       await store.putJson(LEDGER_KEY, ledger)
       ledgerChanged = false
       await store.putJson(PARKED_KEY, nextParked)
@@ -164,6 +200,7 @@ export async function build({
       status: 'built', date: target, editionId: edition.editionId, title: brief.edition_title, goLiveAt: liveAt,
       liveNow: Date.parse(liveAt) <= now.getTime(), sourceUrl: source.url, notes: edition.notes, smoke, calls: models.calls,
       warnings: freshnessWarnings({ candidates, source, today: localDate(now) }),
+      ...(supporting ? { supporting: supporting.picks.map((pick) => ({ key: pick.candidate.key, channel: pick.candidate.channel, url: pick.candidate.media.url, title: pick.candidate.title })) } : {}),
     }
   } catch (error) {
     error.date = target
@@ -190,6 +227,7 @@ export function builtMessage(result, siteUrl = '') {
     : `Frontpage parked for ${day}: "${result.title}". Goes live 4:00 AM ET.`]
   if (result.liveNow && siteUrl) lines.push(siteUrl.replace(/\/+$/, '/'))
   lines.push(`Source: ${result.sourceUrl}`)
+  if (result.supporting?.length) lines.push(`Supporting: ${result.supporting.map((entry) => entry.url).join(' · ')}`)
   for (const note of result.notes) lines.push(`Note: ${note}`)
   for (const warning of result.warnings || []) lines.push(`Warning: ${warning}`)
   return lines.join('\n')

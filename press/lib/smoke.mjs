@@ -7,13 +7,19 @@ import sharp from 'sharp'
 import { loadEditionPackage, loadManifest } from '../../src/lib/editionLoader.ts'
 import { INDEX_KEY } from '../../shared/edition-index.js'
 
+const TYPES = { json: 'application/json', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml' }
+// The content type the site serves for a key; the viewer checks it for packaged originals.
+export function smokeContentType(key) {
+  return TYPES[/\.([a-z0-9]+)$/i.exec(key)?.[1]?.toLowerCase()] || 'application/octet-stream'
+}
+
 function storeFetch(store, overrides) {
   return async (input) => {
     const pathname = new URL(String(input), 'https://press.local').pathname
     const key = pathname.replace(/^\/+/, '')
     const body = overrides.has(key) ? overrides.get(key) : await store.get(key)
     if (!body) return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain' } })
-    return new Response(body, { status: 200, headers: { 'content-type': key.endsWith('.json') ? 'application/json' : 'application/octet-stream' } })
+    return new Response(body, { status: 200, headers: { 'content-type': smokeContentType(key) } })
   }
 }
 
@@ -37,6 +43,7 @@ export async function smokeEdition({ store, editionId, index }) {
     loaded.edition.plate_asset_path,
     ...loaded.artifactMap.artifacts.map((artifact) => artifact.mask_path),
     ...loaded.sourceBindings.bindings.map((binding) => binding.source_visual?.poster_asset_path),
+    ...loaded.sourceBindings.bindings.map((binding) => binding.source_image_delivery?.asset_path),
     index.editions.find((entry) => entry.edition_id === editionId).preview_asset_path,
   ].filter(Boolean).map((assetPath) => assetPath.replace(/^\/+/, ''))
   for (const key of assetKeys) {

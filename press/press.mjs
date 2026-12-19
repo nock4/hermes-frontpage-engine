@@ -18,6 +18,7 @@ import { createModels } from './lib/models.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, normalizeLedger, orderCandidates } from './lib/pick.mjs'
 import { build, builtMessage, failedMessage, flip, shouldTellFailure } from './lib/run.mjs'
 import { storeFromEnv } from './lib/store.mjs'
+import { supportingEnabled } from './lib/supporting.mjs'
 import { tell } from './lib/telegram.mjs'
 import { sendMorningPost } from './lib/morning.mjs'
 import { localDate } from './lib/time.mjs'
@@ -98,6 +99,7 @@ async function main() {
         store, models, now, seedIndex,
         date: option(args, '--date'),
         lookaheadDays: Number.parseInt(env.PRESS_LOOKAHEAD_DAYS || '1', 10),
+        supportingWindows: supportingEnabled(env),
       })
       if (result.status === 'nothing-to-do') {
         console.log('press: nothing to build')

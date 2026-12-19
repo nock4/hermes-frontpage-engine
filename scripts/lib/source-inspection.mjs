@@ -48,7 +48,7 @@ function absoluteUrl(url, base) {
   }
 }
 
-function extractBandcampEmbedHtml(html) {
+export function extractBandcampEmbedHtml(html) {
   const raw = extractMeta(html, [/data-embed=["']([^"']+)["']/i])
   if (!raw) return null
   try {
@@ -148,7 +148,9 @@ function startTemporaryEmbedOrigin() {
   })
 }
 
-async function browserVerifiedYouTubeEmbedStatus(videoId) {
+// reportPlayable: also say 'playable' when a player loaded and showed no
+// unavailable notice. Off by default so existing callers keep their answers.
+async function browserVerifiedYouTubeEmbedStatus(videoId, { reportPlayable = false } = {}) {
   let browser = null
   let temporaryOrigin = null
   try {
@@ -177,7 +179,13 @@ async function browserVerifiedYouTubeEmbedStatus(videoId) {
       const classified = classifyYouTubeEmbedFrameText(lastBodyText)
       if (classified) return classified
     }
-    return classifyYouTubeEmbedFrameText(lastBodyText)
+    const finalStatus = classifyYouTubeEmbedFrameText(lastBodyText)
+    if (finalStatus || !reportPlayable) return finalStatus
+    const frame = page.frames().find((candidate) => candidate.url().includes(`/embed/${videoId}`))
+    if (!frame) return null
+    const players = await frame.locator('.html5-video-player').count().catch(() => 0)
+    const errors = await frame.locator('.ytp-error').count().catch(() => 1)
+    return players > 0 && errors === 0 ? 'playable' : null
   } catch {
     return null
   } finally {
@@ -246,6 +254,25 @@ export async function youtubeEmbedStatus(sourceUrl, { verifyPlayback = true } = 
   const status = verifyPlayback ? await browserVerifiedYouTubeEmbedStatusWithTimeout(videoId) : null
   youtubeEmbedStatusCache.set(cacheKey, status)
   return status
+}
+
+// For callers that must fail closed. 'playable' only when the real embed
+// loaded a player with no unavailable notice; 'unavailable' when oEmbed or the
+// embed says so; 'unverified' for anything else (browser launch failure,
+// timeout, no frame), which such callers treat as not playable.
+export async function youtubePlaybackStatus(sourceUrl, {
+  probe = (videoId) => browserVerifiedYouTubeEmbedStatus(videoId, { reportPlayable: true }),
+  timeoutMs = 30_000,
+} = {}) {
+  const videoId = isYouTubeVideoUrl(sourceUrl) ? youtubeId(sourceUrl) : null
+  if (!videoId) return 'unverified'
+  if ((await youtubeEmbedStatus(sourceUrl, { verifyPlayback: false })) === 'unavailable') return 'unavailable'
+  try {
+    const status = await withTimeout(Promise.resolve().then(() => probe(videoId)), timeoutMs, `YouTube playback probe timed out after ${timeoutMs}ms`)
+    return status === 'playable' || status === 'unavailable' ? status : 'unverified'
+  } catch {
+    return 'unverified'
+  }
 }
 
 const visualImageHealthCache = new Map()

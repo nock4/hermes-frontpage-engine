@@ -15,6 +15,7 @@ pick -> brief -> plate -> map -> assemble -> write -> smoke -> park -> push -> t
 | brief | Reads the source image and writes the scene brief (also says if the image is unusable) | 1 |
 | plate | Generates the landscape plate | 1 |
 | map | Finds the source-bearing mark in the plate | 1 |
+| supporting | Only with `PRESS_SUPPORTING_WINDOWS=1`: places 0-5 more saved sources on other marks | 0-1 |
 | assemble | Writes the edition package the viewer already reads | 0 |
 | write | Writes the files under `public/editions/` | 0 |
 | smoke | Loads the package with the viewer's own loader | 0 |
@@ -64,6 +65,49 @@ The trade-offs of running on the Mac:
   could not be fetched is tried once more, then dropped.
 - Code changes go through pull requests. The press never edits code.
 
+## Supporting windows (off unless `PRESS_SUPPORTING_WINDOWS=1`)
+
+With the flag unset the press behaves exactly as described above. With it set,
+after `map` the press adds a bounded supporting step (`press/lib/supporting.mjs`)
+that never blocks an edition:
+
+1. **Pool.** `sync-candidates` also reads the supporting lanes into
+   `press/data/supporting.json` (not committed): YouTube likes
+   (`00 - Capture/youtube`, `Inbox/youtube`), NTS liked-track maps
+   (`nts-liked-tracks-source-map*.md`; a track's YouTube URL and its saved
+   Bandcamp/SoundCloud fallback are one family) and curated museum notes
+   (`00 - Capture/frontpage-intake`). Saved X bookmarks with images come from the
+   bookmark list, minus the anchor and the next seven anchor candidates (kept for
+   future anchors).
+2. **Repeat rules.** The anchor stays one-use across the archive. A supporting
+   source may repeat after 30 days, never if it was in the previous edition,
+   never twice in one edition. A cooldown hit on any URL of a family (an X status
+   id; an NTS track) blocks the whole family. History is the ledger (anchor and
+   supporting uses) plus the published `source-bindings.json` of every edition
+   in the cooldown window and the previous edition.
+3. **Media.** Each nominee must fetch real media: an image (X, museum `og:image`),
+   an embeddable YouTube video (oEmbed), a Bandcamp player or a SoundCloud track.
+4. **Placement.** One bounded `hermes chat` vision call (step `supporting`) sees
+   the plate with a numbered strip of up to eight verified candidates under it and
+   returns 0-5 picks (at most 2 of them X posts, since a supporting X post can
+   never anchor later). Each pick names the concrete `object` the window sits on,
+   the visible `mark` on it, and a `relation`: one sentence on how the source
+   relates to that object (a colour/palette/texture echo alone does not count).
+   Plain checks drop picks whose object or mark is a background, surface,
+   region, material, texture, light or position-only name, whose mark is not on
+   the object, whose relation does not name the object or is only an echo, that
+   are out of range, smaller than 44 CSS px on a 360-wide phone, larger than 45%
+   of a side or 15% of the plate, cover more than 2% of the anchor, overlap each
+   other or repeat a source. The viewer stacks smaller boxes on top (z_index only
+   breaks ties), so the 2% overlap rule is what keeps the anchor's taps. Zero
+   picks is a valid answer.
+5. **Package.** Each pick becomes a module artifact + binding in the shapes the
+   viewer already reads; `press.json` lists them, the ledger records them under
+   `supporting` with their date, and the Telegram message gets a `Supporting:` line.
+
+Any failure in this step is a note in `press.json` / `review.json` and the
+edition ships with the anchor only.
+
 ## Going live without a scheduler
 
 A built edition is committed under `public/editions/` and listed in
@@ -105,6 +149,7 @@ public/press/parked.json         built editions waiting for their go-live time
 press/data/ledger.json           sources already used or ruled out (committed)
 press/data/candidates.json       saved bookmarks read from the vault (not committed)
 press/data/state.json            last failure notice, to avoid repeats (not committed)
+press/data/supporting.json       supporting-lane notes read from the vault (flag on only; not committed)
 ```
 
 The bookmark list stays out of git because this repository is public.
@@ -134,6 +179,7 @@ PRESS_VAULT=<vault dir> npm run press:sync -- --dry-run
 | `PRESS_LOOKAHEAD_DAYS` | How many days ahead to keep built (default 1) |
 | `PRESS_REPLAY_DIR` | Answer every model call from recorded files (`brief.json`, `map.json`, `plate.png`) |
 | `PRESS_RECORD_DIR` | Save live model answers in that layout |
+| `PRESS_SUPPORTING_WINDOWS` | `1` adds supporting windows (see above). Unset or anything else: off |
 | `PRESS_VAULT` | Obsidian vault directory the bookmark list is read from. Keep it outside `~/Documents`, Desktop and Downloads (for example `~/Projects/nicks-mind-map`) so `node` needs no macOS privacy grant. If the directory is missing the job stops and says so on Telegram |
 
 The only secret is the Telegram bot token, kept in a private env file outside
