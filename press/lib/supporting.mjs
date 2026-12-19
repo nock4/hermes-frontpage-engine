@@ -169,7 +169,7 @@ const isStrict = (word) => [REGION, BACKDROP, TREATMENT].some((set) => within(se
 
 // The object a mark sits on: the first head when it is an object, else a plain
 // noun in front of a part word, else the owner named after "of/on/in".
-export function ownerWords(text) {
+function ownerWords(text) {
   const list = phrases(String(text || '').toLowerCase())
   for (let index = 0; index < list.length; index += 1) {
     const { words } = list[index]
@@ -184,7 +184,7 @@ export function ownerWords(text) {
 }
 
 // Every concrete object word a phrase names (for matching mark, object and relation).
-export function objectWords(text) {
+function objectWords(text) {
   const found = []
   for (const { words } of phrases(String(text || '').toLowerCase())) {
     const head = words.at(-1)
