@@ -166,31 +166,10 @@
       "reason": "Artifact candidate (angular-field-notch) selected from interpretation."
     },
     {
-      "target_id": "module-voice-contour-node",
-      "target_kind": "artifact",
-      "artifact_id": "module-voice-contour-node",
-      "priority": 7,
-      "techniques": [
-        "paint-bleed-reveal",
-        "restoration-scan"
-      ],
-      "source_classes": [
-        "web",
-        "article"
-      ],
-      "activation": {
-        "hover": true,
-        "click": true,
-        "drag": false,
-        "hold": false
-      },
-      "reason": "Artifact candidate (crimson-node) selected from interpretation."
-    },
-    {
       "target_id": "module-generated-pose-fold",
       "target_kind": "artifact",
       "artifact_id": "module-generated-pose-fold",
-      "priority": 8,
+      "priority": 7,
       "techniques": [
         "threshold-scan-reveal",
         "restoration-scan"
@@ -211,7 +190,7 @@
       "target_id": "module-puzzle-grid-interruption",
       "target_kind": "artifact",
       "artifact_id": "module-puzzle-grid-interruption",
-      "priority": 9,
+      "priority": 8,
       "techniques": [
         "threshold-scan-reveal",
         "restoration-scan"
@@ -234,5 +213,5 @@
     "restoration-scan",
     "pigment-crack-annotation"
   ],
-  "runtime_note": "Generated automatically from 9 artifacts and scene family heuristics."
+  "runtime_note": "Generated automatically from 8 artifacts and scene family heuristics."
 }

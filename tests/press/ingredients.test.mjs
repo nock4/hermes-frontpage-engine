@@ -8,6 +8,7 @@
 //   ingredients ship as supporting windows on their own marks. Any failure
 //   leaves today's anchor-only edition.
 
+import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -409,4 +410,21 @@ describe('ingredients: the whole build', () => {
     expect(asked).toBe(0)
     expect(result).toMatchObject({ ingredients: [], notes: [INGREDIENT_NOTES.noCandidates] })
   })
+})
+
+describe('ingredients: the vault sync reads the supporting lanes for ingredients too', () => {
+  const runSync = (env) => new Promise((resolve, reject) => {
+    execFile(process.execPath, [fileURLToPath(new URL('../../press/sync-candidates.mjs', import.meta.url))], { env: { PATH: process.env.PATH, ...env } }, (error, stdout, stderr) => (error ? reject(new Error(stderr || error.message)) : resolve(stdout)))
+  })
+  it('writes press/supporting.json with PRESS_PLATE_INGREDIENTS=1 and not with every flag off', async () => {
+    const vault = await fs.mkdtemp(path.join(os.tmpdir(), 'press-vault-'))
+    await fs.mkdir(path.join(vault, '00 - Capture/youtube'), { recursive: true })
+    await fs.writeFile(path.join(vault, '00 - Capture/youtube/force-field.md'), '---\nsource: "youtube"\ntitle: "Force Field"\nurl: "https://www.youtube.com/watch?v=mRarIiZllbs"\n---\n\n# Force Field\n')
+    const on = await fs.mkdtemp(path.join(os.tmpdir(), 'press-sync-on-'))
+    await runSync({ PRESS_VAULT: vault, PRESS_STORE: `local:${on}`, PRESS_PLATE_INGREDIENTS: '1' })
+    expect(JSON.parse(await fs.readFile(path.join(on, 'press/supporting.json'), 'utf8')).candidates).toHaveLength(1)
+    const off = await fs.mkdtemp(path.join(os.tmpdir(), 'press-sync-off-'))
+    await runSync({ PRESS_VAULT: vault, PRESS_STORE: `local:${off}` })
+    await expect(fs.access(path.join(off, 'press/supporting.json'))).rejects.toThrow()
+  }, 30_000)
 })

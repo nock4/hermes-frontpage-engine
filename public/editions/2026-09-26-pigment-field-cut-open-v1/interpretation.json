@@ -28,8 +28,8 @@
       "Clumsy redraw scrape",
       "Sprite silhouette slash",
       "Match-cut field",
-      "Voice contour node",
-      "Generated-pose fold"
+      "Generated-pose fold",
+      "Puzzle-grid interruption"
     ],
     "dominant_surfaces": [
       "paint"
@@ -66,7 +66,7 @@
       "id": "hero-gallery-pigment-ground",
       "kind": "hero",
       "type": "mottled-fragment-field",
-      "strength": 0.99,
+      "strength": 0.95,
       "bounds": {
         "x": 0.286,
         "y": 0.142,
@@ -82,7 +82,7 @@
       "id": "hero-mid-century-connection-seam",
       "kind": "hero",
       "type": "cutaway-seam",
-      "strength": 0.99,
+      "strength": 0.9199999999999999,
       "bounds": {
         "x": 0.395,
         "y": 0.145,
@@ -98,7 +98,7 @@
       "id": "module-pixel-snapped-break",
       "kind": "module",
       "type": "pixel-tile-break",
-      "strength": 0.786168,
+      "strength": 0.72,
       "bounds": {
         "x": 0.029,
         "y": 0.409,
@@ -114,7 +114,7 @@
       "id": "module-clumsy-redraw-scrape",
       "kind": "module",
       "type": "scribbled-aperture",
-      "strength": 0.7663080000000001,
+      "strength": 0.6900000000000001,
       "bounds": {
         "x": 0.466,
         "y": 0.499,
@@ -130,7 +130,7 @@
       "id": "module-sprite-silhouette-slash",
       "kind": "module",
       "type": "detached-diagonal-slash",
-      "strength": 0.727944,
+      "strength": 0.66,
       "bounds": {
         "x": 0.786,
         "y": 0.294,
@@ -146,7 +146,7 @@
       "id": "module-match-cut-field",
       "kind": "module",
       "type": "angular-field-notch",
-      "strength": 0.704988,
+      "strength": 0.63,
       "bounds": {
         "x": 0.628,
         "y": 0.169,
@@ -159,26 +159,10 @@
       ]
     },
     {
-      "id": "module-voice-contour-node",
-      "kind": "module",
-      "type": "crimson-node",
-      "strength": 0.6744120000000001,
-      "bounds": {
-        "x": 0.674,
-        "y": 0.613,
-        "w": 0.078,
-        "h": 0.121
-      },
-      "supports": [
-        "paint-bleed-reveal",
-        "restoration-scan"
-      ]
-    },
-    {
       "id": "module-generated-pose-fold",
       "kind": "module",
       "type": "folded-pose-seam",
-      "strength": 0.642988,
+      "strength": 0.6000000000000001,
       "bounds": {
         "x": 0.7865,
         "y": 0.3525,
@@ -194,7 +178,7 @@
       "id": "module-puzzle-grid-interruption",
       "kind": "module",
       "type": "broken-tile-cluster",
-      "strength": 0.638644,
+      "strength": 0.58,
       "bounds": {
         "x": 0.323,
         "y": 0.607,
@@ -306,22 +290,6 @@
       ]
     },
     {
-      "id": "module-voice-contour-node-surface",
-      "surface_type": "paint",
-      "host": "artifact",
-      "bounds": {
-        "x": 0.674,
-        "y": 0.613,
-        "w": 0.078,
-        "h": 0.121
-      },
-      "suitability": 0.76,
-      "supported_treatments": [
-        "paint-bleed-reveal",
-        "restoration-scan"
-      ]
-    },
-    {
       "id": "module-generated-pose-fold-surface",
       "surface_type": "paint",
       "host": "artifact",
@@ -372,6 +340,6 @@
     "selected": "anchor-and-satellites"
   },
   "release_notes": [
-    "Generated automatically from 9 artifacts and scene family heuristics."
+    "Generated automatically from 8 artifacts and scene family heuristics."
   ]
 }
