@@ -139,7 +139,17 @@ supporting step.
    and the Telegram message gets the `Supporting:` line.
 
 Any failure (choice call, brief or plate with ingredients, package) falls back
-to today's anchor-only edition with a note; it never blocks an edition.
+to today's anchor-only edition with a note; it never blocks an edition. The
+brief may reword each planted object; a rewording that fails the object checks
+(compact, not a copy of the source, not generic) keeps the chosen object. A
+planted box reported off the plate is dropped, never moved onto it.
+
+A plate that fails with planted objects (a safety refusal can be caused by one
+of them) is rebuilt without them: the brief is asked again exactly as with the
+flag off (its scene_prompt named every planted object), then the plate is made
+from that brief with the usual two tries. So a plate failure with ingredients
+costs up to 2 extra brief calls and 2 extra image calls in that run (4 image
+attempts instead of 2 when the image provider is down).
 
 ## Going live without a scheduler
 

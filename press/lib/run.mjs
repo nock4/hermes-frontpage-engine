@@ -14,7 +14,7 @@ import { INDEX_KEY, PARKED_KEY, dueEntries, editionDates, mergeParked, normalize
 import { assembleEdition } from './assemble.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, loadSource, markSkipped, markSupportingUsed, markUsed, normalizeLedger, orderCandidates } from './pick.mjs'
 import { smokeEdition, smokeSite } from './smoke.mjs'
-import { INGREDIENT_NOTES, acceptPlantedMarks, chooseIngredients, ingredientsRecord } from './ingredients.mjs'
+import { INGREDIENT_NOTES, acceptPlantedMarks, chooseIngredients, ingredientsRecord, objectCheck } from './ingredients.mjs'
 import { UnusableSource, composeBrief, generatePlate, mapPlate } from './steps.mjs'
 import { SUPPORTING_NOTES, collectSupporting, shownSourceKeys } from './supporting.mjs'
 import { addDays, goLiveAt, localDate } from './time.mjs'
@@ -162,13 +162,15 @@ export async function build({
     try {
       plate = await step('plate', () => generatePlate({ models, brief, source }))
     } catch (error) {
-      // A plate that fails with planted ingredients is tried once anchor-only.
+      // A plate that fails with planted ingredients (a safety refusal can be
+      // caused by a planted object) is made anchor-only: the brief is asked
+      // again exactly as without ingredients, since its scene_prompt names
+      // every planted object, then the plate is made from that brief.
       if (!lane || !brief.planted?.length) throw error
-      log(`press: plate failed with ingredients (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor-only plate.`)
+      log(`press: plate failed with ingredients (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor-only brief and plate.`)
       lane.notes.push(INGREDIENT_NOTES.plateFallback)
       lane.ingredients = []
-      brief = { ...brief }
-      delete brief.planted
+      brief = await step('brief', () => composeBrief({ models, date: target, source, recentEditions }))
       plate = await step('plate', () => generatePlate({ models, brief, source }))
     }
     let map = await step('map', () => mapPlate({ models, brief, plate }))
@@ -261,7 +263,11 @@ async function briefWithIngredients({ models, date, source, recentEditions, lane
   const ingredients = lane.ingredients.map(({ id, object, borrow, borrow_kind }) => ({ id, object, borrow, borrow_kind }))
   if (!ingredients.length) return step('brief', () => composeBrief({ models, date, source, recentEditions }))
   try {
-    return await step('brief', () => composeBrief({ models, date, source, recentEditions, ingredients }))
+    const brief = await step('brief', () => composeBrief({ models, date, source, recentEditions, ingredients }))
+    // The brief may reword each planted object; a rewording that fails the
+    // ingredient object checks keeps the chosen object.
+    const chosen = new Map(ingredients.map((ingredient) => [ingredient.id, ingredient.object]))
+    return { ...brief, planted: brief.planted.map((entry) => (objectCheck(entry.object) ? { ...entry, object: chosen.get(entry.id) } : entry)) }
   } catch (error) {
     if (error instanceof UnusableSource) throw error
     log(`press: brief failed with ingredients (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor-only brief.`)

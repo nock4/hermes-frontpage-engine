@@ -47,7 +47,7 @@ export const INGREDIENT_NOTES = Object.freeze({
   callFailed: 'Plate ingredients skipped: the choice call failed.',
   laneFailed: 'Plate ingredients skipped: the ingredient lane failed.',
   briefFallback: 'Plate ingredients dropped: the brief failed with them; anchor-only brief.',
-  plateFallback: 'Plate ingredients dropped: the plate failed with them; anchor-only plate.',
+  plateFallback: 'Plate ingredients dropped: the plate failed with them; anchor-only brief and plate.',
   notFound: 'Plate ingredients: some planted marks could not be found or failed the mark checks; their windows were dropped.',
   dropped: 'Plate ingredients dropped: the package with them failed a check; anchor only.',
 })
@@ -113,6 +113,16 @@ export async function ingredientSheet(anchorJpeg, candidates) {
 
 const words = (value, limit) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, limit) : '')
 
+// The checks on a planted object's wording, by the choice call or the brief:
+// compact, not a picture of the source, not a generic mark. Null when it passes.
+export function objectCheck(value) {
+  const object = words(value, 120)
+  if (!object || object.split(' ').length > MAX_OBJECT_WORDS || object.length > 80) return 'object-not-compact'
+  if (COPY_OBJECT.test(object.toLowerCase())) return 'literal-copy'
+  if (genericMark(object)) return 'generic-object'
+  return null
+}
+
 // Plain checks on the chosen ingredients. A bad choice is dropped with a fixed
 // check code; only an answer with no ingredients list is a failed attempt.
 export function acceptIngredients(raw, { candidates }) {
@@ -133,9 +143,10 @@ export function acceptIngredients(raw, { candidates }) {
     if (!describesSource(sourceShows)) { reject(entry, 'no-source-description'); continue }
     if (!KINDS.includes(kind)) { reject(entry, 'not-visual'); continue }
     if (!borrow || !object || why.length < 8) { reject(entry, 'incomplete'); continue }
-    if (object.split(' ').length > MAX_OBJECT_WORDS || object.length > 80) { reject(entry, 'object-not-compact'); continue }
-    if (COPY_OBJECT.test(object.toLowerCase()) || COPY_BORROW.test(borrow.toLowerCase())) { reject(entry, 'literal-copy'); continue }
-    if (genericMark(object)) { reject(entry, 'generic-object'); continue }
+    const objectFails = objectCheck(object)
+    if (objectFails === 'object-not-compact') { reject(entry, objectFails); continue }
+    if (objectFails === 'literal-copy' || COPY_BORROW.test(borrow.toLowerCase())) { reject(entry, 'literal-copy'); continue }
+    if (objectFails) { reject(entry, objectFails); continue }
     if (citesTitle(why) || citesTitle(borrow)) { reject(entry, 'cites-title'); continue }
     if (titlePun(`${object} ${borrow} ${why}`, { candidate, sourceShows })) { reject(entry, 'title-pun'); continue }
     if (candidate.channel === 'x-bookmark' && ingredients.filter((ingredient) => ingredient.candidate.channel === 'x-bookmark').length >= MAX_X_PICKS) { reject(entry, 'more-than-max-x'); continue }
@@ -191,6 +202,9 @@ const ceil4 = (value) => Math.ceil(value * 10000 - 1e-9) / 10000
 function tapBox(raw, { plate, anchorBounds }) {
   const box = { x: Number(raw?.x), y: Number(raw?.y), w: Number(raw?.w), h: Number(raw?.h) }
   if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.w <= 0 || box.h <= 0) return { box: raw, adjusted: false }
+  // A box reported (even partly) off the plate is left for fitMark to reject
+  // as out of range: padding must never move it onto the plate.
+  if (box.x < 0 || box.y < 0 || box.x + box.w > 1.001 || box.y + box.h > 1.001) return { box: raw, adjusted: false }
   const minimum = minMarkFractions(plate)
   let adjusted = false
   const a = anchorBounds

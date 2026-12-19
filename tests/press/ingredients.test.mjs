@@ -259,6 +259,20 @@ describe('ingredients: planted marks must pass the same mark checks', () => {
     expect(acceptPlantedMarks([inside], { ingredients, anchorBounds: anchor, plate }).dropped[0]).toEqual({ candidate_id: 'i1', check: 'overlaps-anchor' })
   })
 
+  it('review NB2: a box reported off the plate is dropped, never moved onto it', () => {
+    const min = minMarkFractions(plate)
+    for (const bounds of [
+      { x: 0.6, y: 1.015, w: 0.2, h: min.h * 0.7 },
+      { x: 1.02, y: 0.4, w: min.w * 0.7, h: 0.2 },
+      { x: -0.3, y: 0.4, w: 0.2, h: 0.2 },
+      { x: 0.6, y: 0.95, w: 0.2, h: min.h * 0.7 },
+    ]) {
+      const result = check([{ id: 'i1', found: true, label: 'coiled copper lantern', bounds }])
+      expect(result.found).toEqual([])
+      expect(result.dropped[0]).toEqual({ candidate_id: 'i1', check: 'out-of-range' })
+    }
+  })
+
   it('a generic map label falls back to the planted object name', () => {
     const result = check([{ id: 'i1', found: true, label: 'upper left area', bounds: { x: 0.6, y: 0.1, w: 0.18, h: 0.25 } }])
     expect(result.found[0].label).toBe('coiled copper lantern')
@@ -419,6 +433,71 @@ describe('ingredients: the whole build', () => {
     expect(prompts).toHaveLength(2)
     expect(result.smoke).toMatchObject({ artifacts: 1, bindings: 1 })
     expect((await on.store.getJson(`editions/${result.editionId}/press.json`)).ingredients_run.notes).toContain(INGREDIENT_NOTES.plateFallback)
+  })
+
+  // Review B1: a safety refusal caused by a planted object. The fallback must
+  // re-make the brief without ingredients, or its scene_prompt still names the
+  // object and the "anchor-only" plate is refused too.
+  it('flag on: a plate refused for a planted object\'s own words ships anchor-only from a fresh brief', async () => {
+    const fixtureBrief = await readFixture('brief.json')
+    const fixtureMap = await readFixture('map.json')
+    const plateBytes = await picture(1536, 1024, '#e8623a').png().toBuffer()
+    const briefUsers = []
+    const imagePrompts = []
+    const hermes = {
+      chat: async ({ system, user }) => {
+        const parsed = JSON.parse(user)
+        if (system.startsWith('You choose ingredients')) return JSON.stringify(choice)
+        if (system.startsWith('You compose daily scene briefs')) {
+          briefUsers.push(user)
+          const planted = (parsed.ingredients || []).map(({ id, object }) => ({ id, object }))
+          // A live brief names every planted object in its scene_prompt.
+          const scene = planted.length ? `${fixtureBrief.scene_prompt} ${planted.map((entry) => `A ${entry.object} rests nearby.`).join(' ')}` : fixtureBrief.scene_prompt
+          return JSON.stringify({ ...fixtureBrief, scene_prompt: scene, ...(planted.length ? { planted } : {}) })
+        }
+        return JSON.stringify({ ...fixtureMap, ...(parsed.planted_objects ? { planted_objects: [] } : {}) })
+      },
+      image: async ({ prompt }) => {
+        imagePrompts.push(prompt)
+        if (/paper kite/.test(prompt)) throw new Error('python exited 1: Your request was rejected by the safety system')
+        return { bytes: plateBytes, model: 'fake/image' }
+      },
+    }
+    const on = await workspace()
+    const result = await run(on.store, createModels({ env: {}, hermes }), { plateIngredients: true })
+    expect(result.status).toBe('built')
+    expect(result.smoke).toMatchObject({ artifacts: 1, bindings: 1 })
+    expect(result.supporting).toEqual([])
+    // Two refused tries with ingredients, then one good anchor-only plate.
+    expect(imagePrompts).toHaveLength(3)
+    expect(briefUsers).toHaveLength(2)
+    expect(JSON.parse(briefUsers[0]).ingredients).toHaveLength(2)
+    // The fallback brief is exactly today's flag-off brief request.
+    const plainUsers = []
+    const off = await workspace()
+    await run(off.store, createModels({ env: {}, hermes: { ...hermes, chat: async (args) => { if (args.system.startsWith('You compose daily scene briefs')) plainUsers.push(args.user); return hermes.chat(args) } } }))
+    expect(briefUsers[1]).toBe(plainUsers[0])
+    expect(result.calls.map((call) => [call.step, call.ok])).toEqual([['ingredients', true], ['brief', true], ['plate', false], ['plate', false], ['brief', true], ['plate', true], ['map', true]])
+    const press = await on.store.getJson(`editions/${result.editionId}/press.json`)
+    expect(press.image_prompt).not.toMatch(/paper kite|copper lantern|PLANTED/)
+    expect(press.ingredients_run.notes).toContain(INGREDIENT_NOTES.plateFallback)
+    expect(press.ingredients_run.planted).toEqual([])
+    expect((await on.store.getJson(LEDGER_KEY)).supporting).toBeUndefined()
+  })
+
+  it('flag on: the brief\'s rewording of a planted object must pass the object checks, or the chosen object is kept', async () => {
+    const on = await workspace()
+    const brief = await readFixture('brief.json')
+    await fs.writeFile(path.join(on.replay, 'brief.json'), JSON.stringify({ ...brief, planted: [{ id: 'i1', object: 'framed poster of the sculpture' }, { id: 'i2', object: 'soft warm glow' }] }))
+    const result = await run(on.store, on.models(), { plateIngredients: true })
+    const press = await on.store.getJson(`editions/${result.editionId}/press.json`)
+    expect(press.ingredients_run.planted.map((entry) => entry.object)).toEqual(['coiled copper lantern', 'striped paper kite'])
+    expect(press.image_prompt).not.toMatch(/framed poster|soft warm glow/)
+    // A good rewording is still used.
+    const kept = await workspace()
+    await fs.writeFile(path.join(kept.replay, 'brief.json'), JSON.stringify({ ...brief, planted: [{ id: 'i1', object: 'copper coil lantern on the branch' }] }))
+    const keptResult = await run(kept.store, kept.models(), { plateIngredients: true })
+    expect((await kept.store.getJson(`editions/${keptResult.editionId}/press.json`)).ingredients_run.planted[0].object).toBe('copper coil lantern on the branch')
   })
 
   it('flag on: a package that fails with ingredient windows ships anchor-only', async () => {
