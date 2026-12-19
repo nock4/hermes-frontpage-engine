@@ -16,6 +16,7 @@ pick -> brief -> plate -> map -> assemble -> write -> smoke -> park -> push -> t
 | plate | Generates the landscape plate | 1 |
 | map | Finds the source-bearing mark in the plate | 1 |
 | supporting | Only with `PRESS_SUPPORTING_WINDOWS=1`: places 0-5 more saved sources on other marks | 0-1 |
+| ingredients | Only with `PRESS_PLATE_INGREDIENTS=1`, before brief: picks 0-3 other recent saves to plant in the plate (replaces supporting) | 0-1 |
 | assemble | Writes the edition package the viewer already reads | 0 |
 | write | Writes the files under `public/editions/` | 0 |
 | smoke | Loads the package with the viewer's own loader | 0 |
@@ -108,6 +109,48 @@ that never blocks an edition:
 Any failure in this step is a note in `press.json` / `review.json` and the
 edition ships with the anchor only.
 
+## Plate ingredients (off unless `PRESS_PLATE_INGREDIENTS=1`)
+
+Supporting windows chosen after the plate rarely match it, because the plate is
+drawn from one bookmark. With this flag, 2-3 other recent saves go into the
+plate from the start (`press/lib/ingredients.mjs`), and each window opens on
+the object that came from it. When both flags are set, ingredients replace the
+supporting step.
+
+1. **Choose, before the brief.** The supporting pool, repeat rules, anchor
+   exclusion, media checks and X cap of 2 are reused. Verified candidates are
+   shortlisted by save date closest to the anchor's, one platform at a time (at
+   most 8). One bounded `hermes chat` vision call (step `ingredients`) sees the
+   anchor image with a labelled grid of the candidate images (no titles or post
+   text) and returns 0-3 ingredients: what the source shows, the visual element
+   to borrow (form, material, palette, object, gesture, pattern...) and the
+   compact object it becomes. Plain checks drop generic objects, literal copies
+   (a framed picture, poster, screen or cover of the source), title or caption
+   links and title puns. Zero is a valid answer.
+2. **Plant.** The brief and the image prompt plant each borrowed element as one
+   distinct, nameable object, separate from the anchor's feature, in the same
+   light and world; the anchor still leads.
+3. **Find.** The map call locates the anchor and each planted object. A planted
+   object that is not found, or fails the supporting mark checks (range, phone
+   tap at 360 px, size, anchor overlap, overlap with other marks), is dropped.
+4. **Ship.** Found ingredients become supporting windows on their marks, are
+   recorded in the ledger as supporting uses (so they never anchor later) and in
+   `press.json` `ingredients_run` (planted, borrowed element, found or dropped),
+   and the Telegram message gets the `Supporting:` line.
+
+Any failure (choice call, brief or plate with ingredients, package) falls back
+to today's anchor-only edition with a note; it never blocks an edition. The
+brief may reword each planted object; a rewording that fails the object checks
+(compact, not a copy of the source, not generic) keeps the chosen object. A
+planted box reported off the plate is dropped, never moved onto it.
+
+A plate that fails with planted objects (a safety refusal can be caused by one
+of them) is rebuilt without them: the brief is asked again exactly as with the
+flag off (its scene_prompt named every planted object), then the plate is made
+from that brief with the usual two tries. So a plate failure with ingredients
+costs up to 2 extra brief calls and 2 extra image calls in that run (4 image
+attempts instead of 2 when the image provider is down).
+
 ## Going live without a scheduler
 
 A built edition is committed under `public/editions/` and listed in
@@ -180,6 +223,7 @@ PRESS_VAULT=<vault dir> npm run press:sync -- --dry-run
 | `PRESS_REPLAY_DIR` | Answer every model call from recorded files (`brief.json`, `map.json`, `plate.png`) |
 | `PRESS_RECORD_DIR` | Save live model answers in that layout |
 | `PRESS_SUPPORTING_WINDOWS` | `1` adds supporting windows (see above). Unset or anything else: off |
+| `PRESS_PLATE_INGREDIENTS` | `1` plants 0-3 other recent saves in the plate (see above; replaces supporting windows). Unset or anything else: off |
 | `PRESS_VAULT` | Obsidian vault directory the bookmark list is read from. Keep it outside `~/Documents`, Desktop and Downloads (for example `~/Projects/nicks-mind-map`) so `node` needs no macOS privacy grant. If the directory is missing the job stops and says so on Telegram |
 
 The only secret is the Telegram bot token, kept in a private env file outside

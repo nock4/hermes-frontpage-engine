@@ -10,6 +10,7 @@
 
 import fs from 'node:fs'
 
+import { ingredientsEnabled } from './lib/ingredients.mjs'
 import { CANDIDATES_KEY } from './lib/pick.mjs'
 import { storeFromEnv } from './lib/store.mjs'
 import { SUPPORTING_KEY, supportingEnabled } from './lib/supporting.mjs'
@@ -28,10 +29,11 @@ if (!fs.existsSync(vault) || !fs.statSync(vault).isDirectory()) {
 
 const { notes, candidates } = scanVault(vault)
 const summary = { notes, candidates: candidates.length, with_image: candidates.filter((candidate) => candidate.media_urls.length).length }
-// Supporting lanes are read only when PRESS_SUPPORTING_WINDOWS=1 (off by default).
+// Supporting lanes are read only when PRESS_SUPPORTING_WINDOWS=1 or
+// PRESS_PLATE_INGREDIENTS=1 (both off by default).
 // A failure here never stops the bookmark list: the press simply has no extra windows.
 let supporting = null
-if (supportingEnabled()) {
+if (supportingEnabled() || ingredientsEnabled()) {
   try {
     supporting = scanSupporting(vault).candidates
     summary.supporting = supporting.length
