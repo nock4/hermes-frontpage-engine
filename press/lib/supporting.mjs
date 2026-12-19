@@ -37,6 +37,8 @@ const CHANNELS = ['x-bookmark', 'youtube-like', 'nts-like', 'manual-curation']
 const MAX_OFFERED = 8
 const MAX_NOMINATED = 12
 const MAX_PICKS = 5
+// An X supporting pick spends a future anchor for good (pick.mjs), so few per day.
+export const MAX_X_PICKS = 2
 // The next unused bookmarks stay out of the X lane so fresh saves keep going to
 // anchors. A supporting use now spends a bookmark as an anchor for good (see
 // pick.mjs orderCandidates), so without this the lane would eat the newest saves.
@@ -53,7 +55,7 @@ const MAX_OVERLAP = 0.3
 // times the viewport width (height: times width x plate height / plate width).
 // The narrowest phone layout the QA covers decides the minimum.
 export const MIN_TAP_PX = 44
-export const PHONE_VIEWPORT_WIDTHS = [375, 390, 852]
+export const PHONE_VIEWPORT_WIDTHS = [360, 375, 390, 852]
 const MIN_IMAGE_SIDE = 200
 // Readers' browsers load supporting media from the published page, so check it
 // the same way: some hosts (for example museum IIIF servers) refuse images
@@ -83,24 +85,138 @@ export function minMarkFractions({ width, height }) {
   return { w: up(MIN_TAP_PX / narrowest), h: up(MIN_TAP_PX / (narrowest * ratio)) }
 }
 
-// A mark must name a specific visible thing. Plain word checks, no model call.
-const GENERIC_MARK = /\b(background|backdrop|empty|blank|negative space|general|generic|overall|whole|entire|anywhere|somewhere|area|region|zone|quadrant|section|portion|expanse|space)\b/i
-const WEAK_WORDS = new Set(['a', 'an', 'the', 'of', 'on', 'in', 'at', 'to', 'and', 'with', 'by', 'from', 'its', 'this', 'that', 'part', 'side', 'left', 'right', 'top', 'bottom', 'upper', 'lower', 'middle', 'center', 'centre', 'corner', 'half', 'plate', 'scene', 'image', 'picture', 'composition', 'texture', 'textured', 'pattern', 'patterned', 'surface', 'field', 'ground', 'color', 'colour', 'colored', 'coloured', 'tone', 'light', 'dark', 'visible', 'mark', 'thing', 'stuff', 'detail', 'details', 'element', 'elements', 'feature', 'object', 'shape', 'form',
-  // Colours and surface adjectives describe a thing; they are not one.
-  'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'violet', 'pink', 'brown', 'black', 'white', 'grey', 'gray', 'beige', 'cream', 'gold', 'golden', 'silver', 'teal', 'coral', 'lavender', 'ochre', 'tan',
-  'woven', 'rough', 'smooth', 'soft', 'glossy', 'matte', 'grainy', 'noisy', 'blurry', 'blurred', 'faded', 'warm', 'cool', 'pale', 'bright', 'deep', 'muted', 'mottled', 'speckled', 'abstract', 'random', 'various', 'some'])
-// The thing a mark names is the head of its first phrase ("end face" in "end
-// face of the middle log"). A surface treatment there (print, texture, grain,
-// haze...) names a slice of a continuous surface, not a thing.
-const SURFACE_TREATMENT = new Set(['print', 'prints', 'texture', 'textures', 'pattern', 'patterns', 'patterning', 'grain', 'finish', 'coating', 'wash', 'tone', 'tones', 'haze', 'fog', 'mist', 'glow', 'noise', 'blur', 'smear', 'smears', 'mottling', 'gradient', 'textile', 'sheen', 'shading', 'shadow', 'shadows', 'reflection', 'reflections', 'light', 'lighting', 'color', 'colour', 'colors', 'colours', 'stain', 'stains', 'camouflage', 'material', 'materials'])
-const markHead = (value) => value.split(/\s+(?:of|on|along|across|behind|in|at|over|under|beneath|below|above|around|near|from|with|by|against|between)\s+/)[0]
-  .split(/[^a-z0-9-]+/).filter(Boolean).at(-1) || ''
+// A mark must name a concrete visible object. Plain word checks, no model call.
+//
+// A mark is split into phrases at prepositions and linking words ("end face" |
+// of | "the middle log"); the last word of a phrase is its head noun, after
+// dropping trailing position/number words. The mark is generic when:
+//   - its first head is a background, surface, region, material, texture or
+//     lighting word ("the wall", "patch of grass", "weave of the cloth"), or
+//   - it names no owning object: the first head is a part or position word
+//     ("edge", "segment", "panel", "strip", "glint") and neither a plain noun in
+//     front of it ("clock face") nor an "of/on" phrase after it ("end face of
+//     the middle log") names an object ("far end segment", "upper left area",
+//     "left edge of the image", "camo panel"), or
+//   - it says outright that it means no particular thing ("in general").
+const GENERIC_PHRASE = /\b(negative space|in general|anywhere|somewhere|overall|generic|whatever)\b/
+const CONNECTORS = 'of|on|onto|along|across|behind|in|inside|into|within|at|over|under|beneath|below|above|around|near|beside|atop|from|with|by|against|between|through|toward|towards|beyond|past|holding|containing|enclosing|carrying|wearing|showing|bordering|surrounding|framing|covering|touching|facing|overlapping|hanging|resting|leaning|lying|standing|sitting|that|which|where|and|or'
+const PHRASE_SPLIT = new RegExp(`\\s+(${CONNECTORS})\\s+|\\s*[,;:()\u2014]\\s*`)
+// Connectors after which a phrase names the owner of a part ("rim of the bowl").
+const OWNER_LINK = new Set(['of', 'on', 'onto', 'in', 'inside', 'atop', 'at'])
+const words_ = (list) => new Set(list.split(/\s+/).filter(Boolean))
+// Heads that name where something is, not what it is.
+const REGION = words_(`area region zone quadrant section portion expanse space spot place swath swathe stretch third half quarter
+  rest remainder periphery margin border surroundings surrounding scenery setting void foreground background backdrop
+  middleground midground distance view vista landscape terrain environment atmosphere interior exterior layer scene image
+  picture composition artwork`)
+// Heads that name a continuous backdrop or ground, not a separable object.
+const BACKDROP = words_(`sky skies wall walls floor floors ground ceiling wallpaper tabletop countertop worktop carpet carpeting
+  rug runner cloth fabric textile upholstery sand grass lawn soil dirt mud water sea ocean snow pavement asphalt tarmac
+  street road floorboards foliage vegetation undergrowth bark moss lichen`)
+// Heads that name a material rather than a thing made of it.
+const MATERIAL = words_(`material materials wood timber metal brass copper bronze steel iron tin chrome marble granite concrete
+  plaster lacquer enamel paint ink paper cardboard leather suede velvet silk linen cotton wool felt denim plastic vinyl
+  resin rubber clay ceramic porcelain glass gold silver`)
+// Heads that name a treatment, texture or light on a surface.
+const TREATMENT = words_(`print prints texture textures pattern patterns patterning grain finish coating tone tones haze fog mist
+  noise blur mottling mottle gradient sheen shading light lighting color colour colors colours hue hues tint tints palette
+  camouflage camo weave weaving motif motifs stippling stipple brushstroke brushstrokes brushwork stroke strokes hatching
+  crosshatching speckle speckles dither dithering halftone bokeh glare highlight highlights vignette sparkle
+  sparkles shimmer glitter streak streaks splatter pixel pixels pixelation scanlines stripe stripes plaid tartan paisley
+  sunlight moonlight lamplight sunbeam sunbeams beam beams rays glimmer luster lustre patina grime residue`)
+// Heads that name a part, a strip of something or a trace on it; fine only
+// when the owning object is named too.
+const PART = words_(`edge end side rim face top bottom tip segment corner panel front back rear base underside flank lip outline
+  contour profile silhouette part piece slice cut length middle center centre field strip band patch plate surface
+  glint bloom fleck smear glow shadow stain wash reflection flare mark horizon plane square well mat seam dot`)
+const POSITION = words_(`left right upper lower middle center centre central far near nearest closest farthest furthest distant
+  inner outer mid front back rear first second third fourth fifth last next other opposite lone single main top bottom
+  topmost bottommost leftmost rightmost uppermost lowermost`)
+const FUNCTION = words_(`a an the this that these those its it their his her our of on in at to and or with by from some any each every
+  one two three four five several many few all both`)
+const VAGUE = words_(`thing stuff detail element feature object shape form item bit visible`)
+// Adjectives: colours and surface descriptions describe a thing; they are not one.
+const ADJECTIVE = words_(`red orange yellow green blue purple violet pink brown black white grey gray beige cream golden teal coral lavender
+  ochre tan crimson scarlet magenta cyan turquoise navy olive amber maroon indigo ivory
+  woven rough smooth soft glossy matte grainy noisy blurry blurred faded faint warm cool cold hot pale bright dark deep muted
+  mottled speckled abstract random various empty blank whole entire open plain wet dry torn worn broken cracked chipped
+  frayed burnt burned old new tiny small big large huge long short tall wide narrow thin thick round square flat
+  polished shiny dull rusty dusty dirty clean`)
+const NOT_AN_OBJECT = new Set([...REGION, ...BACKDROP, ...MATERIAL, ...TREATMENT, ...PART, ...POSITION, ...FUNCTION, ...VAGUE, ...ADJECTIVE])
+const singular = (word) => (word.endsWith('ies') && word.length > 4 ? `${word.slice(0, -3)}y` : word.endsWith('ses') || word.endsWith('xes') || word.endsWith('ches') || word.endsWith('shes') ? word.replace(/es$/, '') : word.endsWith('s') && !word.endsWith('ss') && word.length > 3 ? word.slice(0, -1) : word)
+const within = (set, word) => set.has(word) || set.has(singular(word))
+const tokens = (value) => value.split(/[^a-z0-9]+/).filter((word) => word && !/^\d+$/.test(word))
+// [{ link, words }] where link is the connector before the phrase.
+function phrases(value) {
+  const pieces = value.split(PHRASE_SPLIT)
+  const found = []
+  for (let index = 0; index < pieces.length; index += 2) {
+    const list = tokens(pieces[index] || '')
+    while (list.length > 1 && (within(POSITION, list.at(-1)) || within(FUNCTION, list.at(-1)) || within(ADJECTIVE, list.at(-1)) || ADJECTIVE_SHAPE.test(list.at(-1)))) list.pop()
+    if (list.length) found.push({ link: index === 0 ? null : pieces[index - 1] || null, words: list })
+  }
+  return found
+}
+// Adjective-shaped modifiers ("pixelated", "carved", "luminous") do not name an object.
+const ADJECTIVE_SHAPE = /^(?=.{6,}$).*(?<!e)ed$|(ous|ful|less)$/
+const isObject = (word) => word.length >= 3 && !within(NOT_AN_OBJECT, word)
+// A material in front of a part names a thing made of it ("paper corner").
+const isObjectModifier = (word) => (isObject(word) || within(MATERIAL, word)) && !ADJECTIVE_SHAPE.test(word)
+// A material alone ("polished brass") is no object; in front of one or after
+// "of" it is ("mirror glass", "edge of the paper").
+const isPartLike = (word) => within(PART, word) || within(MATERIAL, word)
+const isStrict = (word) => [REGION, BACKDROP, TREATMENT].some((set) => within(set, word))
+
+// The object a mark sits on: the first head when it is an object, else a plain
+// noun in front of a part word, else the owner named after "of/on/in".
+export function ownerWords(text) {
+  const list = phrases(String(text || '').toLowerCase())
+  for (let index = 0; index < list.length; index += 1) {
+    const { words } = list[index]
+    const head = words.at(-1)
+    if (index > 0 && !OWNER_LINK.has(list[index].link)) return []
+    if (isObject(head) || (index > 0 && within(MATERIAL, head))) return [singular(head)]
+    if (!isPartLike(head) && !(index > 0 && within(POSITION, head))) return []
+    const modifiers = words.slice(0, -1).filter(within(MATERIAL, head) ? isObject : isObjectModifier).map(singular)
+    if (modifiers.length) return modifiers
+  }
+  return []
+}
+
+// Every concrete object word a phrase names (for matching mark, object and relation).
+export function objectWords(text) {
+  const found = []
+  for (const { words } of phrases(String(text || '').toLowerCase())) {
+    const head = words.at(-1)
+    if (isObject(head)) found.push(singular(head))
+    else if (isPartLike(head)) for (const word of words.slice(0, -1)) if (isObjectModifier(word)) found.push(singular(word))
+  }
+  return [...new Set(found)]
+}
+
 export function genericMark(text) {
-  const value = String(text || '').toLowerCase()
-  if (!value.trim() || GENERIC_MARK.test(value)) return true
-  if (SURFACE_TREATMENT.has(markHead(value))) return true
-  const concrete = value.split(/[^a-z0-9-]+/).filter((word) => word.length >= 3 && !WEAK_WORDS.has(word) && !/^\d+$/.test(word))
-  return concrete.length === 0
+  const value = String(text || '').toLowerCase().trim()
+  if (!value || GENERIC_PHRASE.test(value)) return true
+  const head = phrases(value)[0]?.words.at(-1) || ''
+  if (isStrict(head)) return true
+  return ownerWords(value).length === 0
+}
+
+// The relation must be about the object itself: it names the object and says
+// something beyond a colour, palette or texture echo.
+const ECHO = words_(`echo echoes echoing echoed mirror mirrors mirroring match matches matching share shares sharing repeat repeats
+  recall recalls recalling resemble resembles like same similar alike also too just both plate image scene picture source
+  post video track artwork window sits sit is are was be been being has have had its it this that there here one way
+  show shows showing shown feature features featuring depict depicts depicting evoke evokes evoking suggest suggests
+  reflect reflects reflecting carry carries carrying pick picks picking up look looks looking feel feels vibe mood energy
+  aesthetic style kind sort`)
+function relationCheck(relation, object) {
+  const said = tokens(relation.toLowerCase()).map(singular)
+  const objectNouns = ownerWords(object)
+  if (!objectNouns.some((noun) => said.includes(noun))) return 'relation-not-about-object'
+  const objectTokens = new Set(tokens(object.toLowerCase()).map(singular))
+  const rest = said.filter((word) => !objectTokens.has(word) && !within(ECHO, word) && isObject(word))
+  return rest.length ? null : 'relation-surface-echo-only'
 }
 
 export function familyKeys(candidate) {
@@ -334,10 +450,17 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
     const candidate = byId.get(entry?.candidate_id)
     if (!candidate) { reject(entry, 'not-offered'); continue }
     if (picks.some((pick) => pick.candidate.id === candidate.id)) { reject(entry, 'same-source-twice'); continue }
-    const reason = words(entry.reason, 240)
+    // relation (the model's sentence tying the source to the object) is the
+    // current field; reason is the earlier name for it.
+    const reason = words(entry.relation, 240) || words(entry.reason, 240)
     const mark = words(entry.mark, 120)
+    const object = words(entry.object, 80) || mark
     if (reason.length < 8 || !mark) { reject(entry, 'no-reason-or-mark'); continue }
-    if (genericMark(mark)) { reject(entry, 'generic-mark'); continue }
+    if (genericMark(object) || genericMark(mark)) { reject(entry, 'generic-mark'); continue }
+    const markNouns = new Set(objectWords(mark))
+    if (!ownerWords(object).some((noun) => markNouns.has(noun))) { reject(entry, 'mark-not-on-object'); continue }
+    const relation = relationCheck(reason, object)
+    if (relation) { reject(entry, relation); continue }
     const b = entry.bounds || {}
     const box = { x: Number(b.x), y: Number(b.y), w: Number(b.w), h: Number(b.h) }
     if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.x < 0 || box.y < 0 || box.w <= 0 || box.h <= 0 || box.x + box.w > 1.001 || box.y + box.h > 1.001) {
@@ -348,6 +471,7 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
     if (anchorBounds && overlap(box, anchorBounds) > ANCHOR_OVERLAP_TOLERANCE) { reject(entry, 'overlaps-anchor'); continue }
     if (picks.some((pick) => overlap(box, pick.bounds) > MAX_OVERLAP)) { reject(entry, 'overlaps-supporting'); continue }
     if (picks.length >= MAX_PICKS) { reject(entry, 'more-than-max'); continue }
+    if (candidate.channel === 'x-bookmark' && picks.filter((pick) => pick.candidate.channel === 'x-bookmark').length >= MAX_X_PICKS) { reject(entry, 'more-than-max-x'); continue }
     let mapped
     try {
       mapped = acceptMap({ detected_object: { label: entry.label || mark, artifact_type: entry.artifact_type, bounds: box, polygon: entry.polygon } })
@@ -360,7 +484,7 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
     // shrink it below the phone minimum, so keep the box then.
     const polygon = polygonArea(mapped.object.polygon) >= bounds.w * bounds.h * 0.6 ? mapped.object.polygon : rectPolygon(bounds)
     picks.push({
-      candidate, reason, mark,
+      candidate, reason, mark, object,
       label: words(entry.label, 80) || mark.slice(0, 80),
       artifact_type: slugify(words(entry.artifact_type, 60) || 'supporting-mark'),
       bounds,

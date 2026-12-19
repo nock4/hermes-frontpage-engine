@@ -75,7 +75,10 @@ function supportingParts(picks, { base, dimensions, takenIds, clusterId, edition
       label: pick.label,
       artifact_type: pick.artifact_type,
       bounds: pick.bounds,
-      // Below the anchor (10): the anchor's mark always wins a shared point.
+      // z_index only breaks ties: the viewer (src/App.tsx) stacks smaller boxes
+      // on top, so a supporting mark sits above the anchor where they meet.
+      // The anchor keeps its taps because placement allows at most a 2% sliver
+      // of overlap (supporting.mjs ANCHOR_OVERLAP_TOLERANCE).
       z_index: Math.max(1, 9 - position),
       polygon: pick.polygon,
       cluster_id: clusterId,
@@ -287,7 +290,7 @@ export async function assembleEdition({ date, goLiveAt, source, brief, plate, ma
     [key('effects.json'), json({ schema_version: 1, edition_id: editionId, effects: [] })],
     [key('interpretation.json'), json(interpretation)],
     [key('enhancement-plan.json'), json(enhancementPlan)],
-    [key('press.json'), json({ built_at: builtAt, go_live_at: goLiveAt, source_key: source.key, source_url: source.url, image_prompt: plate.prompt || null, model_calls: provenance.calls || [], notes, ...(supportingRecord ? { supporting_run: supportingRecord } : {}), ...(extras.length ? { supporting: extras.map(({ pick, artifact }) => ({ key: pick.candidate.key, family: pick.candidate.family || [pick.candidate.key], channel: pick.candidate.channel, url: pick.candidate.media.url, artifact_id: artifact.id, mark: pick.mark, reason: pick.reason })) } : {}) })],
+    [key('press.json'), json({ built_at: builtAt, go_live_at: goLiveAt, source_key: source.key, source_url: source.url, image_prompt: plate.prompt || null, model_calls: provenance.calls || [], notes, ...(supportingRecord ? { supporting_run: supportingRecord } : {}), ...(extras.length ? { supporting: extras.map(({ pick, artifact }) => ({ key: pick.candidate.key, family: pick.candidate.family || [pick.candidate.key], channel: pick.candidate.channel, url: pick.candidate.media.url, artifact_id: artifact.id, mark: pick.mark, ...(pick.object ? { object: pick.object } : {}), reason: pick.reason })) } : {}) })],
     [key('assets/plate.png'), plate.png],
     [key('assets/preview.png'), preview],
     [key(`assets/masks/${artifactId}.svg`), maskSvg(object.polygon, plate.width, plate.height)],

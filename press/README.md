@@ -89,9 +89,18 @@ that never blocks an edition:
    an embeddable YouTube video (oEmbed), a Bandcamp player or a SoundCloud track.
 4. **Placement.** One bounded `hermes chat` vision call (step `supporting`) sees
    the plate with a numbered strip of up to eight verified candidates under it and
-   returns 0-5 picks, each with a reason and a distinct visible mark. Plain checks
-   drop picks that are out of range, too small, overlap the anchor or each other,
-   repeat a source or give no reason. Zero picks is a valid answer.
+   returns 0-5 picks (at most 2 of them X posts, since a supporting X post can
+   never anchor later). Each pick names the concrete `object` the window sits on,
+   the visible `mark` on it, and a `relation`: one sentence on how the source
+   relates to that object (a colour/palette/texture echo alone does not count).
+   Plain checks drop picks whose object or mark is a background, surface,
+   region, material, texture, light or position-only name, whose mark is not on
+   the object, whose relation does not name the object or is only an echo, that
+   are out of range, smaller than 44 CSS px on a 360-wide phone, larger than 45%
+   of a side or 15% of the plate, cover more than 2% of the anchor, overlap each
+   other or repeat a source. The viewer stacks smaller boxes on top (z_index only
+   breaks ties), so the 2% overlap rule is what keeps the anchor's taps. Zero
+   picks is a valid answer.
 5. **Package.** Each pick becomes a module artifact + binding in the shapes the
    viewer already reads; `press.json` lists them, the ledger records them under
    `supporting` with their date, and the Telegram message gets a `Supporting:` line.
