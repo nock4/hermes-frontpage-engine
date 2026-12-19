@@ -70,12 +70,22 @@ export function acceptBrief(raw) {
   return brief
 }
 
-export async function composeBrief({ models, date, source, recentEditions }) {
-  const { system, user } = briefRequest({ date, source, recentEditions })
+// With plate ingredients the brief also says how each planted object appears
+// in its scene; a missing or unusable phrase keeps the chosen object.
+function plantedFrom(raw, ingredients) {
+  const said = new Map((Array.isArray(raw?.planted) ? raw.planted : []).map((entry) => [entry?.id, text(entry?.object).slice(0, 80)]))
+  return ingredients.map((ingredient) => {
+    const object = said.get(ingredient.id)
+    return object && object.split(' ').length >= 2 ? { ...ingredient, object } : ingredient
+  })
+}
+
+export async function composeBrief({ models, date, source, recentEditions, ingredients = [] }) {
+  const { system, user } = briefRequest({ date, source, recentEditions, ...(ingredients.length ? { ingredients } : {}) })
   return models.chatJson({
     step: 'brief', system, user,
     imageDataUrl: `data:image/jpeg;base64,${source.image.jpeg.toString('base64')}`,
-    accept: acceptBrief,
+    accept: ingredients.length ? (raw) => ({ ...acceptBrief(raw), planted: plantedFrom(raw, ingredients) }) : acceptBrief,
   })
 }
 
@@ -177,11 +187,14 @@ function wholePlateMap({ brief, reason }) {
 
 export async function mapPlate({ models, brief, plate }) {
   const { system, user } = mapRequest({ brief })
+  // With planted ingredients the raw planted answer is kept for their own
+  // checks (ingredients.mjs); it never costs the anchor a retry.
+  const planted = Array.isArray(brief.planted) && brief.planted.length > 0
   try {
     return await models.chatJson({
       step: 'map', system, user,
       imageDataUrl: `data:image/png;base64,${plate.png.toString('base64')}`,
-      accept: acceptMap,
+      accept: planted ? (raw) => ({ ...acceptMap(raw), planted_raw: raw?.planted_objects ?? null }) : acceptMap,
     })
   } catch (error) {
     return wholePlateMap({ brief, reason: error.message })

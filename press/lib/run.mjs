@@ -14,6 +14,7 @@ import { INDEX_KEY, PARKED_KEY, dueEntries, editionDates, mergeParked, normalize
 import { assembleEdition } from './assemble.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, loadSource, markSkipped, markSupportingUsed, markUsed, normalizeLedger, orderCandidates } from './pick.mjs'
 import { smokeEdition, smokeSite } from './smoke.mjs'
+import { INGREDIENT_NOTES, acceptPlantedMarks, chooseIngredients, ingredientsRecord } from './ingredients.mjs'
 import { UnusableSource, composeBrief, generatePlate, mapPlate } from './steps.mjs'
 import { SUPPORTING_NOTES, collectSupporting, shownSourceKeys } from './supporting.mjs'
 import { addDays, goLiveAt, localDate } from './time.mjs'
@@ -97,8 +98,12 @@ function supportingRecord(supporting, picks, extraNotes) {
 
 export async function build({
   store, models, now = new Date(), date = null, seedIndex = null, lookaheadDays = 1,
-  supportingWindows = false, deps = {}, log = console.log,
+  supportingWindows = false, plateIngredients = false, deps = {}, log = console.log,
 }) {
+  // Plate ingredients (PRESS_PLATE_INGREDIENTS=1) replace the post-hoc
+  // supporting step when both flags are set.
+  const ingredientsOn = Boolean(plateIngredients)
+  const supportingOn = Boolean(supportingWindows) && !ingredientsOn
   const sourceLoader = deps.loadSource || loadSource
   const { index } = await step('load', () => readManifest(store, seedIndex))
   const parked = normalizeParked(await store.getJson(PARKED_KEY))
@@ -110,11 +115,13 @@ export async function build({
   const candidates = (await store.getJson(CANDIDATES_KEY))?.candidates || []
   // With supporting windows on, any source an edition has already shown
   // (anchor or supporting) can never seed a plate.
-  const queue = orderCandidates(candidates, ledger, supportingWindows ? { exclude: await shownSourceKeys({ store, index, parked }) } : {})
+  const queue = orderCandidates(candidates, ledger, supportingWindows || ingredientsOn ? { exclude: await shownSourceKeys({ store, index, parked }) } : {})
   const recentEditions = [...parked.entries.map((entry) => entry.manifest_item), ...index.editions].slice(0, 8)
 
   let source = null
   let brief = null
+  // The ingredient lane's state (plate ingredients only).
+  let lane = null
   let ledgerChanged = false
   let written = []
   const skipped = []
@@ -130,7 +137,13 @@ export async function build({
         continue
       }
       try {
-        brief = await step('brief', () => composeBrief({ models, date: target, source: loaded, recentEditions }))
+        if (ingredientsOn) {
+          // Chosen before the brief, for this anchor. Never throws.
+          lane = await chooseIngredients({ store, models, source: loaded, index, parked, date: target, ledger, xCandidates: candidates, anchorQueue: queue, deps, log })
+          brief = await briefWithIngredients({ models, date: target, source: loaded, recentEditions, lane, log })
+        } else {
+          brief = await step('brief', () => composeBrief({ models, date: target, source: loaded, recentEditions }))
+        }
         source = loaded
         break
       } catch (error) {
@@ -145,18 +158,48 @@ export async function build({
     }
     log(`press: ${target} from ${source.url}`)
 
-    const plate = await step('plate', () => generatePlate({ models, brief, source }))
-    const map = await step('map', () => mapPlate({ models, brief, plate }))
+    let plate
+    try {
+      plate = await step('plate', () => generatePlate({ models, brief, source }))
+    } catch (error) {
+      // A plate that fails with planted ingredients is tried once anchor-only.
+      if (!lane || !brief.planted?.length) throw error
+      log(`press: plate failed with ingredients (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor-only plate.`)
+      lane.notes.push(INGREDIENT_NOTES.plateFallback)
+      lane.ingredients = []
+      brief = { ...brief }
+      delete brief.planted
+      plate = await step('plate', () => generatePlate({ models, brief, source }))
+    }
+    let map = await step('map', () => mapPlate({ models, brief, plate }))
+    if (lane) {
+      lane.found = []
+      lane.planted = []
+      if (brief.planted?.length) {
+        lane.planted = lane.ingredients.map((ingredient) => ({ ...ingredient, object: brief.planted.find((entry) => entry.id === ingredient.id)?.object || ingredient.object }))
+        const checked = map.inspection_mode === 'vision'
+          ? acceptPlantedMarks(map.planted_raw, { ingredients: lane.planted, anchorBounds: map.object.bounds, plate })
+          : { found: [], dropped: lane.planted.map((ingredient) => ({ candidate_id: ingredient.id, check: 'anchor-unmapped' })) }
+        lane.found = checked.found
+        lane.dropped = checked.dropped
+        if (checked.dropped.length) lane.notes.push(INGREDIENT_NOTES.notFound)
+        log(`press: ingredient marks ${JSON.stringify({ found: checked.found.map((pick) => pick.candidate.id), dropped: checked.dropped })}`)
+      }
+      map = { ...map }
+      delete map.planted_raw
+    }
     // Supporting windows (PRESS_SUPPORTING_WINDOWS=1) never throw and never block.
-    const supporting = supportingWindows
-      ? await collectSupporting({ store, models, brief, plate, map, source, index, parked, date: target, ledger, xCandidates: candidates, anchorQueue: queue, deps, log })
-      : null
+    const supporting = lane
+      ? { picks: lane.found }
+      : supportingOn
+        ? await collectSupporting({ store, models, brief, plate, map, source, index, parked, date: target, ledger, xCandidates: candidates, anchorQueue: queue, deps, log })
+        : null
     const existingIds = new Set([...index.editions.map((item) => item.edition_id), ...parked.entries.map((entry) => entry.edition_id)])
     const produce = async (picks, extraNotes = []) => {
       const edition = await step('assemble', () => assembleEdition({
         date: target, goLiveAt: liveAt, source, brief, plate, map, existingIds, builtAt: now.toISOString(),
         provenance: { calls: models.calls },
-        ...(supporting ? { supporting: picks, supportingRecord: supportingRecord(supporting, picks, extraNotes) } : {}),
+        ...(lane ? { supporting: picks, ingredientsRecord: ingredientsRecord(lane, picks, extraNotes) } : supporting ? { supporting: picks, supportingRecord: supportingRecord(supporting, picks, extraNotes) } : {}),
       }))
       await step('write', async () => {
         for (const [key, body] of edition.files) {
@@ -180,7 +223,7 @@ export async function build({
       written = []
       log(`press: supporting windows dropped at ${error.step} (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor only.`)
       supporting.picks = []
-      produced = await produce([], [SUPPORTING_NOTES.dropped])
+      produced = await produce([], [lane ? INGREDIENT_NOTES.dropped : SUPPORTING_NOTES.dropped])
     }
     const { edition, entry, smoke } = produced
     const nextParked = { version: 1, entries: [...parked.entries.filter((item) => item.date !== target), entry] }
@@ -209,6 +252,22 @@ export async function build({
     throw error
   } finally {
     if (ledgerChanged) await store.putJson(LEDGER_KEY, ledger).catch(() => {})
+  }
+}
+
+// The brief with planted ingredients. A brief that fails with them (other than
+// ruling the anchor image unusable) is asked once more without them.
+async function briefWithIngredients({ models, date, source, recentEditions, lane, log }) {
+  const ingredients = lane.ingredients.map(({ id, object, borrow, borrow_kind }) => ({ id, object, borrow, borrow_kind }))
+  if (!ingredients.length) return step('brief', () => composeBrief({ models, date, source, recentEditions }))
+  try {
+    return await step('brief', () => composeBrief({ models, date, source, recentEditions, ingredients }))
+  } catch (error) {
+    if (error instanceof UnusableSource) throw error
+    log(`press: brief failed with ingredients (${String(error.message).replace(/\s+/g, ' ').slice(0, 160)}); anchor-only brief.`)
+    lane.notes.push(INGREDIENT_NOTES.briefFallback)
+    lane.ingredients = []
+    return step('brief', () => composeBrief({ models, date, source, recentEditions }))
   }
 }
 
