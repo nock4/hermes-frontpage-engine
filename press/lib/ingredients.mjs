@@ -24,7 +24,7 @@ import sharp from 'sharp'
 
 import { slugify } from '../../scripts/lib/string-utils.mjs'
 import { ingredientsRequest } from './prompts.mjs'
-import { MAX_X_PICKS, citesTitle, describesSource, fitMark, genericMark, titlePun, verifiedPool } from './supporting.mjs'
+import { ANCHOR_OVERLAP_TOLERANCE, MAX_X_PICKS, citesTitle, describesSource, fitMark, genericMark, minMarkFractions, titlePun, verifiedPool } from './supporting.mjs'
 
 export const MAX_INGREDIENTS = 3
 const MAX_OFFERED = 8
@@ -178,6 +178,54 @@ export async function chooseIngredients({ store, models, source, index, parked, 
   }
 }
 
+// The tap box of a found planted object. The object is really there (the map
+// found it), so its box may be adjusted before the usual mark checks:
+//   - an object at least half the phone minimum gets a box padded up to the
+//     minimum around it (demo5 12-21: a flat candy heap 0.146 tall);
+//   - a box that clips a loose anchor box is trimmed clear of it when at least
+//     half of it remains (demo5 12-21: a mask beside a wide hair column).
+// An adjusted box drops the contour and uses the box itself.
+const round4 = (value) => Number(value.toFixed(4))
+const ceil4 = (value) => Math.ceil(value * 10000 - 1e-9) / 10000
+function tapBox(raw, { plate, anchorBounds }) {
+  const box = { x: Number(raw?.x), y: Number(raw?.y), w: Number(raw?.w), h: Number(raw?.h) }
+  if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.w <= 0 || box.h <= 0) return { box: raw, adjusted: false }
+  const minimum = minMarkFractions(plate)
+  let adjusted = false
+  for (const [pos, size] of [['x', 'w'], ['y', 'h']]) {
+    if (box[size] >= minimum[size] || box[size] < minimum[size] / 2) continue
+    const centre = box[pos] + box[size] / 2
+    box[size] = ceil4(minimum[size])
+    box[pos] = round4(Math.min(Math.max(0, centre - box[size] / 2), 1 - box[size]))
+    adjusted = true
+  }
+  const a = anchorBounds
+  if (a) {
+    const iw = Math.max(0, Math.min(box.x + box.w, a.x + a.w) - Math.max(box.x, a.x))
+    const ih = Math.max(0, Math.min(box.y + box.h, a.y + a.h) - Math.max(box.y, a.y))
+    if ((iw * ih) / Math.max(1e-9, Math.min(box.w * box.h, a.w * a.h)) > ANCHOR_OVERLAP_TOLERANCE) {
+      const right = box.x + box.w
+      const bottom = box.y + box.h
+      const trims = [
+        a.y + a.h > box.y && a.y + a.h < bottom ? { ...box, y: a.y + a.h, h: bottom - (a.y + a.h) } : null,
+        a.y > box.y && a.y < bottom ? { ...box, h: a.y - box.y } : null,
+        a.x + a.w > box.x && a.x + a.w < right ? { ...box, x: a.x + a.w, w: right - (a.x + a.w) } : null,
+        a.x > box.x && a.x < right ? { ...box, w: a.x - box.x } : null,
+      ].filter((trim) => trim && trim.w >= minimum.w && trim.h >= minimum.h && trim.w * trim.h >= 0.5 * box.w * box.h)
+        .sort((left, other) => other.w * other.h - left.w * left.h)
+      if (trims.length) {
+        const best = trims[0]
+        // Round inward so the trimmed box stays clear of the anchor.
+        const x = ceil4(best.x)
+        const y = ceil4(best.y)
+        Object.assign(box, { x, y, w: round4(best.x + best.w - x), h: round4(best.y + best.h - y) })
+        adjusted = true
+      }
+    }
+  }
+  return { box, adjusted }
+}
+
 // After the map: each planted object must be found and pass the supporting
 // mark checks (in range, phone tap, compact, clear of the anchor and of each
 // other). Found ones become supporting picks on their own marks.
@@ -190,7 +238,8 @@ export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, plat
     if (!entry || entry.found !== true) { dropped.push({ candidate_id: ingredient.id, check: 'not-found' }); continue }
     const said = words(entry.label, 80)
     const label = said && !genericMark(said) ? said : ingredient.object.slice(0, 80)
-    const fitted = fitMark({ bounds: entry.bounds, polygon: entry.polygon, label, artifact_type: entry.artifact_type, plate, anchorBounds, others: found.map((pick) => pick.bounds) })
+    const { box, adjusted } = tapBox(entry.bounds, { plate, anchorBounds })
+    const fitted = fitMark({ bounds: box, polygon: adjusted ? undefined : entry.polygon, label, artifact_type: entry.artifact_type, plate, anchorBounds, others: found.map((pick) => pick.bounds) })
     if (fitted.check) { dropped.push({ candidate_id: ingredient.id, check: fitted.check }); continue }
     found.push({
       candidate: ingredient.candidate, ingredient: true,

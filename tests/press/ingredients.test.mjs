@@ -205,13 +205,39 @@ describe('ingredients: planted marks must pass the same mark checks', () => {
   it('drops marks that are too small for a phone tap, too large, on the anchor or missing', () => {
     const min = minMarkFractions(plate)
     const result = check([
-      { id: 'i1', found: true, bounds: { x: 0.6, y: 0.1, w: min.w - 0.01, h: 0.25 } },
+      { id: 'i1', found: true, bounds: { x: 0.6, y: 0.1, w: min.w * 0.45, h: 0.25 } },
       { id: 'i2', found: true, bounds: { x: 0.5, y: 0.1, w: 0.46, h: 0.2 } },
       { id: 'i3', found: true, bounds: { x: 0.05, y: 0.2, w: 0.2, h: 0.25 } },
     ])
     expect(result.found).toEqual([])
     expect(result.dropped.map((entry) => entry.check)).toEqual(['too-small-for-phone-tap', 'too-large', 'overlaps-anchor'])
     expect(check(null).dropped.map((entry) => entry.check)).toEqual(['not-found', 'not-found', 'not-found'])
+  })
+
+  it('demo5 12-21: a found flat object under the phone minimum gets a tap box padded to the minimum around it', () => {
+    const min = minMarkFractions(plate)
+    const candies = { id: 'i1', found: true, label: 'heap of candies', bounds: { x: 0.052, y: 0.767, w: 0.212, h: 0.146 }, polygon: [[0.055, 0.895], [0.12, 0.8], [0.19, 0.767], [0.264, 0.87], [0.14, 0.913]] }
+    const [pick] = check([candies]).found
+    expect(pick.bounds.h).toBeGreaterThanOrEqual(min.h)
+    expect(pick.bounds.y).toBeLessThanOrEqual(0.767)
+    expect(pick.bounds.y + pick.bounds.h).toBeGreaterThanOrEqual(0.913)
+    expect(pick.bounds.x).toBe(0.052)
+    expect(pick.polygon).toHaveLength(4)
+    // Padding never pushes a mark off the plate.
+    const low = check([{ ...candies, bounds: { x: 0.6, y: 0.9, w: 0.2, h: 0.1 } }]).found[0]
+    expect(low.bounds.y + low.bounds.h).toBeLessThanOrEqual(1)
+    expect(low.bounds.h).toBeGreaterThanOrEqual(min.h)
+  })
+
+  it('demo5 12-21: a mark whose box clips a corner of a loose anchor box is trimmed clear of it; a mostly covered one is dropped', () => {
+    const anchor = { x: 0.176, y: 0, w: 0.573, h: 0.771 }
+    const mask = { id: 'i1', found: true, label: 'carved wooden mask', bounds: { x: 0.693, y: 0.737, w: 0.202, h: 0.24 } }
+    const [pick] = acceptPlantedMarks([mask], { ingredients, anchorBounds: anchor, plate }).found
+    expect(pick.bounds.y).toBeCloseTo(0.771, 3)
+    expect(pick.bounds.x).toBe(0.693)
+    expect(pick.bounds.h).toBeGreaterThanOrEqual(minMarkFractions(plate).h)
+    const inside = { id: 'i1', found: true, label: 'carved wooden mask', bounds: { x: 0.6, y: 0.5, w: 0.2, h: 0.3 } }
+    expect(acceptPlantedMarks([inside], { ingredients, anchorBounds: anchor, plate }).dropped[0]).toEqual({ candidate_id: 'i1', check: 'overlaps-anchor' })
   })
 
   it('a generic map label falls back to the planted object name', () => {
