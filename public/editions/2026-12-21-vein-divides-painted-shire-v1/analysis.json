@@ -1,0 +1,111 @@
+{
+  "analysis_id": "analysis-2026-12-21-vein-divides-painted-shire-v1",
+  "edition_id": "2026-12-21-vein-divides-painted-shire-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A colossal floating leaf dominates a dark theatrical stage: its left half is translucent green gel with glossy veins and amber cells, its right half is a painted storybook landscape with a blue-domed castle, river and fields, joined by a pearl-beaded midrib. A pixel-art floating grass island hovers at upper right, a heap of foil-wrapped candies sits on the red damask carpet at lower right, and coral-pink columns, a lace ghost and a paisley curtain frame the scene.",
+  "usable_surfaces": [
+    "translucent gel-vein leaf half",
+    "painted map leaf half with castle and river",
+    "pearl-beaded midrib",
+    "pixel-grass floating island",
+    "foil candy heap",
+    "red damask stage carpet",
+    "paisley curtain",
+    "glossy coral columns"
+  ],
+  "detected_objects": [
+    {
+      "label": "colossal split leaf: gel-vein half and painted-map half joined by pearl midrib",
+      "artifact_type": "bisected-leaf-surface",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.023,
+        "y": 0.148,
+        "w": 0.874,
+        "h": 0.67
+      },
+      "polygon": [
+        [
+          0.025,
+          0.513
+        ],
+        [
+          0.137,
+          0.469
+        ],
+        [
+          0.169,
+          0.293
+        ],
+        [
+          0.286,
+          0.195
+        ],
+        [
+          0.384,
+          0.151
+        ],
+        [
+          0.436,
+          0.293
+        ],
+        [
+          0.521,
+          0.239
+        ],
+        [
+          0.589,
+          0.244
+        ],
+        [
+          0.651,
+          0.313
+        ],
+        [
+          0.762,
+          0.4
+        ],
+        [
+          0.895,
+          0.48
+        ],
+        [
+          0.723,
+          0.596
+        ],
+        [
+          0.713,
+          0.654
+        ],
+        [
+          0.612,
+          0.742
+        ],
+        [
+          0.423,
+          0.815
+        ],
+        [
+          0.267,
+          0.703
+        ],
+        [
+          0.143,
+          0.605
+        ],
+        [
+          0.029,
+          0.532
+        ]
+      ],
+      "confidence": 0.95,
+      "visual_evidence": "A single lobed leaf silhouette with a tubular stem at left; the left half is glossy translucent green gel with raised veins and amber cells, the right half is a painted landscape map (castle, river, bridges, fields); a row of pearl beads forms the midrib along the full length."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

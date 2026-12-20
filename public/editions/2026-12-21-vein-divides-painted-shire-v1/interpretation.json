@@ -1,0 +1,117 @@
+{
+  "interpretation_id": "interp-2026-12-21-vein-divides-painted-shire-v1",
+  "edition_id": "2026-12-21-vein-divides-painted-shire-v1",
+  "plate_read_timestamp": "2026-12-20T11:20:07.412Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A colossal floating leaf dominates a dark theatrical stage: its left half is translucent green gel with glossy veins and amber cells, its right half is a painted storybook landscape with a blue-domed castle, river and fields, joined by a pearl-beaded midrib. A pixel-art floating grass island hovers at upper right, a heap of foil-wrapped candies sits on the red damask carpet at lower right, and coral-pink columns, a lace ghost and a paisley curtain frame the scene.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "uncanny, playful theatrical reverie where living tissue and painted kingdom share one leaf",
+      "A colossal floating leaf dominates a dark theatrical stage: its left half is translucent green gel with glossy veins and amber cells, its right half is a painted storybook landscape with a blue-domed castle, river and fields, joined by a pearl-beaded midrib. A pixel-art floating grass island hovers at upper right, a heap of foil-wrapped candies sits on the red damask carpet at lower right, and coral-pink columns, a lace ghost and a paisley curtain frame the scene.",
+      "split-leaf",
+      "gel-veins",
+      "painted-shire"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "colossal split leaf: gel-vein half and painted-map half joined by pearl midrib"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "paint"
+    ],
+    "dominant_structures": [
+      "gel-vein-leaf-painted-shire-crimson-stage-paisley-drape",
+      "colossal split leaf: gel-vein half meeting painted-shire half at a beaded midrib",
+      "translucent gel-vein leaf half",
+      "painted map leaf half with castle and river",
+      "pearl-beaded midrib",
+      "pixel-grass floating island",
+      "foil candy heap",
+      "red damask stage carpet"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: gel-vein-leaf-painted-shire-crimson-stage-paisley-drape.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-colossal-split-leaf-gel-vein-half-an",
+      "kind": "hero",
+      "type": "bisected-leaf-surface",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.023,
+        "y": 0.148,
+        "w": 0.874,
+        "h": 0.67
+      },
+      "supports": [
+        "warped-paper-fragment",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-colossal-split-leaf-gel-vein-half-an-surface",
+      "surface_type": "paper",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.023,
+        "y": 0.148,
+        "w": 0.874,
+        "h": 0.67
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "warped-paper-fragment",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 1 artifacts and scene family heuristics."
+  ]
+}

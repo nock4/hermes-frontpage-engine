@@ -1,0 +1,152 @@
+{
+  "built_at": "2026-12-20T11:20:07.412Z",
+  "go_live_at": "2026-12-21T09:00:00.000Z",
+  "source_key": "tweet:2134128808471212047",
+  "source_url": "https://x.com/wormandwalnut/status/2134128808471212047",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@wormandwalnut: (image-only post, no caption): A surreal digital collage of a giant lobed leaf whose left half is glossy veined green gel and right half is a top-down painted fantasy strategy map, staged between pink flesh columns, a paisley drape and a crimson carpet.; Source observation to recompose: lobed leaf silhouette split by a pale beaded midrib; Source observation to recompose: biological vein half mirrored against a painted map half;…\nSOURCE-ASPECT NOTE: measured source is square (1024x1024); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nTheatrical stage plate, frontal locked-off view, split-leaf diptych archetype: one colossal lobed leaf lies sideways across a crimson-carpeted stage, its beaded pale midrib dividing glossy green gel veins with red cellular pockets from a top-down painted shire of blue-domed castles, rust huts and striped crops. Salmon flesh columns crowd the left edge, a paisley drape cinches the right. A floating pixel-grass island with stepped brown cliffs hovers above; a glittering blue-pink-gold wrapped-candy treasure heap rests on the carpet beneath. Warm footlight, black wings, one ghost figure.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through split-leaf diptych on a stage / frontal locked-off theatrical plate, slightly elevated, with a flat map plane tilted toward the viewer. horizontal leaf whose midrib divides gel tissue from painted kingdom; flesh columns and cinched drape framing the leaf like stage wings.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: colossal split leaf: gel-vein half meeting painted-shire half at a beaded midrib. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nPLANTED\nAlso plant 2 smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), and roughly a sixth to a quarter of the image width:\n1. floating pixel-grass island, borrowing chunky pixel-grass island with stepped brown cliff edges and winding paths (form).\n2. glittering wrapped-candy treasure heap, borrowing conical heap of glinting blue, pink and gold wrapped candies (object).\nRender each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.\nBorrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.\nLIMITS\nwarm frontal footlight with glossy specular highlights on gel and flesh, the painted map lit evenly, black wings swallowing the edges; materials: translucent beaded green gel; flat gouache-like painted terrain; high-gloss salmon flesh; dense woven paisley textile; palette: grass green and periwinkle against crimson and salmon, cream and rust accents, black voids. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible text, banners, icons or game interface overlays do not rebuild the full original map layout tile-for-tile",
+  "model_calls": [
+    {
+      "step": "ingredients",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 44549,
+      "ok": true
+    },
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 86630,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 24109,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 48876,
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "ingredients_run": {
+    "status": "none",
+    "notes": [
+      "Plate ingredients: some planted marks could not be found or failed the mark checks; their windows were dropped."
+    ],
+    "rejected": [],
+    "planted": [
+      {
+        "candidate_id": "i1",
+        "key": "tweet:2131259457564991518",
+        "family": [
+          "tweet:2131259457564991518"
+        ],
+        "channel": "x-bookmark",
+        "url": "https://x.com/ikazombie/status/2131259457564991518",
+        "note_date": "2026-12-19",
+        "borrow": "chunky pixel-grass island with stepped brown cliff edges and winding paths",
+        "borrow_kind": "form",
+        "object": "floating pixel-grass island",
+        "source_shows": "Pixel-art overworld map of green grassy cliff-edged islands with paths and a pale sandy island on dark navy water.",
+        "found": false,
+        "check": "overlaps-anchor"
+      },
+      {
+        "candidate_id": "i4",
+        "key": "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+        "family": [
+          "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a"
+        ],
+        "channel": "manual-curation",
+        "url": "https://www.artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+        "note_date": "2026-10-12",
+        "borrow": "conical heap of glinting blue, pink and gold wrapped candies",
+        "borrow_kind": "object",
+        "object": "glittering wrapped-candy treasure heap",
+        "source_shows": "Large conical heap of shiny multicolored cellophane-wrapped candies on a pale wooden gallery floor against a white wall.",
+        "found": false,
+        "check": "overlaps-anchor"
+      }
+    ],
+    "audit": {
+      "considered": 516,
+      "blocked": 30,
+      "no_media": 581,
+      "reserved": 7,
+      "duplicate": 0,
+      "nominated": 16,
+      "verified": 13,
+      "offered": 8,
+      "media_failed": [
+        "youtube.com/watch/mrariizllbs: https://www.youtube.com/watch?v=mRarIiZllbs: YouTube video is not embeddable",
+        "collection.cooperhewitt.org/objects/18325349: https://collection.cooperhewitt.org/objects/18325349/: page HTTP 403",
+        "artic.edu/artworks/229389/untitled-92: https://www.artic.edu/artworks/229389/untitled-92: too many redirects"
+      ],
+      "shortlist": [
+        {
+          "id": "i1",
+          "key": "tweet:2131259457564991518",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 1
+        },
+        {
+          "id": "i2",
+          "key": "youtube.com/watch/aqjrpsiyq0o",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 36
+        },
+        {
+          "id": "i3",
+          "key": "youtube.com/watch/y-6rcuuktd8",
+          "channel": "youtube-like",
+          "note_date": "2026-11-01",
+          "date_days": 49
+        },
+        {
+          "id": "i4",
+          "key": "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 69
+        },
+        {
+          "id": "i5",
+          "key": "tweet:2132163603533017270",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 1
+        },
+        {
+          "id": "i6",
+          "key": "youtube.com/watch/m-y4zqpgudu",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 36
+        },
+        {
+          "id": "i7",
+          "key": "youtube.com/watch/f-6lszjwq98",
+          "channel": "youtube-like",
+          "note_date": "2026-10-23",
+          "date_days": 58
+        },
+        {
+          "id": "i8",
+          "key": "artic.edu/artworks/267240/contemporary-american-sculpture",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 69
+        }
+      ]
+    }
+  }
+}
