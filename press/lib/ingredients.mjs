@@ -7,12 +7,14 @@
 //
 //   pool (supporting.mjs rules) -> shortlist by save date, platforms mixed
 //   -> one bounded vision call: anchor image + candidate grid, no titles
-//   -> 0-3 ingredients, each a borrowed visual element and the compact object
-//      it becomes -> brief + image prompt plant each object -> map finds the
-//      anchor AND each planted object -> mark checks -> supporting windows
+//   -> 3-6 literal visual traits of the ANCHOR (t1 = its signature detail)
+//   -> 0-3 ingredients, each sharing exactly ONE trait ("share one thing, not
+//      everything") and the compact object that carries it -> brief + image
+//      prompt plant each object expressing its trait -> map finds the anchor
+//      AND each planted object -> mark checks -> supporting windows
 //
 // Rules:
-//   - The anchor still leads; ingredients borrow an element, never copy a picture.
+//   - The anchor still leads; ingredients share one of its traits, never copy a picture.
 //   - Repeat rules, anchor exclusion, media checks and the X cap of 2 are the
 //     supporting lane's (supporting.mjs). Found ingredients are recorded as
 //     supporting uses, so they can never anchor later.
@@ -29,8 +31,6 @@ import { ANCHOR_OVERLAP_TOLERANCE, MAX_X_PICKS, citesTitle, describesSource, fit
 export const MAX_INGREDIENTS = 3
 const MAX_OFFERED = 8
 const CHANNEL_ORDER = ['x-bookmark', 'youtube-like', 'nts-like', 'manual-curation']
-const KINDS = ['form', 'shape', 'silhouette', 'gesture', 'pose', 'material', 'texture', 'pattern', 'palette', 'colour', 'object', 'light']
-const KIND_ALIASES = { color: 'colour', colours: 'colour', colors: 'colour', shapes: 'shape', forms: 'form', materials: 'material', lighting: 'light', posture: 'pose', objects: 'object', patterns: 'pattern' }
 const MAX_OBJECT_WORDS = 8
 // An object that is a picture of the source is a literal copy, not a borrowed element.
 const COPY_OBJECT = /\b(cop(y|ies)|replicas?|reproductions?|posters?|photos?|photographs?|pictures?|screenshots?|thumbnails?|screens?|monitors?|televisions?|tv|covers?|paintings?|framed|canvas(es)?|prints?|billboards?|album)\b/
@@ -123,11 +123,91 @@ export function objectCheck(value) {
   return null
 }
 
+// --- anchor traits ----------------------------------------------------------
+//
+// "Share one thing, not everything." The choice call first names 3-6 literal
+// visual traits of the ANCHOR image (t1 = the signature detail only this image
+// has). Each ingredient then shares exactly one of them. A trait must be a
+// visible, literal detail: not a mood, not a colour on its own (colour lives
+// inside a trait) and never the anchor's subject itself.
+export const MAX_TRAITS = 6
+const FUNCTION_WORDS = new Set(`a an the and or of on in into onto over under above below at by for from with without to as its it is are was
+  this that these those their there here each every all some any very just than then like same similar also both one two three own
+  which who whose what where when while across along around behind beside between through toward towards against within upon off out up`.split(/\s+/).filter(Boolean))
+const MOOD = new Set(`mood moods moody feeling feelings feel vibe vibes vibey atmosphere atmospheric energy aura dreamy dreamlike
+  melancholy melancholic nostalgic nostalgia eerie eeriness serene serenity calm calmness whimsical whimsy playful playfulness mysterious
+  mystery ethereal surreal surrealism emotion emotional emotive spirit spiritual sense lonely loneliness joyful joy sad sadness ominous
+  haunting haunted uncanny cozy cosy peaceful elegant elegance aesthetic aesthetics style stylish tone tonal sentiment wistful
+  romantic tender gloomy hopeful dramatic drama poetic poetry nostalgia vibrancy`.split(/\s+/).filter(Boolean))
+const COLOUR = new Set(`red reds orange yellow green blue blues purple violet pink magenta cyan teal turquoise brown black white grey gray
+  gold golden silver beige cream ivory amber crimson scarlet maroon navy indigo lilac lavender ochre umber sepia rust coral peach mint
+  olive emerald jade cobalt ultramarine vermilion charcoal tan khaki fuchsia aqua azure sienna
+  pale dark light deep bright warm cool cold muted soft rich vivid saturated desaturated neon pastel acid hot dusty faded washed
+  colour color colours colors coloured colored colouring coloring palette palettes hue hues tone tones tint tints tinted shade shades
+  scheme wash glow glowing gradient gradients accent accents contrast contrasting pop splash colourful colorful monochrome monochromatic
+  toned hued`.split(/\s+/).filter(Boolean))
+const SUBJECT_PHRASE = /\b(main|central|whole|entire) (subject|figure|image|picture|composition|scene)\b|\bthe subject\b/
+const THEME = /\b(themes?|thematic|ideas?|concepts?|conceptual|symboli[sz](e|es|ed|ing)|symbols?|symbolic|metaphors?|metaphorical|represents?|representing|stands? for|evokes?|evoking|story|narrative|meaning|message|spirit)\b/
+const tokenize = (text) => String(text || '').toLowerCase().replace(/[\u2019']s\b/g, '').split(/[^a-z]+/).filter(Boolean)
+const stem = (word) => {
+  let value = word.replace(/ies$/, 'y').replace(/(ches|shes|sses|xes)$/, (end) => end.slice(0, -2)).replace(/([^s])s$/, '$1')
+  for (const suffix of ['ing', 'ed']) if (value.length > suffix.length + 3 && value.endsWith(suffix)) { value = value.slice(0, -suffix.length); break }
+  return value.replace(/e$/, '').replace(/(.)\1$/, '$1')
+}
+const contentWords = (text) => tokenize(text).filter((word) => word.length >= 3 && !FUNCTION_WORDS.has(word))
+const contentStems = (text) => contentWords(text).map(stem)
+// The thing a short noun phrase names: the last plain word of its first part
+// ("a painted face hovering over a stage" -> face; "grotesque face mask" -> mask).
+const HEAD_SPLIT = /\s+(?:of|on|over|under|above|below|in|into|with|at|by|from|against|beside|near|behind|holding|wearing|and|ringed|surrounded|covered|set|lying|sitting|standing|hanging|floating|hovering)\s+|[,;:()\u2014]/
+function headStem(text) {
+  const first = String(text || '').toLowerCase().split(HEAD_SPLIT)[0] || ''
+  const candidates = contentWords(first).filter((word) => !/ing$/.test(word))
+  return candidates.length ? stem(candidates.at(-1)) : ''
+}
+
+// The plain checks on one anchor trait. Null when it passes.
+export function traitCheck(text, { anchorSubject = '' } = {}) {
+  const trait = words(text, 160).toLowerCase()
+  const content = contentWords(trait)
+  if (!content.length) return 'trait-not-literal'
+  if (content.some((word) => MOOD.has(word))) return 'trait-mood'
+  if (content.every((word) => COLOUR.has(word))) return 'trait-colour-only'
+  if (SUBJECT_PHRASE.test(trait)) return 'trait-subject'
+  const subject = new Set(contentStems(anchorSubject))
+  if (subject.size && content.every((word) => subject.has(stem(word)))) return 'trait-subject'
+  if (content.length < 2) return 'trait-not-literal'
+  return null
+}
+
+// The anchor's traits as answered: well-formed ids t1..t9, no repeats, at most
+// six; each kept only when it passes traitCheck.
+function acceptTraits(raw) {
+  const anchorSubject = words(raw?.anchor_subject, 120)
+  const traits = []
+  const rejected = []
+  const failed = new Map()
+  const seen = new Set()
+  for (const entry of Array.isArray(raw?.traits) ? raw.traits : []) {
+    const id = typeof entry?.id === 'string' && /^t[1-9]$/.test(entry.id.trim()) ? entry.id.trim() : null
+    if (!id || typeof entry?.trait !== 'string') { rejected.push({ id, check: 'trait-malformed' }); continue }
+    if (seen.has(id)) { rejected.push({ id, check: 'trait-repeated' }); continue }
+    seen.add(id)
+    if (seen.size > MAX_TRAITS) { rejected.push({ id, check: 'more-than-max-traits' }); failed.set(id, 'unknown-trait'); continue }
+    const check = traitCheck(entry.trait, { anchorSubject })
+    if (check) { rejected.push({ id, check }); failed.set(id, check); continue }
+    traits.push({ id, trait: words(entry.trait, 160), ...(id === 't1' ? { signature: true } : {}) })
+  }
+  return { anchorSubject, traits, rejected, failed }
+}
+
 // Plain checks on the chosen ingredients. A bad choice is dropped with a fixed
 // check code; only an answer with no ingredients list is a failed attempt.
 export function acceptIngredients(raw, { candidates }) {
   if (!Array.isArray(raw?.ingredients)) throw new Error('Ingredients answer held no ingredients list')
   const byId = new Map(candidates.map((candidate) => [candidate.id, candidate]))
+  const { anchorSubject, traits, rejected: rejectedTraits, failed } = acceptTraits(raw)
+  const traitById = new Map(traits.map((trait) => [trait.id, trait]))
+  const anchorHead = headStem(anchorSubject)
   const ingredients = []
   const rejected = []
   const reject = (entry, check) => rejected.push({ candidate_id: byId.has(entry?.candidate_id) ? entry.candidate_id : null, check })
@@ -135,25 +215,38 @@ export function acceptIngredients(raw, { candidates }) {
     const candidate = byId.get(entry?.candidate_id)
     if (!candidate) { reject(entry, 'not-offered'); continue }
     if (ingredients.some((ingredient) => ingredient.candidate.id === candidate.id)) { reject(entry, 'same-source-twice'); continue }
+    const traitId = typeof entry.trait_id === 'string' ? entry.trait_id.trim() : ''
+    if (!traitId) { reject(entry, 'no-trait'); continue }
+    const trait = traitById.get(traitId)
+    if (!trait) { reject(entry, failed.get(traitId) || 'unknown-trait'); continue }
+    if (ingredients.some((ingredient) => ingredient.trait_id === traitId)) { reject(entry, 'same-trait-twice'); continue }
     const sourceShows = words(entry.source_shows, 200)
-    const kind = KIND_ALIASES[words(entry.borrow_kind, 30).toLowerCase()] || words(entry.borrow_kind, 30).toLowerCase()
-    const borrow = words(entry.borrow, 120)
+    const sourceSubject = words(entry.source_subject, 120)
+    const showsTrait = words(entry.shows_trait, 160)
     const object = words(entry.object, 120)
     const why = words(entry.why, 240)
     if (!describesSource(sourceShows)) { reject(entry, 'no-source-description'); continue }
-    if (!KINDS.includes(kind)) { reject(entry, 'not-visual'); continue }
-    if (!borrow || !object || why.length < 8) { reject(entry, 'incomplete'); continue }
+    if (contentWords(showsTrait).length < 3) { reject(entry, 'no-trait-evidence'); continue }
+    // A save of the same subject as the anchor is a lookalike, not an ingredient.
+    if (entry.same_subject_as_anchor === true || (anchorHead && contentStems(sourceSubject).includes(anchorHead))) { reject(entry, 'lookalike'); continue }
+    if (!sourceSubject || !object || why.length < 8) { reject(entry, 'incomplete'); continue }
     const objectFails = objectCheck(object)
     if (objectFails === 'object-not-compact') { reject(entry, objectFails); continue }
-    if (objectFails === 'literal-copy' || COPY_BORROW.test(borrow.toLowerCase())) { reject(entry, 'literal-copy'); continue }
+    if (objectFails === 'literal-copy' || COPY_BORROW.test(showsTrait.toLowerCase())) { reject(entry, 'literal-copy'); continue }
     if (objectFails) { reject(entry, objectFails); continue }
-    if (citesTitle(why) || citesTitle(borrow)) { reject(entry, 'cites-title'); continue }
-    if (titlePun(`${object} ${borrow} ${why}`, { candidate, sourceShows })) { reject(entry, 'title-pun'); continue }
+    // The planted object must carry the shared trait, not be the save's whole subject.
+    if (contentStems(sourceSubject).includes(headStem(object))) { reject(entry, 'whole-subject'); continue }
+    if (citesTitle(why) || citesTitle(showsTrait)) { reject(entry, 'cites-title'); continue }
+    if (THEME.test(why.toLowerCase())) { reject(entry, 'theme-relation'); continue }
+    if (titlePun(`${object} ${showsTrait} ${why}`, { candidate, sourceShows })) { reject(entry, 'title-pun'); continue }
     if (candidate.channel === 'x-bookmark' && ingredients.filter((ingredient) => ingredient.candidate.channel === 'x-bookmark').length >= MAX_X_PICKS) { reject(entry, 'more-than-max-x'); continue }
     if (ingredients.length >= MAX_INGREDIENTS) { reject(entry, 'more-than-max'); continue }
-    ingredients.push({ id: candidate.id, candidate, object, borrow, borrow_kind: kind, source_shows: sourceShows, why })
+    ingredients.push({
+      id: candidate.id, candidate, object, trait_id: traitId, trait: trait.trait, shows_trait: showsTrait,
+      borrow: showsTrait, borrow_kind: 'trait', source_shows: sourceShows, source_subject: sourceSubject, why,
+    })
   }
-  return { ingredients, rejected }
+  return { ingredients, rejected, anchor_subject: anchorSubject, traits, rejected_traits: rejectedTraits }
 }
 
 // Before the brief: gather, verify, shortlist and choose. Never throws.
@@ -170,15 +263,16 @@ export async function chooseIngredients({ store, models, source, index, parked, 
     try {
       const sheet = await ingredientSheet(source.image.jpeg, candidates)
       const { system, user } = ingredientsRequest({ candidates, maxIngredients: MAX_INGREDIENTS, maxX: MAX_X_PICKS })
-      const { ingredients, rejected } = await models.chatJson({
+      const { ingredients, rejected, anchor_subject, traits, rejected_traits } = await models.chatJson({
         step: 'ingredients', system, user,
         imageDataUrl: `data:image/png;base64,${sheet.png.toString('base64')}`,
         accept: (raw) => acceptIngredients(raw, { candidates }),
       })
       if (rejected.length) lane.notes.push(INGREDIENT_NOTES.someRejected)
       if (!ingredients.length) lane.notes.push(INGREDIENT_NOTES.noneChosen)
-      log(`press: ingredients ${JSON.stringify(ingredients.map((ingredient) => ({ id: ingredient.id, key: ingredient.candidate.key, object: ingredient.object })))} rejected ${JSON.stringify(rejected)}`)
-      return { ...lane, ingredients, rejected }
+      log(`press: anchor traits ${JSON.stringify(traits)} rejected ${JSON.stringify(rejected_traits)}`)
+      log(`press: ingredients ${JSON.stringify(ingredients.map((ingredient) => ({ id: ingredient.id, key: ingredient.candidate.key, trait: ingredient.trait_id, object: ingredient.object })))} rejected ${JSON.stringify(rejected)}`)
+      return { ...lane, ingredients, rejected, anchor_subject, traits, rejected_traits }
     } catch (error) {
       log(`press: ingredient choice failed: ${String(error?.message || error).replace(/\s+/g, ' ').slice(0, 240)}`)
       return { ...lane, notes: [INGREDIENT_NOTES.callFailed] }
@@ -271,6 +365,7 @@ export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, plat
       candidate: ingredient.candidate, ingredient: true,
       reason: ingredient.why, mark: label, object: ingredient.object, source_shows: ingredient.source_shows,
       visual_link: ingredient.borrow_kind, borrowed: ingredient.borrow,
+      ...(ingredient.trait_id ? { trait_id: ingredient.trait_id, trait: ingredient.trait } : {}),
       label, artifact_type: slugify(words(entry.artifact_type, 60) || 'planted-object'),
       bounds: fitted.bounds, polygon: fitted.polygon,
     })
@@ -291,12 +386,14 @@ export function ingredientsRecord(lane, picks, extraNotes = []) {
       candidate_id: ingredient.id, key: candidate.key, family: candidate.family || [candidate.key], channel: candidate.channel,
       url: candidate.media?.url || candidate.url, note_date: candidate.note_date || null,
       borrow: ingredient.borrow, borrow_kind: ingredient.borrow_kind, object: ingredient.object, source_shows: ingredient.source_shows,
+      ...(ingredient.trait_id ? { trait_id: ingredient.trait_id, trait: ingredient.trait, shows_trait: ingredient.shows_trait, source_subject: ingredient.source_subject } : {}),
       found, ...(check ? { check } : {}),
     }
   })
   return {
     status: picks.length ? 'found' : 'none',
     notes: [...(lane.notes || []), ...extraNotes],
+    ...(lane.traits ? { anchor_subject: lane.anchor_subject || '', traits: lane.traits, rejected_traits: lane.rejected_traits || [] } : {}),
     rejected: lane.rejected || [],
     planted,
     ...(lane.audit ? { audit: lane.audit } : {}),

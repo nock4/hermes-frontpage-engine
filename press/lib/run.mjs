@@ -260,7 +260,7 @@ export async function build({
 // The brief with planted ingredients. A brief that fails with them (other than
 // ruling the anchor image unusable) is asked once more without them.
 async function briefWithIngredients({ models, date, source, recentEditions, lane, log }) {
-  const ingredients = lane.ingredients.map(({ id, object, borrow, borrow_kind }) => ({ id, object, borrow, borrow_kind }))
+  const ingredients = lane.ingredients.map(({ id, object, trait_id, trait }) => ({ id, object, trait_id, trait }))
   if (!ingredients.length) return step('brief', () => composeBrief({ models, date, source, recentEditions }))
   try {
     const brief = await step('brief', () => composeBrief({ models, date, source, recentEditions, ingredients }))

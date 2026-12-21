@@ -112,30 +112,39 @@ edition ships with the anchor only.
 ## Plate ingredients (off unless `PRESS_PLATE_INGREDIENTS=1`)
 
 Supporting windows chosen after the plate rarely match it, because the plate is
-drawn from one bookmark. With this flag, 2-3 other recent saves go into the
+drawn from one bookmark. With this flag, 0-3 other recent saves go into the
 plate from the start (`press/lib/ingredients.mjs`), and each window opens on
 the object that came from it. When both flags are set, ingredients replace the
 supporting step.
 
-1. **Choose, before the brief.** The supporting pool, repeat rules, anchor
-   exclusion, media checks and X cap of 2 are reused. Verified candidates are
-   shortlisted by save date closest to the anchor's, one platform at a time (at
-   most 8). One bounded `hermes chat` vision call (step `ingredients`) sees the
-   anchor image with a labelled grid of the candidate images (no titles or post
-   text) and returns 0-3 ingredients: what the source shows, the visual element
-   to borrow (form, material, palette, object, gesture, pattern...) and the
-   compact object it becomes. Plain checks drop generic objects, literal copies
-   (a framed picture, poster, screen or cover of the source), title or caption
-   links and title puns. Zero is a valid answer.
-2. **Plant.** The brief and the image prompt plant each borrowed element as one
-   distinct, nameable object, separate from the anchor's feature, in the same
-   light and world; the anchor still leads.
+1. **Choose, before the brief: one shared trait each.** The supporting pool,
+   repeat rules, anchor exclusion, media checks and X cap of 2 are reused.
+   Verified candidates are shortlisted by save date closest to the anchor's, one
+   platform at a time (at most 8). One bounded `hermes chat` vision call (step
+   `ingredients`) sees the anchor image with a labelled grid of the candidate
+   images (no titles or post text). "Share one thing, not everything": it first
+   names the anchor's subject and 3-6 literal visual TRAITS of the anchor image
+   (`t1` = the signature detail only this image has), then returns 0-3
+   ingredients, each naming exactly one trait id it shares, where its own image
+   shows that trait, its own subject and the compact object it becomes. Plain
+   checks drop a trait that is a mood, a colour on its own or the anchor's
+   subject; an ingredient with a missing, unknown or rejected trait id, no
+   evidence of the trait, the anchor's subject (lookalike), its own whole subject
+   as the object, a second ingredient on an already used trait, a theme, title
+   or caption relation, a title pun, a generic object or a literal copy (a framed
+   picture, poster, screen or cover of the source). Zero is a valid answer.
+2. **Plant.** The brief and the image prompt plant each ingredient as one
+   distinct, nameable object that visibly carries ITS trait, re-made in the
+   plate's own medium and light, separate from the anchor's feature; the anchor
+   still leads.
 3. **Find.** The map call locates the anchor and each planted object. A planted
    object that is not found, or fails the supporting mark checks (range, phone
    tap at 360 px, size, anchor overlap, overlap with other marks), is dropped.
 4. **Ship.** Found ingredients become supporting windows on their marks, are
    recorded in the ledger as supporting uses (so they never anchor later) and in
-   `press.json` `ingredients_run` (planted, borrowed element, found or dropped),
+   `press.json` `ingredients_run` (anchor subject, traits, rejected traits, and per
+   planted object its trait id, trait, found or dropped; each window in
+   `supporting[]` names the `trait_id` it shares),
    and the Telegram message gets the `Supporting:` line.
 
 Any failure (choice call, brief or plate with ingredients, package) falls back

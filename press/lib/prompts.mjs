@@ -107,22 +107,23 @@ export function briefRequest({ date, source, recentEditions, ingredients = [] })
     },
   }
   if (ingredients.length) {
-    user.ingredients = ingredients.map(({ id, object, borrow, borrow_kind }) => ({ id, object, borrow, borrow_kind }))
+    user.ingredients = ingredients.map(({ id, object, trait_id, trait }) => ({ id, object, trait_id, trait }))
     user.ingredient_rules = INGREDIENT_BRIEF_RULES
     user.required_output_shape.planted = ingredients.map(({ id }) => ({ id, object: 'how this ingredient object appears in the scene: a short noun phrase, at most 80 characters' }))
   }
   return { system, user: JSON.stringify(user) }
 }
 
-// PRESS_PLATE_INGREDIENTS only: 2-3 other recent saves are planted in the plate
-// as distinct compact objects, each borrowing one visual element of its source.
-const INGREDIENT_SYSTEM = 'Today also has ingredients: other recent saves, each to be planted in the scene as one compact, nameable physical object carrying a borrowed visual element. They are the one exception to the rule against literal objects and props.'
+// PRESS_PLATE_INGREDIENTS only: 0-3 other recent saves are planted in the plate
+// as distinct compact objects, each sharing exactly one named visual trait of
+// the anchor image ("share one thing, not everything").
+const INGREDIENT_SYSTEM = 'Today also has ingredients: other recent saves, each to be planted in the scene as one compact, nameable physical object that shares exactly one named visual trait of the anchor image. They are the one exception to the rule against literal objects and props.'
 const INGREDIENT_BRIEF_RULES = [
   'The anchor source still leads the plate: its anchor feature is the largest and most important thing in the scene.',
-  'Plant each ingredient as exactly one distinct, compact, nameable object (its `object`), carrying its `borrow` element, clearly separate from the anchor feature and from the other ingredient objects: not touching, not overlapping, not merged into a pattern.',
-  'Each planted object must belong physically to the same world as the anchor: the same light, scale logic, materials and space, so the plate reads as one coherent scene, not a collage or a mood board.',
+  'Each ingredient shares exactly one named trait of the anchor image (its `trait`). Plant each as exactly one distinct, compact, nameable object (its `object`) that visibly expresses that trait and only that trait, clearly separate from the anchor feature and from the other ingredient objects: not touching, not overlapping, not merged into a pattern.',
+  'Because each object carries a trait of the anchor itself, it must belong physically to the same world: the same light, scale logic, materials and space, so the plate reads as one tight, coherent scene, not a collage or a mood board.',
   'Re-make each object in the anchor world\'s own medium, material and light, so it is recognisably from its source but native to this plate; never a photographic cut-out, sticker or specimen set on top. Tie each into the scene: resting on, held by, reflected in or lit by something in it.',
-  'Borrow only the named element (form, material, palette, object, gesture or pattern). Never a copy of the other source image: no framed pictures, posters, screens, covers, photos or restaged scenes of it.',
+  'Share only that one trait. Never a copy of the other source image or its whole subject: no framed pictures, posters, screens, covers, photos or restaged scenes of it.',
   'Name every planted object in the scene_prompt and place each one where it is fully visible, each roughly a sixth to a quarter of the image width.',
 ]
 
@@ -172,10 +173,10 @@ function plantedLines(planted) {
   if (!Array.isArray(planted) || !planted.length) return []
   return [
     'PLANTED',
-    `Also plant ${planted.length} smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), and roughly a sixth to a quarter of the image width:`,
-    ...planted.map((entry, position) => `${position + 1}. ${compactText(entry.object, 80)}, borrowing ${compactText(entry.borrow, 100)} (${entry.borrow_kind}).`),
+    `Also plant ${planted.length} smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each shares exactly one visual trait of the lead source and shows that trait plainly. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), and roughly a sixth to a quarter of the image width:`,
+    ...planted.map((entry, position) => `${position + 1}. ${compactText(entry.object, 80)}, sharing the trait: ${compactText(entry.trait, 120)}.`),
     "Render each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.",
-    'Borrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.',
+    'Share only that one trait in each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.',
     '',
   ]
 }
@@ -221,27 +222,31 @@ export function mapRequest({ brief }) {
   return { system, user: JSON.stringify(user) }
 }
 
-// Call 0 (PRESS_PLATE_INGREDIENTS only): before the brief, choose 0-3 other
-// recent saves whose image lends one concrete visual element to the plate.
+// Call 0 (PRESS_PLATE_INGREDIENTS only): before the brief, name 3-6 literal
+// visual traits of the anchor image, then choose 0-3 other recent saves that
+// each share exactly ONE of them ("share one thing, not everything").
 // The model sees images only: ids and media kinds, never titles or post text.
 export function ingredientsRequest({ candidates, maxIngredients = 3, maxX = 2 }) {
   const system = 'You choose ingredients for a daily artwork. You judge only what images visibly show. Return JSON only.'
   const user = {
-    task: 'The image shows today\'s ANCHOR source image on top (labelled A) and, in the dark grid under it, labelled images of other recent saves (i1, i2, ...): photos, artworks, video poster frames and album covers. Today\'s plate is a new artwork led by the anchor. Choose which of the other saves, if any, lends ONE concrete visual element that can be planted in the anchor\'s world as a small, distinct, nameable object, so that someone who opens that source from the object sees where it came from.',
+    task: 'The image shows today\'s ANCHOR source image on top (labelled A) and, in the dark grid under it, labelled images of other recent saves (i1, i2, ...): photos, artworks, video poster frames and album covers. Today\'s plate is a new artwork led by the anchor. First name the anchor\'s literal visual traits. Then choose which of the other saves, if any, shares exactly one of those traits in its own image, and the compact object that trait becomes in the plate, so that someone who opens that source from the object sees the shared trait at once.',
     rules: [
-      `Choose 0 to ${maxIngredients} saves, at most ${maxX} of them X posts. Zero is fine. Prefer 2 that clearly fit over 3 that stretch: choose a save only when its element would sit naturally in the anchor's world (the same kind of light, material logic and scale), so the plate stays one tight, coherent scene. Never stitch unrelated aesthetics together.`,
-      'borrow: the concrete visual element taken from that source image (a form, material, palette, object, gesture or pattern), as seen in the image, in under 15 words. Borrow grammar, not the picture: never a copy of the source image, its framing or its composition.',
-      'borrow_kind: one of form, shape, silhouette, gesture, pose, material, texture, pattern, palette, colour, object, light.',
-      'The element is re-made in the anchor\'s world, in its medium, material and light, so it is native to the plate yet recognisable from the source. Prefer a borrowed form, material, pattern or gesture carried by a new object over transplanting the source\'s whole subject as it is.',
-      'object: the compact, nameable physical object the element becomes in the plate, 2 to 6 words (for example "coiled copper lantern", "striped paper kite"). One separable thing that a stranger could point at; never a background, wall, floor, sky, region, texture, pattern, light or colour on its own; never a framed picture, poster, screen, cover or photo of the source; different from the anchor\'s own main subject.',
-      'source_shows: what that source image itself visibly shows, concretely (subjects, shapes, materials, colours), in under 25 words. Describe the picture, not its title.',
-      'why: one sentence on how a stranger would recognise the source in the planted object: a visible property, never a title, caption, word, pun, name, theme or mood.',
-      'Mix platforms when two choices are equally good. Never pick two saves for the same element.',
+      'anchor_subject: what the anchor image is of, in 2 to 8 words.',
+      'traits: name 3 to 6 literal visual traits of the ANCHOR image, ids t1, t2, ... in order. t1 is the signature trait: the one detail only this image has. Each trait is visible and literal (a form, a material, a surface, a pattern, a gesture, a construction, a way the light falls on a thing), in 4 to 14 words. Never a mood, feeling, atmosphere or style; never a colour or palette on its own (colour may live inside a trait, as in "pastel koi pattern glazed on porcelain"); never the subject itself or the whole image.',
+      `ingredients: choose 0 to ${maxIngredients} saves, at most ${maxX} of them X posts. Zero is fine. Each chosen save shares exactly one of the anchor traits (trait_id), visibly, in its own image. Prefer tight coherence over broad stitching: choose a save only when its trait would sit naturally in the anchor's world. Use a different trait for each ingredient.`,
+      'Never choose a save whose subject is the same as the anchor\'s (a lookalike), and never plant the save\'s whole subject: plant a new object that carries the shared trait. Never link by a theme, mood, story, title, caption, word or pun.',
+      'source_subject: what that save\'s image is of, in 2 to 6 words. source_shows: what that save\'s image visibly shows, concretely (subjects, shapes, materials, colours), in under 25 words. Describe the picture, not its title.',
+      'shows_trait: where and how that save\'s image shows the shared trait, concretely, in under 20 words.',
+      'object: the compact, nameable physical object that carries the shared trait in the plate, 2 to 6 words (for example "coiled copper lantern", "striped paper kite"). One separable thing a stranger could point at; never a background, wall, floor, sky, region, texture, pattern, light or colour on its own; never a copy of the save\'s image: no framed picture, poster, screen, cover or photo of it; not the save\'s own subject and not the anchor\'s.',
+      'The object is re-made in the anchor\'s world, in its medium, material and light, so it is native to the plate yet shows the shared trait plainly.',
+      'why: one sentence on how a stranger would see the shared trait in both the object and the save\'s image: a visible property, never a title, caption, word, pun, name, theme or mood.',
     ],
-    limits: { max_ingredients: maxIngredients, max_x_posts: maxX },
+    limits: { max_ingredients: maxIngredients, max_x_posts: maxX, traits: '3 to 6' },
     candidates: candidates.map((candidate) => ({ id: candidate.id, medium: mediumOf(candidate), x_post: candidate.channel === 'x-bookmark' })),
     output_shape: {
-      ingredients: [{ candidate_id: 'i1', source_shows: 'what the source image visibly shows', borrow_kind: 'form', borrow: 'the visual element taken from the source image', object: 'the compact object it becomes in the plate', why: 'how a stranger would recognise the source in the object' }],
+      anchor_subject: 'what the anchor image is of',
+      traits: [{ id: 't1', trait: 'the signature literal visual trait of the anchor image' }, { id: 't2', trait: 'another literal visual trait' }],
+      ingredients: [{ candidate_id: 'i1', source_subject: 'what that save\'s image is of', source_shows: 'what that save\'s image visibly shows', trait_id: 't1', shows_trait: 'where and how that image shows the trait', object: 'the compact object that carries the trait in the plate', why: 'how a stranger would see the shared trait in both' }],
     },
   }
   return { system, user: JSON.stringify(user) }
