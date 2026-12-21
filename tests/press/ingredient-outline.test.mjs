@@ -86,6 +86,20 @@ describe('outline overlap: the area a tap box shares with the anchor outline', (
     expect(usableOutline(maneOutline, mane)).toEqual(maneOutline)
   })
 
+  it('an outline that does not sit where the anchor box says (wrong coordinate space) falls back to the box', () => {
+    const bounds = { x: 0.2, y: 0.2, w: 0.6, h: 0.6 }
+    const body = [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.5, 0.75], [0.2, 0.8]]
+    expect(usableOutline(body, bounds)).toEqual(body)
+    // y squashed as if scaled by width/height: the outline covers only the top of the box
+    const squashed = body.map(([x, y]) => [x, 0.2 + (y - 0.2) * (2 / 3)])
+    expect(usableOutline(squashed, bounds)).toBeNull()
+    // a mark over the lower body is judged by the box rule and rejected
+    const lower = { x: 0.4, y: 0.6, w: 0.15, h: 0.15 }
+    const result = anchorOverlap(lower, { bounds, polygon: squashed })
+    expect(result.rule).toBe('bbox')
+    expect(result.share).toBeGreaterThan(ANCHOR_OVERLAP_TOLERANCE)
+  })
+
   it('no anchor at all means no overlap', () => {
     expect(anchorOverlap({ x: 0.1, y: 0.1, w: 0.2, h: 0.2 }, { bounds: null, polygon: null })).toEqual({ share: 0, rule: 'none' })
   })

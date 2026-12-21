@@ -631,6 +631,8 @@ const words = (value, limit) => (typeof value === 'string' ? value.replace(/\s+/
 // A missing or degenerate outline falls back to the box.
 
 const MIN_OUTLINE_SHARE = 0.08
+// Outline box vs anchor box intersection-over-union below this: wrong coordinate space, use the box.
+const MIN_OUTLINE_BOX_AGREEMENT = 0.7
 const MAX_OUTLINE_SHARE = 2.4
 const OUTLINE_SLACK = 0.02
 // Map outlines are 6-14 points; a huge one is not traced, and the crossing
@@ -665,6 +667,16 @@ export function usableOutline(polygon, bounds) {
       if (segmentsCross(edges[i], edges[j])) return null
     }
   }
+  // The outline must sit where the anchor's own box says it is: an outline in
+  // the wrong coordinate space (e.g. y scaled as x) would otherwise free part
+  // of the anchor's body for planted marks.
+  const xs = polygon.map((point) => point[0])
+  const ys = polygon.map((point) => point[1])
+  const ring = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }
+  const ix = Math.max(0, Math.min(ring.x + ring.w, bounds.x + bounds.w) - Math.max(ring.x, bounds.x))
+  const iy = Math.max(0, Math.min(ring.y + ring.h, bounds.y + bounds.h) - Math.max(ring.y, bounds.y))
+  const union = ring.w * ring.h + boxArea - ix * iy
+  if (!(union > 0) || (ix * iy) / union < MIN_OUTLINE_BOX_AGREEMENT) return null
   const corners = [[bounds.x, bounds.y], [bounds.x + bounds.w, bounds.y], [bounds.x + bounds.w, bounds.y + bounds.h], [bounds.x, bounds.y + bounds.h]]
   const isBox = polygon.length === 4 && polygon.every((point) => corners.some((corner) => Math.abs(corner[0] - point[0]) < 1e-3 && Math.abs(corner[1] - point[1]) < 1e-3))
   return isBox ? null : polygon
