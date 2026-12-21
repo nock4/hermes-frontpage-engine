@@ -622,6 +622,92 @@ const overlap = (a, b) => {
 }
 const words = (value, limit) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, limit) : '')
 
+// --- anchor outline ---------------------------------------------------------
+// A supporting or planted mark is kept clear of the anchor's traced outline
+// (the map's polygon), not its bounding box: big irregular anchors (a mane
+// covering ~79% x 82% of the plate) leave no room in their box, though its
+// corners are empty plate. The viewer stacks smaller marks on top, so a mark
+// over an empty corner of the anchor box leaves the anchor's body tappable.
+// A missing or degenerate outline falls back to the box.
+
+const MIN_OUTLINE_SHARE = 0.08
+const MAX_OUTLINE_SHARE = 2.4
+const OUTLINE_SLACK = 0.02
+// Map outlines are 6-14 points; a huge one is not traced, and the crossing
+// check is quadratic.
+const MAX_OUTLINE_POINTS = 256
+
+// Proper crossing of segments p1-p2 and p3-p4 (shared endpoints do not count).
+function segmentsCross([p1, p2], [p3, p4]) {
+  const turn = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+  const d1 = turn(p3, p4, p1)
+  const d2 = turn(p3, p4, p2)
+  const d3 = turn(p1, p2, p3)
+  const d4 = turn(p1, p2, p4)
+  return ((d1 > 1e-12 && d2 < -1e-12) || (d1 < -1e-12 && d2 > 1e-12)) && ((d3 > 1e-12 && d4 < -1e-12) || (d3 < -1e-12 && d4 > 1e-12))
+}
+
+// The anchor outline when it can be measured against, else null: 3 to 256
+// finite points on the plate, a simple (non-crossing) ring, an area that
+// belongs to the anchor's box, and not merely that box (the map's own
+// fallback when its polygon was unusable).
+export function usableOutline(polygon, bounds) {
+  if (!Array.isArray(polygon) || polygon.length < 3 || polygon.length > MAX_OUTLINE_POINTS || !bounds) return null
+  if (!polygon.every((point) => Array.isArray(point) && point.length === 2 && point.every((value) => typeof value === 'number' && Number.isFinite(value) && value >= -OUTLINE_SLACK && value <= 1 + OUTLINE_SLACK))) return null
+  const boxArea = Number(bounds.w) * Number(bounds.h)
+  if (!(boxArea > 0)) return null
+  const area = polygonArea(polygon)
+  if (!(area >= boxArea * MIN_OUTLINE_SHARE && area <= boxArea * MAX_OUTLINE_SHARE)) return null
+  const edges = polygon.map((point, index) => [point, polygon[(index + 1) % polygon.length]])
+  for (let i = 0; i < edges.length; i += 1) {
+    for (let j = i + 2; j < edges.length; j += 1) {
+      if (i === 0 && j === edges.length - 1) continue
+      if (segmentsCross(edges[i], edges[j])) return null
+    }
+  }
+  const corners = [[bounds.x, bounds.y], [bounds.x + bounds.w, bounds.y], [bounds.x + bounds.w, bounds.y + bounds.h], [bounds.x, bounds.y + bounds.h]]
+  const isBox = polygon.length === 4 && polygon.every((point) => corners.some((corner) => Math.abs(corner[0] - point[0]) < 1e-3 && Math.abs(corner[1] - point[1]) < 1e-3))
+  return isBox ? null : polygon
+}
+
+// Area of the part of a simple polygon inside an axis-aligned box
+// (Sutherland-Hodgman clipping against the box's four sides).
+function boxPolygonArea(box, polygon) {
+  const sides = [
+    [(p) => p[0] >= box.x, (a, b) => { const t = (box.x - a[0]) / (b[0] - a[0]); return [box.x, a[1] + t * (b[1] - a[1])] }],
+    [(p) => p[0] <= box.x + box.w, (a, b) => { const t = (box.x + box.w - a[0]) / (b[0] - a[0]); return [box.x + box.w, a[1] + t * (b[1] - a[1])] }],
+    [(p) => p[1] >= box.y, (a, b) => { const t = (box.y - a[1]) / (b[1] - a[1]); return [a[0] + t * (b[0] - a[0]), box.y] }],
+    [(p) => p[1] <= box.y + box.h, (a, b) => { const t = (box.y + box.h - a[1]) / (b[1] - a[1]); return [a[0] + t * (b[0] - a[0]), box.y + box.h] }],
+  ]
+  let ring = polygon
+  for (const [inside, cut] of sides) {
+    const next = []
+    ring.forEach((current, index) => {
+      const previous = ring[(index + ring.length - 1) % ring.length]
+      if (inside(current)) {
+        if (!inside(previous)) next.push(cut(previous, current))
+        next.push(current)
+      } else if (inside(previous)) {
+        next.push(cut(previous, current))
+      }
+    })
+    ring = next
+    if (ring.length < 3) return 0
+  }
+  return polygonArea(ring)
+}
+
+// The share of a mark's box that covers the anchor: the area it shares with
+// the anchor's outline over the smaller of the two areas (the same measure
+// the box rule uses), with the rule that was applied.
+export function anchorOverlap(box, { bounds, polygon } = {}) {
+  if (!bounds) return { share: 0, rule: 'none' }
+  const outline = usableOutline(polygon, bounds)
+  if (!outline) return { share: overlap(box, bounds), rule: 'bbox' }
+  const shared = boxPolygonArea(box, outline)
+  return { share: shared / Math.max(1e-9, Math.min(box.w * box.h, polygonArea(outline))), rule: 'polygon' }
+}
+
 const polygonArea = (points) => Math.abs(points.reduce((sum, [x1, y1], index) => {
   const [x2, y2] = points[(index + 1) % points.length]
   return sum + x1 * y2 - x2 * y1
@@ -644,7 +730,7 @@ function spanAt(polygon, axis, at) {
 
 // Plain checks on the model's picks. A bad pick is dropped with a fixed reason
 // code; only an answer with no picks list at all is a failed attempt.
-export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width: 1536, height: 1024 } }) {
+export function acceptPlacement(raw, { candidates, anchorBounds, anchorPolygon = null, plate = { width: 1536, height: 1024 } }) {
   if (!Array.isArray(raw?.picks)) throw new Error('Supporting answer held no picks list')
   const byId = new Map(candidates.map((candidate) => [candidate.id, candidate]))
   const minimum = minMarkFractions(plate)
@@ -680,7 +766,7 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
     }
     if (box.w < minimum.w || box.h < minimum.h) { reject(entry, 'too-small-for-phone-tap'); continue }
     if (box.w > MAX_MARK_SIDE || box.h > MAX_MARK_SIDE || box.w * box.h > MAX_MARK_AREA) { reject(entry, 'too-large'); continue }
-    if (anchorBounds && overlap(box, anchorBounds) > ANCHOR_OVERLAP_TOLERANCE) { reject(entry, 'overlaps-anchor'); continue }
+    if (anchorOverlap(box, { bounds: anchorBounds, polygon: anchorPolygon }).share > ANCHOR_OVERLAP_TOLERANCE) { reject(entry, 'overlaps-anchor'); continue }
     if (picks.some((pick) => overlap(box, pick.bounds) > MAX_OVERLAP)) { reject(entry, 'overlaps-supporting'); continue }
     if (picks.length >= MAX_PICKS) { reject(entry, 'more-than-max'); continue }
     if (candidate.channel === 'x-bookmark' && picks.filter((pick) => pick.candidate.channel === 'x-bookmark').length >= MAX_X_PICKS) { reject(entry, 'more-than-max-x'); continue }
@@ -712,13 +798,13 @@ export function acceptPlacement(raw, { candidates, anchorBounds, plate = { width
 // The geometry checks of a mark, shared with plate ingredients: in range,
 // tappable on the narrowest phone, compact, clear of the anchor and of the
 // marks already kept. Returns { bounds, polygon } or { check }.
-export function fitMark({ bounds: b = {}, polygon, label, artifact_type, plate, anchorBounds, others = [] }) {
+export function fitMark({ bounds: b = {}, polygon, label, artifact_type, plate, anchorBounds, anchorPolygon = null, others = [] }) {
   const minimum = minMarkFractions(plate)
   const box = { x: Number(b?.x), y: Number(b?.y), w: Number(b?.w), h: Number(b?.h) }
   if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.x < 0 || box.y < 0 || box.w <= 0 || box.h <= 0 || box.x + box.w > 1.001 || box.y + box.h > 1.001) return { check: 'out-of-range' }
   if (box.w < minimum.w || box.h < minimum.h) return { check: 'too-small-for-phone-tap' }
   if (box.w > MAX_MARK_SIDE || box.h > MAX_MARK_SIDE || box.w * box.h > MAX_MARK_AREA) return { check: 'too-large' }
-  if (anchorBounds && overlap(box, anchorBounds) > ANCHOR_OVERLAP_TOLERANCE) return { check: 'overlaps-anchor' }
+  if (anchorOverlap(box, { bounds: anchorBounds, polygon: anchorPolygon }).share > ANCHOR_OVERLAP_TOLERANCE) return { check: 'overlaps-anchor' }
   if (others.some((other) => overlap(box, other) > MAX_OVERLAP)) return { check: 'overlaps-supporting' }
   let mapped
   try {
@@ -780,7 +866,7 @@ export async function placeSupporting({ models, brief, plate, map, candidates, l
     const { picks, rejected } = await models.chatJson({
       step: 'supporting', system, user,
       imageDataUrl: `data:image/png;base64,${sheet.png.toString('base64')}`,
-      accept: (raw) => acceptPlacement(toPlate(raw, sheet.scale), { candidates, anchorBounds: map.object.bounds, plate }),
+      accept: (raw) => acceptPlacement(toPlate(raw, sheet.scale), { candidates, anchorBounds: map.object.bounds, anchorPolygon: map.object.polygon, plate }),
     })
     const notes = []
     if (rejected.length) notes.push(SUPPORTING_NOTES.someRejected)

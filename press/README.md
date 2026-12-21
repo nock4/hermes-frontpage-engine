@@ -100,7 +100,12 @@ that never blocks an edition:
    are out of range, smaller than 44 CSS px on a 360-wide phone, larger than 45%
    of a side or 15% of the plate, cover more than 2% of the anchor, overlap each
    other or repeat a source. The viewer stacks smaller boxes on top (z_index only
-   breaks ties), so the 2% overlap rule is what keeps the anchor's taps. Zero
+   breaks ties), so the 2% overlap rule is what keeps the anchor's taps. Anchor
+   overlap is the area a mark's box shares with the anchor's traced outline (the
+   map's polygon) over the smaller of the two areas, so a mark may sit in an
+   empty corner of a big irregular anchor's box; when the outline is missing,
+   degenerate (fewer than 3 points, off the plate, self-crossing, an area that
+   does not belong to the box) or just the box, the box itself is used. Zero
    picks is a valid answer.
 5. **Package.** Each pick becomes a module artifact + binding in the shapes the
    viewer already reads; `press.json` lists them, the ledger records them under
@@ -138,10 +143,15 @@ supporting step.
 2. **Plant.** The brief and the image prompt plant each ingredient as one
    distinct, nameable object that visibly carries ITS trait, re-made in the
    plate's own medium and light, separate from the anchor's feature; the anchor
-   still leads.
+   still leads. Each is asked for at a size the mark checks accept
+   (`PLANTED_SIZE` in prompts.mjs): about 6-12% of the image area, at least 15%
+   of the width and 20% of the height, no side over 40%, placed in an open area
+   of the composition clear of the anchor's body.
 3. **Find.** The map call locates the anchor and each planted object. A planted
    object that is not found, or fails the supporting mark checks (range, phone
-   tap at 360 px, size, anchor overlap, overlap with other marks), is dropped.
+   tap at 360 px, size, anchor overlap against the anchor's outline, overlap
+   with other marks), is dropped. `ingredients_run.anchor_overlap` records
+   whether the outline (`polygon`) or the box (`bbox`) was used.
 4. **Ship.** Found ingredients become supporting windows on their marks, are
    recorded in the ledger as supporting uses (so they never anchor later) and in
    `press.json` `ingredients_run` (anchor subject, traits, rejected traits, and per
