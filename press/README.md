@@ -120,7 +120,7 @@ supporting step.
 1. **Choose, before the brief: one shared trait each.** The supporting pool,
    repeat rules, anchor exclusion, media checks and X cap of 2 are reused.
    Verified candidates are shortlisted by save date closest to the anchor's, one
-   platform at a time (at most 8). One bounded `hermes chat` vision call (step
+   platform at a time (at most 12). One bounded `hermes chat` vision call (step
    `ingredients`) sees the anchor image with a labelled grid of the candidate
    images (no titles or post text). "Share one thing, not everything": it first
    names the anchor's subject and 3-6 literal visual TRAITS of the anchor image

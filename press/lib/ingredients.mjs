@@ -29,7 +29,9 @@ import { ingredientsRequest } from './prompts.mjs'
 import { ANCHOR_OVERLAP_TOLERANCE, MAX_X_PICKS, citesTitle, describesSource, fitMark, genericMark, minMarkFractions, titlePun, verifiedPool } from './supporting.mjs'
 
 export const MAX_INGREDIENTS = 3
-const MAX_OFFERED = 8
+// Up to 12 saves are offered (3 grid rows): with a single trait to share, 8
+// offered too few true matches (demo6 pass 2).
+const MAX_OFFERED = 12
 const CHANNEL_ORDER = ['x-bookmark', 'youtube-like', 'nts-like', 'manual-curation']
 const MAX_OBJECT_WORDS = 8
 // An object that is a picture of the source is a literal copy, not a borrowed element.

@@ -62,7 +62,7 @@ describe('ingredients: flag', () => {
 })
 
 describe('ingredients: shortlist by save date, platforms mixed', () => {
-  it('closest saves to the anchor first, one platform at a time, at most 8', () => {
+  it('closest saves to the anchor first, one platform at a time, at most 12', () => {
     const make = (key, channel, note_date) => ({ key, channel, note_date })
     const verified = [
       make('x-far', 'x-bookmark', '2026-08-01'), make('x-near', 'x-bookmark', '2026-12-09'), make('x-mid', 'x-bookmark', '2026-11-20'),
@@ -72,7 +72,10 @@ describe('ingredients: shortlist by save date, platforms mixed', () => {
       ...Array.from({ length: 6 }, (_, index) => make(`x${index}`, 'x-bookmark', '2026-07-01')),
     ]
     const list = shortlistIngredients(verified, { anchorDate: '2026-12-10' })
-    expect(list).toHaveLength(8)
+    // demo6 pass 2: with a trait to share, 8 of 13-14 verified saves offered
+    // too few true matches; the choice call now sees up to 12 (3 grid rows).
+    expect(list).toHaveLength(12)
+    expect(shortlistIngredients(verified, { anchorDate: '2026-12-10', limit: 8 })).toHaveLength(8)
     expect(list.slice(0, 4).map((entry) => entry.key)).toEqual(['x-near', 'yt-near', 'museum', 'nts-mid'])
     expect(list.slice(4, 6).map((entry) => entry.key)).toEqual(['x-mid', 'yt-far'])
     expect(shortlistIngredients([...verified].reverse(), { anchorDate: '2026-12-10' }).map((entry) => entry.key)).toEqual(list.map((entry) => entry.key))
