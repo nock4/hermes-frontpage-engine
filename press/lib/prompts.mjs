@@ -116,6 +116,14 @@ export function briefRequest({ date, source, recentEditions, ingredients = [] })
 
 // PRESS_PLATE_INGREDIENTS only: 2-3 other recent saves are planted in the plate
 // as distinct compact objects, each borrowing one visual element of its source.
+//
+// The size each planted object is asked for sits inside the mark checks
+// (supporting.mjs: no side over 0.45, area at most 0.15 of the plate, at least
+// the phone tap minimum of about 0.123 x 0.184 of a 3:2 plate). Re-exported by
+// ingredients.mjs; the tests hold it inside those limits.
+export const PLANTED_SIZE = Object.freeze({ minArea: 0.06, maxArea: 0.12, maxSide: 0.4, minWidth: 0.15, minHeight: 0.2 })
+const percent = (value) => Math.round(value * 100)
+const PLANTED_SIZE_TEXT = `about ${percent(PLANTED_SIZE.minArea)}-${percent(PLANTED_SIZE.maxArea)}% of the image area (at least ${percent(PLANTED_SIZE.minWidth)}% of the image width and ${percent(PLANTED_SIZE.minHeight)}% of its height), with no side more than ${percent(PLANTED_SIZE.maxSide)}% of the image width or height`
 const INGREDIENT_SYSTEM = 'Today also has ingredients: other recent saves, each to be planted in the scene as one compact, nameable physical object carrying a borrowed visual element. They are the one exception to the rule against literal objects and props.'
 const INGREDIENT_BRIEF_RULES = [
   'The anchor source still leads the plate: its anchor feature is the largest and most important thing in the scene.',
@@ -123,7 +131,8 @@ const INGREDIENT_BRIEF_RULES = [
   'Each planted object must belong physically to the same world as the anchor: the same light, scale logic, materials and space, so the plate reads as one coherent scene, not a collage or a mood board.',
   'Re-make each object in the anchor world\'s own medium, material and light, so it is recognisably from its source but native to this plate; never a photographic cut-out, sticker or specimen set on top. Tie each into the scene: resting on, held by, reflected in or lit by something in it.',
   'Borrow only the named element (form, material, palette, object, gesture or pattern). Never a copy of the other source image: no framed pictures, posters, screens, covers, photos or restaged scenes of it.',
-  'Name every planted object in the scene_prompt and place each one where it is fully visible, each roughly a sixth to a quarter of the image width.',
+  `Name every planted object in the scene_prompt and give each its size: ${PLANTED_SIZE_TEXT}.`,
+  'Place each planted object fully visible in an open area of the composition, clear of the anchor\'s body: beside it or in the space around it, never on, over or in front of the anchor feature.',
 ]
 
 // Call 2: the image prompt. A slimmed buildSceneImagePrompt for one source image
@@ -172,7 +181,7 @@ function plantedLines(planted) {
   if (!Array.isArray(planted) || !planted.length) return []
   return [
     'PLANTED',
-    `Also plant ${planted.length} smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), and roughly a sixth to a quarter of the image width:`,
+    `Also plant ${planted.length} smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), ${PLANTED_SIZE_TEXT}, each in an open area of the composition, clear of the lead feature's body:`,
     ...planted.map((entry, position) => `${position + 1}. ${compactText(entry.object, 80)}, borrowing ${compactText(entry.borrow, 100)} (${entry.borrow_kind}).`),
     "Render each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.",
     'Borrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.',

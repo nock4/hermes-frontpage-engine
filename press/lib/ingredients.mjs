@@ -23,10 +23,12 @@
 import sharp from 'sharp'
 
 import { slugify } from '../../scripts/lib/string-utils.mjs'
-import { ingredientsRequest } from './prompts.mjs'
-import { ANCHOR_OVERLAP_TOLERANCE, MAX_X_PICKS, citesTitle, describesSource, fitMark, genericMark, minMarkFractions, titlePun, verifiedPool } from './supporting.mjs'
+import { PLANTED_SIZE, ingredientsRequest } from './prompts.mjs'
+import { ANCHOR_OVERLAP_TOLERANCE, MAX_X_PICKS, anchorOverlap, citesTitle, describesSource, fitMark, genericMark, minMarkFractions, titlePun, usableOutline, verifiedPool } from './supporting.mjs'
 
 export const MAX_INGREDIENTS = 3
+// The planted object size asked of the brief and plate (prompts.mjs).
+export { PLANTED_SIZE }
 const MAX_OFFERED = 8
 const CHANNEL_ORDER = ['x-bookmark', 'youtube-like', 'nts-like', 'manual-curation']
 const KINDS = ['form', 'shape', 'silhouette', 'gesture', 'pose', 'material', 'texture', 'pattern', 'palette', 'colour', 'object', 'light']
@@ -194,12 +196,14 @@ export async function chooseIngredients({ store, models, source, index, parked, 
 //   - an object at least half the phone minimum gets a box padded up to the
 //     minimum, growing away from the anchor (demo5 12-21: a flat candy heap
 //     0.146 tall);
-//   - a box that clips a loose anchor box is trimmed clear of it when at least
-//     half of it remains (demo5 12-21: a mask beside a wide hair column).
+//   - a box that covers more than the tolerance of the anchor (its outline,
+//     or its box when the outline is unusable) is trimmed clear of the anchor
+//     box when at least half of it remains (demo5 12-21: a mask beside a wide
+//     hair column).
 // An adjusted box drops the contour and uses the box itself.
 const round4 = (value) => Number(value.toFixed(4))
 const ceil4 = (value) => Math.ceil(value * 10000 - 1e-9) / 10000
-function tapBox(raw, { plate, anchorBounds }) {
+function tapBox(raw, { plate, anchorBounds, anchorPolygon = null }) {
   const box = { x: Number(raw?.x), y: Number(raw?.y), w: Number(raw?.w), h: Number(raw?.h) }
   if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.w <= 0 || box.h <= 0) return { box: raw, adjusted: false }
   // A box reported (even partly) off the plate is left for fitMark to reject
@@ -208,12 +212,8 @@ function tapBox(raw, { plate, anchorBounds }) {
   const minimum = minMarkFractions(plate)
   let adjusted = false
   const a = anchorBounds
-  const anchorShare = (candidate) => {
-    if (!a) return 0
-    const iw = Math.max(0, Math.min(candidate.x + candidate.w, a.x + a.w) - Math.max(candidate.x, a.x))
-    const ih = Math.max(0, Math.min(candidate.y + candidate.h, a.y + a.h) - Math.max(candidate.y, a.y))
-    return (iw * ih) / Math.max(1e-9, Math.min(candidate.w * candidate.h, a.w * a.h))
-  }
+  // Measured against the anchor's outline when it has a usable one, else its box.
+  const anchorShare = (candidate) => anchorOverlap(candidate, { bounds: a, polygon: anchorPolygon }).share
   for (const [pos, size] of [['x', 'w'], ['y', 'h']]) {
     if (box[size] >= minimum[size] || box[size] < minimum[size] / 2) continue
     const start = box[pos]
@@ -255,7 +255,7 @@ function tapBox(raw, { plate, anchorBounds }) {
 // After the map: each planted object must be found and pass the supporting
 // mark checks (in range, phone tap, compact, clear of the anchor and of each
 // other). Found ones become supporting picks on their own marks.
-export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, plate }) {
+export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, anchorPolygon = null, plate }) {
   const answers = Array.isArray(plantedRaw) ? plantedRaw : []
   const found = []
   const dropped = []
@@ -264,8 +264,8 @@ export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, plat
     if (!entry || entry.found !== true) { dropped.push({ candidate_id: ingredient.id, check: 'not-found' }); continue }
     const said = words(entry.label, 80)
     const label = said && !genericMark(said) ? said : ingredient.object.slice(0, 80)
-    const { box, adjusted } = tapBox(entry.bounds, { plate, anchorBounds })
-    const fitted = fitMark({ bounds: box, polygon: adjusted ? undefined : entry.polygon, label, artifact_type: entry.artifact_type, plate, anchorBounds, others: found.map((pick) => pick.bounds) })
+    const { box, adjusted } = tapBox(entry.bounds, { plate, anchorBounds, anchorPolygon })
+    const fitted = fitMark({ bounds: box, polygon: adjusted ? undefined : entry.polygon, label, artifact_type: entry.artifact_type, plate, anchorBounds, anchorPolygon, others: found.map((pick) => pick.bounds) })
     if (fitted.check) { dropped.push({ candidate_id: ingredient.id, check: fitted.check }); continue }
     found.push({
       candidate: ingredient.candidate, ingredient: true,
@@ -275,7 +275,10 @@ export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, plat
       bounds: fitted.bounds, polygon: fitted.polygon,
     })
   }
-  return { found, dropped }
+  // Which anchor-overlap rule applied: its traced outline, or its box when
+  // the outline was missing or degenerate.
+  const anchor_overlap = !anchorBounds ? 'none' : usableOutline(anchorPolygon, anchorBounds) ? 'polygon' : 'bbox'
+  return { found, dropped, anchor_overlap }
 }
 
 // What press.json keeps: fixed notes, check codes, the shortlist, and per
@@ -299,6 +302,7 @@ export function ingredientsRecord(lane, picks, extraNotes = []) {
     notes: [...(lane.notes || []), ...extraNotes],
     rejected: lane.rejected || [],
     planted,
+    ...(lane.anchor_overlap ? { anchor_overlap: lane.anchor_overlap } : {}),
     ...(lane.audit ? { audit: lane.audit } : {}),
   }
 }
