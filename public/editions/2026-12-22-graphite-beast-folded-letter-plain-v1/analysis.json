@@ -1,0 +1,101 @@
+{
+  "analysis_id": "analysis-2026-12-22-graphite-beast-folded-letter-plain-v1",
+  "edition_id": "2026-12-22-graphite-beast-folded-letter-plain-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A large crumpled sheet of off-white paper curls up like a backdrop and bears a towering graphite scribble creature with twin spiral eyes, a smudged dark belly, hooked antler-like arms and loop-footed legs. Rows of illegible rune-like pencil marks fill the upper left, and a small curled clay figure crouches on the paper floor at the lower left, facing the beast.",
+  "usable_surfaces": [
+    "crumpled paper backdrop",
+    "curved paper floor in foreground",
+    "rune-mark field upper left",
+    "creature's smudged belly",
+    "twin spiral eyes",
+    "clay figurine's curled back"
+  ],
+  "detected_objects": [
+    {
+      "label": "towering graphite scribble beast with smudged belly and twin spiral eyes",
+      "artifact_type": "graphite-scribble-drawing",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.29,
+        "y": 0.005,
+        "w": 0.694,
+        "h": 0.89
+      },
+      "polygon": [
+        [
+          0.385,
+          0.136
+        ],
+        [
+          0.416,
+          0.005
+        ],
+        [
+          0.618,
+          0.02
+        ],
+        [
+          0.813,
+          0.01
+        ],
+        [
+          0.946,
+          0.015
+        ],
+        [
+          0.98,
+          0.181
+        ],
+        [
+          0.984,
+          0.454
+        ],
+        [
+          0.914,
+          0.61
+        ],
+        [
+          0.883,
+          0.817
+        ],
+        [
+          0.757,
+          0.892
+        ],
+        [
+          0.675,
+          0.822
+        ],
+        [
+          0.542,
+          0.832
+        ],
+        [
+          0.372,
+          0.812
+        ],
+        [
+          0.296,
+          0.61
+        ],
+        [
+          0.334,
+          0.353
+        ],
+        [
+          0.473,
+          0.302
+        ]
+      ],
+      "confidence": 0.95,
+      "visual_evidence": "Dense frantic pencil hatching forms a creature with two concentric spiral eyes near top center, a heavily smudged dark belly mass below them, hooked antler-like arms reaching to the top and right edges and left-center, and thin legs ending in small drawn loops on the curled paper floor."
+    }
+  ],
+  "viewport": {
+    "base_width": 1586,
+    "base_height": 992,
+    "aspect_ratio": "1586:992"
+  }
+}

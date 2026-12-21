@@ -1,0 +1,157 @@
+{
+  "built_at": "2026-12-21T11:20:07.193Z",
+  "go_live_at": "2026-12-22T09:00:00.000Z",
+  "source_key": "tweet:2134438310672257525",
+  "source_url": "https://x.com/arielxpink/status/2134438310672257525",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@arielxpink: last of the handwritten james ferraro love letters (sent when he was still a...: A photographed, creased handwritten pencil letter in rune-like block capitals, ending in a dense graphite scribble of a horned, spiral-eyed beast.; horned scribble beast mass with two spiral eyes; hooked antler tendrils and pincer limbs flaring sideways; spindly legs ending in small circles; drifting rows of angular rune-like capitals above the creature\nSOURCE-ASPECT NOTE: measured source is portrait/vertical (1536x2048); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nFolded-letter terrain, asymmetric creature-over-plain: low macro camera skims creased off-white paper ridges under raking window light. Off-center right, a towering graphite scribble beast, smudged charcoal belly, twin swirling spiral eyes, antler hooks and spindly pincer claws, rises from the folds. Left, sparse rows of angular illegible pencil runes drift apart like ploughed furrows across open negative space. In a crease valley lower left rests a fifth-frame-wide curled clay figurine, tan and lumpy, head tucked fetal, graphite-dusted, casting a soft shadow. Teal edge sliver, cool blue shade.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through asymmetric creature-over-plain with open left negative space / low macro camera skimming paper creases like a landscape, shallow depth on far ridges. scribble beast towering over right two-thirds, rising out of fold terrai…; sparse illegible rune furrows drifting across left negative space.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: towering graphite scribble beast with smudged belly and twin spiral eyes. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nPLANTED\nAlso plant 1 smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), and roughly a sixth to a quarter of the image width:\n1. curled clay figurine, borrowing tightly curled, head-tucked fetal pose of a lumpy tan figure (pose).\nRender each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.\nBorrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.\nLIMITS\nlow raking window daylight skimming fold ridges, casting long soft shadows in creases, cool blue fill from below right; materials: thin creased writing paper; smudged graphite soot; scratchy pencil hatching; faint teal paper edge; palette: off-white and graphite gray with soot-black smudges, a thin teal edge accent and cool blue shadow. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible words, names, or email text; runes must stay illegible no desk, envelope, pen, or tabletop props",
+  "model_calls": [
+    {
+      "step": "ingredients",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 36012,
+      "ok": true
+    },
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 75564,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 23988,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 41027,
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "ingredients_run": {
+    "status": "found",
+    "notes": [
+      "Plate ingredients: some choices failed the ingredient checks."
+    ],
+    "rejected": [
+      {
+        "candidate_id": "i5",
+        "check": "cites-title"
+      }
+    ],
+    "planted": [
+      {
+        "candidate_id": "i4",
+        "key": "artic.edu/artworks/122231/blood-pool",
+        "family": [
+          "artic.edu/artworks/122231/blood-pool"
+        ],
+        "channel": "manual-curation",
+        "url": "https://www.artic.edu/artworks/122231/blood-pool",
+        "note_date": "2026-10-12",
+        "borrow": "tightly curled, head-tucked fetal pose of a lumpy tan figure",
+        "borrow_kind": "pose",
+        "object": "curled clay figurine",
+        "source_shows": "Tan, lumpy wax-like sculpture of a nude human figure curled tightly on its side, head tucked, on a grey plinth.",
+        "found": true
+      }
+    ],
+    "audit": {
+      "considered": 517,
+      "blocked": 31,
+      "no_media": 581,
+      "reserved": 7,
+      "duplicate": 0,
+      "nominated": 16,
+      "verified": 14,
+      "offered": 8,
+      "media_failed": [
+        "youtube.com/watch/mrariizllbs: https://www.youtube.com/watch?v=mRarIiZllbs: YouTube video is not embeddable",
+        "collection.cooperhewitt.org/objects/18673469: https://collection.cooperhewitt.org/objects/18673469/: page HTTP 403"
+      ],
+      "shortlist": [
+        {
+          "id": "i1",
+          "key": "tweet:2132163603533017270",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 2
+        },
+        {
+          "id": "i2",
+          "key": "hardreturn.bandcamp.com/track/spinning",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 37
+        },
+        {
+          "id": "i3",
+          "key": "youtube.com/watch/y-6rcuuktd8",
+          "channel": "youtube-like",
+          "note_date": "2026-11-01",
+          "date_days": 50
+        },
+        {
+          "id": "i4",
+          "key": "artic.edu/artworks/122231/blood-pool",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 70
+        },
+        {
+          "id": "i5",
+          "key": "tweet:2132482491328180396",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 2
+        },
+        {
+          "id": "i6",
+          "key": "youtube.com/watch/glonjjnwdqa",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 37
+        },
+        {
+          "id": "i7",
+          "key": "youtube.com/watch/f-6lszjwq98",
+          "channel": "youtube-like",
+          "note_date": "2026-10-23",
+          "date_days": 59
+        },
+        {
+          "id": "i8",
+          "key": "artic.edu/artworks/146989/clown-torture",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 70
+        }
+      ]
+    }
+  },
+  "supporting": [
+    {
+      "key": "artic.edu/artworks/122231/blood-pool",
+      "family": [
+        "artic.edu/artworks/122231/blood-pool"
+      ],
+      "channel": "manual-curation",
+      "url": "https://www.artic.edu/artworks/122231/blood-pool",
+      "artifact_id": "module-small-clay-figure-curled-in-fetal-po",
+      "mark": "small clay figure curled in fetal position",
+      "object": "curled clay figurine",
+      "reason": "A small tan figure curled on its side with its head tucked, lying on the letter, matches the sculpture's distinctive fetal pose and waxy mottled surface.",
+      "source_shows": "Tan, lumpy wax-like sculpture of a nude human figure curled tightly on its side, head tucked, on a grey plinth.",
+      "visual_link": "pose",
+      "ingredient": true,
+      "borrowed": "tightly curled, head-tucked fetal pose of a lumpy tan figure"
+    }
+  ]
+}

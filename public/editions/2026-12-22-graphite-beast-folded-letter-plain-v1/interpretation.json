@@ -1,0 +1,148 @@
+{
+  "interpretation_id": "interp-2026-12-22-graphite-beast-folded-letter-plain-v1",
+  "edition_id": "2026-12-22-graphite-beast-folded-letter-plain-v1",
+  "plate_read_timestamp": "2026-12-21T11:20:07.193Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A large crumpled sheet of off-white paper curls up like a backdrop and bears a towering graphite scribble creature with twin spiral eyes, a smudged dark belly, hooked antler-like arms and loop-footed legs. Rows of illegible rune-like pencil marks fill the upper left, and a small curled clay figure crouches on the paper floor at the lower left, facing the beast.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "feverish teenage reverie, intimate and talismanic, a secret creature waking from a letter",
+      "A large crumpled sheet of off-white paper curls up like a backdrop and bears a towering graphite scribble creature with twin spiral eyes, a smudged dark belly, hooked antler-like arms and loop-footed legs. Rows of illegible rune-like pencil marks fill the upper left, and a small curled clay figure crouches on the paper floor at the lower left, facing the beast.",
+      "graphite-scribble",
+      "spiral-eyes",
+      "fold-creases"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "towering graphite scribble beast with smudged belly and twin spiral eyes",
+      "small clay figure curled in fetal position"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "paint"
+    ],
+    "dominant_structures": [
+      "creased-letter-plain-graphite-scribble-beast-rune-furrows",
+      "towering graphite scribble beast with smudged belly and twin spiral eyes",
+      "crumpled paper backdrop",
+      "curved paper floor in foreground",
+      "rune-mark field upper left",
+      "creature's smudged belly",
+      "twin spiral eyes",
+      "clay figurine's curled back"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: creased-letter-plain-graphite-scribble-beast-rune-furrows.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-towering-graphite-scribble-beast-wit",
+      "kind": "hero",
+      "type": "graphite-scribble-drawing",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.29,
+        "y": 0.005,
+        "w": 0.694,
+        "h": 0.89
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-small-clay-figure-curled-in-fetal-po",
+      "kind": "module",
+      "type": "clay-figurine",
+      "strength": 0.75,
+      "bounds": {
+        "x": 0.087,
+        "y": 0.7395,
+        "w": 0.127,
+        "h": 0.196
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-towering-graphite-scribble-beast-wit-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.29,
+        "y": 0.005,
+        "w": 0.694,
+        "h": 0.89
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-small-clay-figure-curled-in-fetal-po-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.087,
+        "y": 0.7395,
+        "w": 0.127,
+        "h": 0.196
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 2 artifacts and scene family heuristics."
+  ]
+}
