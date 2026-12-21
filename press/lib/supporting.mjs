@@ -633,6 +633,9 @@ const words = (value, limit) => (typeof value === 'string' ? value.replace(/\s+/
 const MIN_OUTLINE_SHARE = 0.08
 const MAX_OUTLINE_SHARE = 2.4
 const OUTLINE_SLACK = 0.02
+// Map outlines are 6-14 points; a huge one is not traced, and the crossing
+// check is quadratic.
+const MAX_OUTLINE_POINTS = 256
 
 // Proper crossing of segments p1-p2 and p3-p4 (shared endpoints do not count).
 function segmentsCross([p1, p2], [p3, p4]) {
@@ -644,12 +647,12 @@ function segmentsCross([p1, p2], [p3, p4]) {
   return ((d1 > 1e-12 && d2 < -1e-12) || (d1 < -1e-12 && d2 > 1e-12)) && ((d3 > 1e-12 && d4 < -1e-12) || (d3 < -1e-12 && d4 > 1e-12))
 }
 
-// The anchor outline when it can be measured against, else null: at least 3
+// The anchor outline when it can be measured against, else null: 3 to 256
 // finite points on the plate, a simple (non-crossing) ring, an area that
 // belongs to the anchor's box, and not merely that box (the map's own
 // fallback when its polygon was unusable).
 export function usableOutline(polygon, bounds) {
-  if (!Array.isArray(polygon) || polygon.length < 3 || !bounds) return null
+  if (!Array.isArray(polygon) || polygon.length < 3 || polygon.length > MAX_OUTLINE_POINTS || !bounds) return null
   if (!polygon.every((point) => Array.isArray(point) && point.length === 2 && point.every((value) => typeof value === 'number' && Number.isFinite(value) && value >= -OUTLINE_SLACK && value <= 1 + OUTLINE_SLACK))) return null
   const boxArea = Number(bounds.w) * Number(bounds.h)
   if (!(boxArea > 0)) return null

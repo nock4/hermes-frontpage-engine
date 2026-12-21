@@ -78,6 +78,7 @@ describe('outline overlap: the area a tap box shares with the anchor outline', (
       [[1.6, 1.4], [2.4, 1.6], [2.0, 2.4]], // off the plate
       [[0.1, 0.09], [0.886, 0.91], [0.886, 0.09], [0.1, 0.91]], // self-crossing bow tie
       rect(mane), // the map's own box fallback
+      Array.from({ length: 300 }, (_, i) => [0.493 + 0.39 * Math.cos(i / 47.7), 0.5 + 0.4 * Math.sin(i / 47.7)]), // too many points
     ]) {
       expect(usableOutline(polygon, mane)).toBeNull()
       expect(anchorOverlap(box, { bounds: mane, polygon })).toEqual(bbox)
