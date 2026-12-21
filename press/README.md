@@ -127,9 +127,11 @@ supporting step.
    (`t1` = the signature detail only this image has), then returns 0-3
    ingredients, each naming exactly one trait id it shares, where its own image
    shows that trait, its own subject and the compact object it becomes. Plain
-   checks drop a trait that is a mood, a colour on its own or the anchor's
-   subject; an ingredient with a missing, unknown or rejected trait id, no
-   evidence of the trait, the anchor's subject (lookalike), its own whole subject
+   checks drop a trait that is a mood, a colour or light fade on its own, a
+   backdrop (floor, wall, sky) or the anchor's subject; an ingredient with a
+   missing, unknown or rejected trait id, no evidence of the trait, a trait shown
+   only in the save's background or as a minor detail (`trait_prominence` must
+   be dominant or clear), the anchor's subject (lookalike), its own whole subject
    as the object, a second ingredient on an already used trait, a theme, title
    or caption relation, a title pun, a generic object or a literal copy (a framed
    picture, poster, screen or cover of the source). Zero is a valid answer.

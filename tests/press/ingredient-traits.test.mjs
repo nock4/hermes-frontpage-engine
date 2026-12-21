@@ -44,7 +44,7 @@ const TRAITS = [
 ]
 const entry = (id, extra = {}) => ({
   candidate_id: id, source_shows: 'a coiled copper wire sculpture on a white plinth', source_subject: 'copper wire sculpture',
-  trait_id: 't2', shows_trait: 'copper wire wound in a tight upward coil', object: 'coiled copper lantern',
+  trait_id: 't2', shows_trait: 'copper wire wound in a tight upward coil', trait_prominence: 'dominant', object: 'coiled copper lantern',
   why: 'The lantern carries the same tight upward copper coil the sculpture is wound from.', ...extra,
 })
 const answer = (ingredients, extra = {}) => ({ anchor_subject: 'a painted face hovering over a stage', traits: TRAITS, ingredients, ...extra })
@@ -144,6 +144,38 @@ describe('traits: each ingredient shares exactly one named trait', () => {
     const result = accept(answer([...xs, entry('i1', { trait_id: 't3', object: 'tin whistle' }), entry('i3', { trait_id: 't4', object: 'glass bowl' })]))
     expect(result.ingredients.map((ingredient) => ingredient.id)).toEqual(['i2', 'i4', 'i1'])
     expect(result.rejected).toEqual([{ candidate_id: 'i3', check: 'more-than-max' }])
+  })
+})
+
+// demo6 pass 1 (live, bf0a8b9): all three windows were WEAK because the shared
+// trait was incidental in the save's image: the gallery floor under a candy
+// heap, a blue colour fade, a sliver of a white teapot in a branding board.
+describe('traits: the shared trait must be prominent in the save, not its backdrop or light', () => {
+  it('a backdrop surface or a light/colour fade is not a trait', () => {
+    const subject = 'curly-haired cartoon painter at a wooden easel'
+    expect(traitCheck('pale grainy wood-like floor surface with scuffed marks', { anchorSubject: subject })).toBe('trait-backdrop')
+    expect(traitCheck('dark textured wall behind the figure', { anchorSubject: subject })).toBe('trait-backdrop')
+    expect(traitCheck('soft blue light fading from bright pale centre into dark navy', { anchorSubject: subject })).toBe('trait-colour-only')
+    expect(traitCheck('warm spotlight glow from the upper left', { anchorSubject: subject })).toBe('trait-colour-only')
+    // A thing lying on the floor is still a thing.
+    expect(traitCheck('baguette lying beside a stemmed wine glass on the floor', { anchorSubject: subject })).toBeNull()
+    expect(traitCheck('tall wooden A-frame easel holding a small canvas', { anchorSubject: subject })).toBeNull()
+  })
+
+  it('an ingredient whose save shows the trait only as a small detail or in its background is rejected', () => {
+    expect(checks(answer([entry('i1', { trait_prominence: 'small detail' })]))).toEqual(['trait-not-prominent'])
+    expect(checks(answer([entry('i1', { trait_prominence: 'background' })]))).toEqual(['trait-not-prominent'])
+    expect(checks(answer([entry('i1', { trait_prominence: undefined })]))).toEqual(['trait-not-prominent'])
+    expect(checks(answer([entry('i1', { shows_trait: 'pale wood floorboards spread beneath the candy pile' })]))).toEqual(['trait-in-background'])
+    expect(accept(answer([entry('i1', { trait_prominence: 'dominant' })])).ingredients).toHaveLength(1)
+    expect(accept(answer([entry('i1', { trait_prominence: 'clear' })])).ingredients).toHaveLength(1)
+  })
+
+  it('the choice call asks for a trait a stranger sees first in the save, and for its prominence', () => {
+    const parsed = JSON.parse(ingredientsRequest({ candidates: [] }).user)
+    expect(JSON.stringify(parsed.rules)).toMatch(/first things a stranger notices/)
+    expect(JSON.stringify(parsed.rules)).toMatch(/floor|background/)
+    expect(parsed.output_shape.ingredients[0].trait_prominence).toMatch(/dominant\|clear\|minor/)
   })
 })
 

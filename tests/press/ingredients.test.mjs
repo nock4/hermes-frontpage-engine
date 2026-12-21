@@ -50,7 +50,7 @@ const TRAITS = ['tight upward copper coil wrapped around a pole', 'red and white
   .map((trait, index) => ({ id: `t${index + 1}`, trait }))
 const good = (id, extra = {}) => ({
   candidate_id: id, source_shows: 'a coiled copper wire sculpture on a white plinth', source_subject: 'copper wire sculpture', trait_id: 't1',
-  shows_trait: 'copper wire wound in a tight upward coil', object: 'coiled copper lantern', why: 'The lantern repeats the tight upward copper coil of the sculpture.', ...extra,
+  shows_trait: 'copper wire wound in a tight upward coil', trait_prominence: 'dominant', object: 'coiled copper lantern', why: 'The lantern repeats the tight upward copper coil of the sculpture.', ...extra,
 })
 const withTraits = (ingredients) => ({ anchor_subject: 'a painted face hovering over a stage', traits: TRAITS, ingredients })
 

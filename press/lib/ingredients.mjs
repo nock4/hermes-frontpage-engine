@@ -146,6 +146,18 @@ const COLOUR = new Set(`red reds orange yellow green blue blues purple violet pi
   colour color colours colors coloured colored colouring coloring palette palettes hue hues tone tones tint tints tinted shade shades
   scheme wash glow glowing gradient gradients accent accents contrast contrasting pop splash colourful colorful monochrome monochromatic
   toned hued`.split(/\s+/).filter(Boolean))
+// Light, glow and fade words, and where they fall: with colour words alone a
+// "trait" is a colour grade or lighting, not a thing (demo6 pass 1 12-22: "soft
+// blue light fading from bright pale centre into dark navy").
+const LIGHT = new Set(`light lights lighting lit fading fade fades faded centre center centred centered edge edges glow glows shadow
+  shadows shadowy bright brightness gradient radiant halo spotlight spotlit highlight highlights luminous beam beams ray rays dim haze
+  hazy upper lower left right top bottom side sides corner corners middle outer inner`.split(/\s+/).filter(Boolean))
+// Backdrops: a floor, wall, sky or ground under or behind the subject is not a
+// trait a stranger would carry across (demo6 pass 1 12-21: the gallery floor
+// under a candy heap).
+const BACKDROP = `floor floors floorboard floorboards ground wall walls sky skies background backdrop backgrounds water sea ocean
+  ceiling carpet rug grass sand horizon terrain landscape setting room`.split(/\s+/).filter(Boolean)
+const SURFACE_WORDS = new Set(['surface', 'surfaces', 'texture', 'textures', 'area', 'plane', 'expanse', 'like'])
 const SUBJECT_PHRASE = /\b(main|central|whole|entire) (subject|figure|image|picture|composition|scene)\b|\bthe subject\b/
 const THEME = /\b(themes?|thematic|ideas?|concepts?|conceptual|symboli[sz](e|es|ed|ing)|symbols?|symbolic|metaphors?|metaphorical|represents?|representing|stands? for|evokes?|evoking|story|narrative|meaning|message|spirit)\b/
 const tokenize = (text) => String(text || '').toLowerCase().replace(/[\u2019']s\b/g, '').split(/[^a-z]+/).filter(Boolean)
@@ -158,12 +170,20 @@ const contentWords = (text) => tokenize(text).filter((word) => word.length >= 3 
 const contentStems = (text) => contentWords(text).map(stem)
 // The thing a short noun phrase names: the last plain word of its first part
 // ("a painted face hovering over a stage" -> face; "grotesque face mask" -> mask).
-const HEAD_SPLIT = /\s+(?:of|on|over|under|above|below|in|into|with|at|by|from|against|beside|near|behind|holding|wearing|and|ringed|surrounded|covered|set|lying|sitting|standing|hanging|floating|hovering)\s+|[,;:()\u2014]/
+const HEAD_SPLIT = /\s+(?:of|on|over|under|above|below|beneath|in|into|with|at|by|from|against|beside|near|behind|around|across|along|through|where|holding|wearing|and|ringed|surrounded|covered|set|lying|sitting|standing|hanging|floating|hovering|spread|spreading|running)\s+|[,;:()\u2014]/
 function headStem(text) {
   const first = String(text || '').toLowerCase().split(HEAD_SPLIT)[0] || ''
   const candidates = contentWords(first).filter((word) => !/ing$/.test(word))
   return candidates.length ? stem(candidates.at(-1)) : ''
 }
+const BACKDROP_STEMS = new Set(BACKDROP.map(stem))
+// True when a phrase is about a backdrop ("pale wood floor surface with marks").
+function namesBackdrop(text) {
+  const first = String(text || '').toLowerCase().split(HEAD_SPLIT)[0] || ''
+  const plain = contentWords(first).filter((word) => !/ing$/.test(word) && !SURFACE_WORDS.has(word))
+  return plain.length > 0 && BACKDROP_STEMS.has(stem(plain.at(-1)))
+}
+const PROMINENT = new Set(['dominant', 'clear'])
 
 // The plain checks on one anchor trait. Null when it passes.
 export function traitCheck(text, { anchorSubject = '' } = {}) {
@@ -171,7 +191,8 @@ export function traitCheck(text, { anchorSubject = '' } = {}) {
   const content = contentWords(trait)
   if (!content.length) return 'trait-not-literal'
   if (content.some((word) => MOOD.has(word))) return 'trait-mood'
-  if (content.every((word) => COLOUR.has(word))) return 'trait-colour-only'
+  if (content.every((word) => COLOUR.has(word) || LIGHT.has(word))) return 'trait-colour-only'
+  if (namesBackdrop(trait)) return 'trait-backdrop'
   if (SUBJECT_PHRASE.test(trait)) return 'trait-subject'
   const subject = new Set(contentStems(anchorSubject))
   if (subject.size && content.every((word) => subject.has(stem(word)))) return 'trait-subject'
@@ -227,6 +248,10 @@ export function acceptIngredients(raw, { candidates }) {
     const why = words(entry.why, 240)
     if (!describesSource(sourceShows)) { reject(entry, 'no-source-description'); continue }
     if (contentWords(showsTrait).length < 3) { reject(entry, 'no-trait-evidence'); continue }
+    // The shared trait must be one of the first things a stranger sees in the
+    // save, not its floor, wall or sky, nor a small detail in a corner.
+    if (namesBackdrop(showsTrait)) { reject(entry, 'trait-in-background'); continue }
+    if (!PROMINENT.has(words(entry.trait_prominence, 20).toLowerCase())) { reject(entry, 'trait-not-prominent'); continue }
     // A save of the same subject as the anchor is a lookalike, not an ingredient.
     if (entry.same_subject_as_anchor === true || (anchorHead && contentStems(sourceSubject).includes(anchorHead))) { reject(entry, 'lookalike'); continue }
     if (!sourceSubject || !object || why.length < 8) { reject(entry, 'incomplete'); continue }
@@ -242,7 +267,7 @@ export function acceptIngredients(raw, { candidates }) {
     if (candidate.channel === 'x-bookmark' && ingredients.filter((ingredient) => ingredient.candidate.channel === 'x-bookmark').length >= MAX_X_PICKS) { reject(entry, 'more-than-max-x'); continue }
     if (ingredients.length >= MAX_INGREDIENTS) { reject(entry, 'more-than-max'); continue }
     ingredients.push({
-      id: candidate.id, candidate, object, trait_id: traitId, trait: trait.trait, shows_trait: showsTrait,
+      id: candidate.id, candidate, object, trait_id: traitId, trait: trait.trait, shows_trait: showsTrait, trait_prominence: words(entry.trait_prominence, 20).toLowerCase(),
       borrow: showsTrait, borrow_kind: 'trait', source_shows: sourceShows, source_subject: sourceSubject, why,
     })
   }
