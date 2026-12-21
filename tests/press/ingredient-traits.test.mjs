@@ -219,13 +219,13 @@ describe('traits: press.json records the traits and which trait each window shar
   it('ingredientsRecord keeps anchor subject, traits, rejected traits and each planted trait', () => {
     const lane = {
       notes: [], rejected: [], anchor_subject: 'a painted face', traits: [{ id: 't1', trait: 'knotted rope rigging', signature: true }], rejected_traits: [{ id: 't2', check: 'trait-mood' }],
-      planted: [{ id: 'i1', candidate: { id: 'i1', key: 'k1', channel: 'youtube-like', url: 'https://www.youtube.com/watch?v=a' }, object: 'rope lantern', trait_id: 't1', trait: 'knotted rope rigging', shows_trait: 'rope knotted into a net', borrow: 'rope knotted into a net', borrow_kind: 'trait', source_shows: 's' }],
+      planted: [{ id: 'i1', candidate: { id: 'i1', key: 'k1', channel: 'youtube-like', url: 'https://www.youtube.com/watch?v=a' }, object: 'rope lantern', trait_id: 't1', trait: 'knotted rope rigging', shows_trait: 'rope knotted into a net', trait_prominence: 'dominant', borrow: 'rope knotted into a net', borrow_kind: 'trait', source_shows: 's' }],
     }
     const record = ingredientsRecord(lane, [{ candidate: { id: 'i1' } }])
     expect(record.anchor_subject).toBe('a painted face')
     expect(record.traits).toEqual([{ id: 't1', trait: 'knotted rope rigging', signature: true }])
     expect(record.rejected_traits).toEqual([{ id: 't2', check: 'trait-mood' }])
-    expect(record.planted[0]).toMatchObject({ candidate_id: 'i1', trait_id: 't1', trait: 'knotted rope rigging', shows_trait: 'rope knotted into a net', found: true })
+    expect(record.planted[0]).toMatchObject({ candidate_id: 'i1', trait_id: 't1', trait: 'knotted rope rigging', shows_trait: 'rope knotted into a net', trait_prominence: 'dominant', found: true })
   })
 
   it('the whole build: traits in press.json, each supporting window names the trait it shares', async () => {

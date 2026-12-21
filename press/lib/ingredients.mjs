@@ -413,7 +413,7 @@ export function ingredientsRecord(lane, picks, extraNotes = []) {
       candidate_id: ingredient.id, key: candidate.key, family: candidate.family || [candidate.key], channel: candidate.channel,
       url: candidate.media?.url || candidate.url, note_date: candidate.note_date || null,
       borrow: ingredient.borrow, borrow_kind: ingredient.borrow_kind, object: ingredient.object, source_shows: ingredient.source_shows,
-      ...(ingredient.trait_id ? { trait_id: ingredient.trait_id, trait: ingredient.trait, shows_trait: ingredient.shows_trait, source_subject: ingredient.source_subject } : {}),
+      ...(ingredient.trait_id ? { trait_id: ingredient.trait_id, trait: ingredient.trait, shows_trait: ingredient.shows_trait, trait_prominence: ingredient.trait_prominence, source_subject: ingredient.source_subject } : {}),
       found, ...(check ? { check } : {}),
     }
   })
