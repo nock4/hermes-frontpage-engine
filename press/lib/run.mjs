@@ -180,12 +180,13 @@ export async function build({
       if (brief.planted?.length) {
         lane.planted = lane.ingredients.map((ingredient) => ({ ...ingredient, object: brief.planted.find((entry) => entry.id === ingredient.id)?.object || ingredient.object }))
         const checked = map.inspection_mode === 'vision'
-          ? acceptPlantedMarks(map.planted_raw, { ingredients: lane.planted, anchorBounds: map.object.bounds, plate })
+          ? acceptPlantedMarks(map.planted_raw, { ingredients: lane.planted, anchorBounds: map.object.bounds, anchorPolygon: map.object.polygon, plate })
           : { found: [], dropped: lane.planted.map((ingredient) => ({ candidate_id: ingredient.id, check: 'anchor-unmapped' })) }
         lane.found = checked.found
         lane.dropped = checked.dropped
+        if (checked.anchor_overlap) lane.anchor_overlap = checked.anchor_overlap
         if (checked.dropped.length) lane.notes.push(INGREDIENT_NOTES.notFound)
-        log(`press: ingredient marks ${JSON.stringify({ found: checked.found.map((pick) => pick.candidate.id), dropped: checked.dropped })}`)
+        log(`press: ingredient marks ${JSON.stringify({ found: checked.found.map((pick) => pick.candidate.id), dropped: checked.dropped, anchor_overlap: checked.anchor_overlap || null })}`)
       }
       map = { ...map }
       delete map.planted_raw
@@ -260,7 +261,7 @@ export async function build({
 // The brief with planted ingredients. A brief that fails with them (other than
 // ruling the anchor image unusable) is asked once more without them.
 async function briefWithIngredients({ models, date, source, recentEditions, lane, log }) {
-  const ingredients = lane.ingredients.map(({ id, object, borrow, borrow_kind }) => ({ id, object, borrow, borrow_kind }))
+  const ingredients = lane.ingredients.map(({ id, object, trait_id, trait }) => ({ id, object, trait_id, trait }))
   if (!ingredients.length) return step('brief', () => composeBrief({ models, date, source, recentEditions }))
   try {
     const brief = await step('brief', () => composeBrief({ models, date, source, recentEditions, ingredients }))

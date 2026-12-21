@@ -100,7 +100,12 @@ that never blocks an edition:
    are out of range, smaller than 44 CSS px on a 360-wide phone, larger than 45%
    of a side or 15% of the plate, cover more than 2% of the anchor, overlap each
    other or repeat a source. The viewer stacks smaller boxes on top (z_index only
-   breaks ties), so the 2% overlap rule is what keeps the anchor's taps. Zero
+   breaks ties), so the 2% overlap rule is what keeps the anchor's taps. Anchor
+   overlap is the area a mark's box shares with the anchor's traced outline (the
+   map's polygon) over the smaller of the two areas, so a mark may sit in an
+   empty corner of a big irregular anchor's box; when the outline is missing,
+   degenerate (fewer than 3 points, off the plate, self-crossing, an area that
+   does not belong to the box) or just the box, the box itself is used. Zero
    picks is a valid answer.
 5. **Package.** Each pick becomes a module artifact + binding in the shapes the
    viewer already reads; `press.json` lists them, the ledger records them under
@@ -112,30 +117,46 @@ edition ships with the anchor only.
 ## Plate ingredients (off unless `PRESS_PLATE_INGREDIENTS=1`)
 
 Supporting windows chosen after the plate rarely match it, because the plate is
-drawn from one bookmark. With this flag, 2-3 other recent saves go into the
+drawn from one bookmark. With this flag, 0-3 other recent saves go into the
 plate from the start (`press/lib/ingredients.mjs`), and each window opens on
 the object that came from it. When both flags are set, ingredients replace the
 supporting step.
 
-1. **Choose, before the brief.** The supporting pool, repeat rules, anchor
-   exclusion, media checks and X cap of 2 are reused. Verified candidates are
-   shortlisted by save date closest to the anchor's, one platform at a time (at
-   most 8). One bounded `hermes chat` vision call (step `ingredients`) sees the
-   anchor image with a labelled grid of the candidate images (no titles or post
-   text) and returns 0-3 ingredients: what the source shows, the visual element
-   to borrow (form, material, palette, object, gesture, pattern...) and the
-   compact object it becomes. Plain checks drop generic objects, literal copies
-   (a framed picture, poster, screen or cover of the source), title or caption
-   links and title puns. Zero is a valid answer.
-2. **Plant.** The brief and the image prompt plant each borrowed element as one
-   distinct, nameable object, separate from the anchor's feature, in the same
-   light and world; the anchor still leads.
+1. **Choose, before the brief: one shared trait each.** The supporting pool,
+   repeat rules, anchor exclusion, media checks and X cap of 2 are reused.
+   Verified candidates are shortlisted by save date closest to the anchor's, one
+   platform at a time (at most 12). One bounded `hermes chat` vision call (step
+   `ingredients`) sees the anchor image with a labelled grid of the candidate
+   images (no titles or post text). "Share one thing, not everything": it first
+   names the anchor's subject and 3-6 literal visual TRAITS of the anchor image
+   (`t1` = the signature detail only this image has), then returns 0-3
+   ingredients, each naming exactly one trait id it shares, where its own image
+   shows that trait, its own subject and the compact object it becomes. Plain
+   checks drop a trait that is a mood, a colour or light fade on its own, a
+   backdrop (floor, wall, sky) or the anchor's subject; an ingredient with a
+   missing, unknown or rejected trait id, no evidence of the trait, a trait shown
+   only in the save's background or as a minor detail (`trait_prominence` must
+   be dominant or clear), the anchor's subject (lookalike), its own whole subject
+   as the object, a second ingredient on an already used trait, a theme, title
+   or caption relation, a title pun, a generic object or a literal copy (a framed
+   picture, poster, screen or cover of the source). Zero is a valid answer.
+2. **Plant.** The brief and the image prompt plant each ingredient as one
+   distinct, nameable object that visibly carries ITS trait, re-made in the
+   plate's own medium and light, separate from the anchor's feature; the anchor
+   still leads. Each is asked for at a size the mark checks accept
+   (`PLANTED_SIZE` in prompts.mjs): about 6-12% of the image area, at least 15%
+   of the width and 20% of the height, no side over 40%, placed in an open area
+   of the composition clear of the anchor's body.
 3. **Find.** The map call locates the anchor and each planted object. A planted
    object that is not found, or fails the supporting mark checks (range, phone
-   tap at 360 px, size, anchor overlap, overlap with other marks), is dropped.
+   tap at 360 px, size, anchor overlap against the anchor's outline, overlap
+   with other marks), is dropped. `ingredients_run.anchor_overlap` records
+   whether the outline (`polygon`) or the box (`bbox`) was used.
 4. **Ship.** Found ingredients become supporting windows on their marks, are
    recorded in the ledger as supporting uses (so they never anchor later) and in
-   `press.json` `ingredients_run` (planted, borrowed element, found or dropped),
+   `press.json` `ingredients_run` (anchor subject, traits, rejected traits, and per
+   planted object its trait id, trait, found or dropped; each window in
+   `supporting[]` names the `trait_id` it shares),
    and the Telegram message gets the `Supporting:` line.
 
 Any failure (choice call, brief or plate with ingredients, package) falls back

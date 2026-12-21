@@ -7,12 +7,14 @@
 //
 //   pool (supporting.mjs rules) -> shortlist by save date, platforms mixed
 //   -> one bounded vision call: anchor image + candidate grid, no titles
-//   -> 0-3 ingredients, each a borrowed visual element and the compact object
-//      it becomes -> brief + image prompt plant each object -> map finds the
-//      anchor AND each planted object -> mark checks -> supporting windows
+//   -> 3-6 literal visual traits of the ANCHOR (t1 = its signature detail)
+//   -> 0-3 ingredients, each sharing exactly ONE trait ("share one thing, not
+//      everything") and the compact object that carries it -> brief + image
+//      prompt plant each object expressing its trait -> map finds the anchor
+//      AND each planted object -> mark checks -> supporting windows
 //
 // Rules:
-//   - The anchor still leads; ingredients borrow an element, never copy a picture.
+//   - The anchor still leads; ingredients share one of its traits, never copy a picture.
 //   - Repeat rules, anchor exclusion, media checks and the X cap of 2 are the
 //     supporting lane's (supporting.mjs). Found ingredients are recorded as
 //     supporting uses, so they can never anchor later.
@@ -23,14 +25,16 @@
 import sharp from 'sharp'
 
 import { slugify } from '../../scripts/lib/string-utils.mjs'
-import { ingredientsRequest } from './prompts.mjs'
-import { ANCHOR_OVERLAP_TOLERANCE, MAX_X_PICKS, citesTitle, describesSource, fitMark, genericMark, minMarkFractions, titlePun, verifiedPool } from './supporting.mjs'
+import { PLANTED_SIZE, ingredientsRequest } from './prompts.mjs'
+import { ANCHOR_OVERLAP_TOLERANCE, MAX_X_PICKS, anchorOverlap, citesTitle, describesSource, fitMark, genericMark, minMarkFractions, titlePun, usableOutline, verifiedPool } from './supporting.mjs'
 
 export const MAX_INGREDIENTS = 3
-const MAX_OFFERED = 8
+// Up to 12 saves are offered (3 grid rows): with a single trait to share, 8
+// offered too few true matches (demo6 pass 2).
+const MAX_OFFERED = 12
+// The planted object size asked of the brief and plate (prompts.mjs).
+export { PLANTED_SIZE }
 const CHANNEL_ORDER = ['x-bookmark', 'youtube-like', 'nts-like', 'manual-curation']
-const KINDS = ['form', 'shape', 'silhouette', 'gesture', 'pose', 'material', 'texture', 'pattern', 'palette', 'colour', 'object', 'light']
-const KIND_ALIASES = { color: 'colour', colours: 'colour', colors: 'colour', shapes: 'shape', forms: 'form', materials: 'material', lighting: 'light', posture: 'pose', objects: 'object', patterns: 'pattern' }
 const MAX_OBJECT_WORDS = 8
 // An object that is a picture of the source is a literal copy, not a borrowed element.
 const COPY_OBJECT = /\b(cop(y|ies)|replicas?|reproductions?|posters?|photos?|photographs?|pictures?|screenshots?|thumbnails?|screens?|monitors?|televisions?|tv|covers?|paintings?|framed|canvas(es)?|prints?|billboards?|album)\b/
@@ -123,11 +127,112 @@ export function objectCheck(value) {
   return null
 }
 
+// --- anchor traits ----------------------------------------------------------
+//
+// "Share one thing, not everything." The choice call first names 3-6 literal
+// visual traits of the ANCHOR image (t1 = the signature detail only this image
+// has). Each ingredient then shares exactly one of them. A trait must be a
+// visible, literal detail: not a mood, not a colour on its own (colour lives
+// inside a trait) and never the anchor's subject itself.
+export const MAX_TRAITS = 6
+const FUNCTION_WORDS = new Set(`a an the and or of on in into onto over under above below at by for from with without to as its it is are was
+  this that these those their there here each every all some any very just than then like same similar also both one two three own
+  which who whose what where when while across along around behind beside between through toward towards against within upon off out up`.split(/\s+/).filter(Boolean))
+const MOOD = new Set(`mood moods moody feeling feelings feel vibe vibes vibey atmosphere atmospheric energy aura dreamy dreamlike
+  melancholy melancholic nostalgic nostalgia eerie eeriness serene serenity calm calmness whimsical whimsy playful playfulness mysterious
+  mystery ethereal surreal surrealism emotion emotional emotive spirit spiritual sense lonely loneliness joyful joy sad sadness ominous
+  haunting haunted uncanny cozy cosy peaceful elegant elegance aesthetic aesthetics style stylish tone tonal sentiment wistful
+  romantic tender gloomy hopeful dramatic drama poetic poetry nostalgia vibrancy`.split(/\s+/).filter(Boolean))
+const COLOUR = new Set(`red reds orange yellow green blue blues purple violet pink magenta cyan teal turquoise brown black white grey gray
+  gold golden silver beige cream ivory amber crimson scarlet maroon navy indigo lilac lavender ochre umber sepia rust coral peach mint
+  olive emerald jade cobalt ultramarine vermilion charcoal tan khaki fuchsia aqua azure sienna
+  pale dark light deep bright warm cool cold muted soft rich vivid saturated desaturated neon pastel acid hot dusty faded washed
+  colour color colours colors coloured colored colouring coloring palette palettes hue hues tone tones tint tints tinted shade shades
+  scheme wash glow glowing gradient gradients accent accents contrast contrasting pop splash colourful colorful monochrome monochromatic
+  toned hued`.split(/\s+/).filter(Boolean))
+// Light, glow and fade words, and where they fall: with colour words alone a
+// "trait" is a colour grade or lighting, not a thing (demo6 pass 1 12-22: "soft
+// blue light fading from bright pale centre into dark navy").
+const LIGHT = new Set(`light lights lighting lit fading fade fades faded centre center centred centered edge edges glow glows shadow
+  shadows shadowy bright brightness gradient radiant halo spotlight spotlit highlight highlights luminous beam beams ray rays dim haze
+  hazy upper lower left right top bottom side sides corner corners middle outer inner`.split(/\s+/).filter(Boolean))
+// Backdrops: a floor, wall, sky or ground under or behind the subject is not a
+// trait a stranger would carry across (demo6 pass 1 12-21: the gallery floor
+// under a candy heap).
+const BACKDROP = `floor floors floorboard floorboards ground wall walls sky skies background backdrop backgrounds water sea ocean
+  ceiling carpet rug grass sand horizon terrain landscape setting room`.split(/\s+/).filter(Boolean)
+const SURFACE_WORDS = new Set(['surface', 'surfaces', 'texture', 'textures', 'area', 'plane', 'expanse', 'like'])
+const SUBJECT_PHRASE = /\b(main|central|whole|entire) (subject|figure|image|picture|composition|scene)\b|\bthe subject\b/
+const THEME = /\b(themes?|thematic|ideas?|concepts?|conceptual|symboli[sz](e|es|ed|ing)|symbols?|symbolic|metaphors?|metaphorical|represents?|representing|stands? for|evokes?|evoking|story|narrative|meaning|message|spirit)\b/
+const tokenize = (text) => String(text || '').toLowerCase().replace(/[\u2019']s\b/g, '').split(/[^a-z]+/).filter(Boolean)
+const stem = (word) => {
+  let value = word.replace(/ies$/, 'y').replace(/(ches|shes|sses|xes)$/, (end) => end.slice(0, -2)).replace(/([^s])s$/, '$1')
+  for (const suffix of ['ing', 'ed']) if (value.length > suffix.length + 3 && value.endsWith(suffix)) { value = value.slice(0, -suffix.length); break }
+  return value.replace(/e$/, '').replace(/(.)\1$/, '$1')
+}
+const contentWords = (text) => tokenize(text).filter((word) => word.length >= 3 && !FUNCTION_WORDS.has(word))
+const contentStems = (text) => contentWords(text).map(stem)
+// The thing a short noun phrase names: the last plain word of its first part
+// ("a painted face hovering over a stage" -> face; "grotesque face mask" -> mask).
+const HEAD_SPLIT = /\s+(?:of|on|over|under|above|below|beneath|in|into|with|at|by|from|against|beside|near|behind|around|across|along|through|where|holding|wearing|and|ringed|surrounded|covered|set|lying|sitting|standing|hanging|floating|hovering|spread|spreading|running)\s+|[,;:()\u2014]/
+function headStem(text) {
+  const first = String(text || '').toLowerCase().split(HEAD_SPLIT)[0] || ''
+  const candidates = contentWords(first).filter((word) => !/ing$/.test(word))
+  return candidates.length ? stem(candidates.at(-1)) : ''
+}
+const BACKDROP_STEMS = new Set(BACKDROP.map(stem))
+// True when a phrase is about a backdrop ("pale wood floor surface with marks").
+function namesBackdrop(text) {
+  const first = String(text || '').toLowerCase().split(HEAD_SPLIT)[0] || ''
+  const plain = contentWords(first).filter((word) => !/ing$/.test(word) && !SURFACE_WORDS.has(word))
+  return plain.length > 0 && BACKDROP_STEMS.has(stem(plain.at(-1)))
+}
+const PROMINENT = new Set(['dominant', 'clear'])
+
+// The plain checks on one anchor trait. Null when it passes.
+export function traitCheck(text, { anchorSubject = '' } = {}) {
+  const trait = words(text, 160).toLowerCase()
+  const content = contentWords(trait)
+  if (!content.length) return 'trait-not-literal'
+  if (content.some((word) => MOOD.has(word))) return 'trait-mood'
+  if (content.every((word) => COLOUR.has(word) || LIGHT.has(word))) return 'trait-colour-only'
+  if (namesBackdrop(trait)) return 'trait-backdrop'
+  if (SUBJECT_PHRASE.test(trait)) return 'trait-subject'
+  const subject = new Set(contentStems(anchorSubject))
+  if (subject.size && content.every((word) => subject.has(stem(word)))) return 'trait-subject'
+  if (content.length < 2) return 'trait-not-literal'
+  return null
+}
+
+// The anchor's traits as answered: well-formed ids t1..t9, no repeats, at most
+// six; each kept only when it passes traitCheck.
+function acceptTraits(raw) {
+  const anchorSubject = words(raw?.anchor_subject, 120)
+  const traits = []
+  const rejected = []
+  const failed = new Map()
+  const seen = new Set()
+  for (const entry of Array.isArray(raw?.traits) ? raw.traits : []) {
+    const id = typeof entry?.id === 'string' && /^t[1-9]$/.test(entry.id.trim()) ? entry.id.trim() : null
+    if (!id || typeof entry?.trait !== 'string') { rejected.push({ id, check: 'trait-malformed' }); continue }
+    if (seen.has(id)) { rejected.push({ id, check: 'trait-repeated' }); continue }
+    seen.add(id)
+    if (seen.size > MAX_TRAITS) { rejected.push({ id, check: 'more-than-max-traits' }); failed.set(id, 'unknown-trait'); continue }
+    const check = traitCheck(entry.trait, { anchorSubject })
+    if (check) { rejected.push({ id, check }); failed.set(id, check); continue }
+    traits.push({ id, trait: words(entry.trait, 160), ...(id === 't1' ? { signature: true } : {}) })
+  }
+  return { anchorSubject, traits, rejected, failed }
+}
+
 // Plain checks on the chosen ingredients. A bad choice is dropped with a fixed
 // check code; only an answer with no ingredients list is a failed attempt.
 export function acceptIngredients(raw, { candidates }) {
   if (!Array.isArray(raw?.ingredients)) throw new Error('Ingredients answer held no ingredients list')
   const byId = new Map(candidates.map((candidate) => [candidate.id, candidate]))
+  const { anchorSubject, traits, rejected: rejectedTraits, failed } = acceptTraits(raw)
+  const traitById = new Map(traits.map((trait) => [trait.id, trait]))
+  const anchorHead = headStem(anchorSubject)
   const ingredients = []
   const rejected = []
   const reject = (entry, check) => rejected.push({ candidate_id: byId.has(entry?.candidate_id) ? entry.candidate_id : null, check })
@@ -135,25 +240,42 @@ export function acceptIngredients(raw, { candidates }) {
     const candidate = byId.get(entry?.candidate_id)
     if (!candidate) { reject(entry, 'not-offered'); continue }
     if (ingredients.some((ingredient) => ingredient.candidate.id === candidate.id)) { reject(entry, 'same-source-twice'); continue }
+    const traitId = typeof entry.trait_id === 'string' ? entry.trait_id.trim() : ''
+    if (!traitId) { reject(entry, 'no-trait'); continue }
+    const trait = traitById.get(traitId)
+    if (!trait) { reject(entry, failed.get(traitId) || 'unknown-trait'); continue }
+    if (ingredients.some((ingredient) => ingredient.trait_id === traitId)) { reject(entry, 'same-trait-twice'); continue }
     const sourceShows = words(entry.source_shows, 200)
-    const kind = KIND_ALIASES[words(entry.borrow_kind, 30).toLowerCase()] || words(entry.borrow_kind, 30).toLowerCase()
-    const borrow = words(entry.borrow, 120)
+    const sourceSubject = words(entry.source_subject, 120)
+    const showsTrait = words(entry.shows_trait, 160)
     const object = words(entry.object, 120)
     const why = words(entry.why, 240)
     if (!describesSource(sourceShows)) { reject(entry, 'no-source-description'); continue }
-    if (!KINDS.includes(kind)) { reject(entry, 'not-visual'); continue }
-    if (!borrow || !object || why.length < 8) { reject(entry, 'incomplete'); continue }
+    if (contentWords(showsTrait).length < 3) { reject(entry, 'no-trait-evidence'); continue }
+    // The shared trait must be one of the first things a stranger sees in the
+    // save, not its floor, wall or sky, nor a small detail in a corner.
+    if (namesBackdrop(showsTrait)) { reject(entry, 'trait-in-background'); continue }
+    if (!PROMINENT.has(words(entry.trait_prominence, 20).toLowerCase())) { reject(entry, 'trait-not-prominent'); continue }
+    // A save of the same subject as the anchor is a lookalike, not an ingredient.
+    if (entry.same_subject_as_anchor === true || (anchorHead && contentStems(sourceSubject).includes(anchorHead))) { reject(entry, 'lookalike'); continue }
+    if (!sourceSubject || !object || why.length < 8) { reject(entry, 'incomplete'); continue }
     const objectFails = objectCheck(object)
     if (objectFails === 'object-not-compact') { reject(entry, objectFails); continue }
-    if (objectFails === 'literal-copy' || COPY_BORROW.test(borrow.toLowerCase())) { reject(entry, 'literal-copy'); continue }
+    if (objectFails === 'literal-copy' || COPY_BORROW.test(showsTrait.toLowerCase())) { reject(entry, 'literal-copy'); continue }
     if (objectFails) { reject(entry, objectFails); continue }
-    if (citesTitle(why) || citesTitle(borrow)) { reject(entry, 'cites-title'); continue }
-    if (titlePun(`${object} ${borrow} ${why}`, { candidate, sourceShows })) { reject(entry, 'title-pun'); continue }
+    // The planted object must carry the shared trait, not be the save's whole subject.
+    if (contentStems(sourceSubject).includes(headStem(object))) { reject(entry, 'whole-subject'); continue }
+    if (citesTitle(why) || citesTitle(showsTrait)) { reject(entry, 'cites-title'); continue }
+    if (THEME.test(why.toLowerCase())) { reject(entry, 'theme-relation'); continue }
+    if (titlePun(`${object} ${showsTrait} ${why}`, { candidate, sourceShows })) { reject(entry, 'title-pun'); continue }
     if (candidate.channel === 'x-bookmark' && ingredients.filter((ingredient) => ingredient.candidate.channel === 'x-bookmark').length >= MAX_X_PICKS) { reject(entry, 'more-than-max-x'); continue }
     if (ingredients.length >= MAX_INGREDIENTS) { reject(entry, 'more-than-max'); continue }
-    ingredients.push({ id: candidate.id, candidate, object, borrow, borrow_kind: kind, source_shows: sourceShows, why })
+    ingredients.push({
+      id: candidate.id, candidate, object, trait_id: traitId, trait: trait.trait, shows_trait: showsTrait, trait_prominence: words(entry.trait_prominence, 20).toLowerCase(),
+      borrow: showsTrait, borrow_kind: 'trait', source_shows: sourceShows, source_subject: sourceSubject, why,
+    })
   }
-  return { ingredients, rejected }
+  return { ingredients, rejected, anchor_subject: anchorSubject, traits, rejected_traits: rejectedTraits }
 }
 
 // Before the brief: gather, verify, shortlist and choose. Never throws.
@@ -170,15 +292,16 @@ export async function chooseIngredients({ store, models, source, index, parked, 
     try {
       const sheet = await ingredientSheet(source.image.jpeg, candidates)
       const { system, user } = ingredientsRequest({ candidates, maxIngredients: MAX_INGREDIENTS, maxX: MAX_X_PICKS })
-      const { ingredients, rejected } = await models.chatJson({
+      const { ingredients, rejected, anchor_subject, traits, rejected_traits } = await models.chatJson({
         step: 'ingredients', system, user,
         imageDataUrl: `data:image/png;base64,${sheet.png.toString('base64')}`,
         accept: (raw) => acceptIngredients(raw, { candidates }),
       })
       if (rejected.length) lane.notes.push(INGREDIENT_NOTES.someRejected)
       if (!ingredients.length) lane.notes.push(INGREDIENT_NOTES.noneChosen)
-      log(`press: ingredients ${JSON.stringify(ingredients.map((ingredient) => ({ id: ingredient.id, key: ingredient.candidate.key, object: ingredient.object })))} rejected ${JSON.stringify(rejected)}`)
-      return { ...lane, ingredients, rejected }
+      log(`press: anchor traits ${JSON.stringify(traits)} rejected ${JSON.stringify(rejected_traits)}`)
+      log(`press: ingredients ${JSON.stringify(ingredients.map((ingredient) => ({ id: ingredient.id, key: ingredient.candidate.key, trait: ingredient.trait_id, object: ingredient.object })))} rejected ${JSON.stringify(rejected)}`)
+      return { ...lane, ingredients, rejected, anchor_subject, traits, rejected_traits }
     } catch (error) {
       log(`press: ingredient choice failed: ${String(error?.message || error).replace(/\s+/g, ' ').slice(0, 240)}`)
       return { ...lane, notes: [INGREDIENT_NOTES.callFailed] }
@@ -194,12 +317,14 @@ export async function chooseIngredients({ store, models, source, index, parked, 
 //   - an object at least half the phone minimum gets a box padded up to the
 //     minimum, growing away from the anchor (demo5 12-21: a flat candy heap
 //     0.146 tall);
-//   - a box that clips a loose anchor box is trimmed clear of it when at least
-//     half of it remains (demo5 12-21: a mask beside a wide hair column).
+//   - a box that covers more than the tolerance of the anchor (its outline,
+//     or its box when the outline is unusable) is trimmed clear of the anchor
+//     box when at least half of it remains (demo5 12-21: a mask beside a wide
+//     hair column).
 // An adjusted box drops the contour and uses the box itself.
 const round4 = (value) => Number(value.toFixed(4))
 const ceil4 = (value) => Math.ceil(value * 10000 - 1e-9) / 10000
-function tapBox(raw, { plate, anchorBounds }) {
+function tapBox(raw, { plate, anchorBounds, anchorPolygon = null }) {
   const box = { x: Number(raw?.x), y: Number(raw?.y), w: Number(raw?.w), h: Number(raw?.h) }
   if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.w <= 0 || box.h <= 0) return { box: raw, adjusted: false }
   // A box reported (even partly) off the plate is left for fitMark to reject
@@ -208,12 +333,8 @@ function tapBox(raw, { plate, anchorBounds }) {
   const minimum = minMarkFractions(plate)
   let adjusted = false
   const a = anchorBounds
-  const anchorShare = (candidate) => {
-    if (!a) return 0
-    const iw = Math.max(0, Math.min(candidate.x + candidate.w, a.x + a.w) - Math.max(candidate.x, a.x))
-    const ih = Math.max(0, Math.min(candidate.y + candidate.h, a.y + a.h) - Math.max(candidate.y, a.y))
-    return (iw * ih) / Math.max(1e-9, Math.min(candidate.w * candidate.h, a.w * a.h))
-  }
+  // Measured against the anchor's outline when it has a usable one, else its box.
+  const anchorShare = (candidate) => anchorOverlap(candidate, { bounds: a, polygon: anchorPolygon }).share
   for (const [pos, size] of [['x', 'w'], ['y', 'h']]) {
     if (box[size] >= minimum[size] || box[size] < minimum[size] / 2) continue
     const start = box[pos]
@@ -255,7 +376,7 @@ function tapBox(raw, { plate, anchorBounds }) {
 // After the map: each planted object must be found and pass the supporting
 // mark checks (in range, phone tap, compact, clear of the anchor and of each
 // other). Found ones become supporting picks on their own marks.
-export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, plate }) {
+export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, anchorPolygon = null, plate }) {
   const answers = Array.isArray(plantedRaw) ? plantedRaw : []
   const found = []
   const dropped = []
@@ -264,18 +385,22 @@ export function acceptPlantedMarks(plantedRaw, { ingredients, anchorBounds, plat
     if (!entry || entry.found !== true) { dropped.push({ candidate_id: ingredient.id, check: 'not-found' }); continue }
     const said = words(entry.label, 80)
     const label = said && !genericMark(said) ? said : ingredient.object.slice(0, 80)
-    const { box, adjusted } = tapBox(entry.bounds, { plate, anchorBounds })
-    const fitted = fitMark({ bounds: box, polygon: adjusted ? undefined : entry.polygon, label, artifact_type: entry.artifact_type, plate, anchorBounds, others: found.map((pick) => pick.bounds) })
+    const { box, adjusted } = tapBox(entry.bounds, { plate, anchorBounds, anchorPolygon })
+    const fitted = fitMark({ bounds: box, polygon: adjusted ? undefined : entry.polygon, label, artifact_type: entry.artifact_type, plate, anchorBounds, anchorPolygon, others: found.map((pick) => pick.bounds) })
     if (fitted.check) { dropped.push({ candidate_id: ingredient.id, check: fitted.check }); continue }
     found.push({
       candidate: ingredient.candidate, ingredient: true,
       reason: ingredient.why, mark: label, object: ingredient.object, source_shows: ingredient.source_shows,
       visual_link: ingredient.borrow_kind, borrowed: ingredient.borrow,
+      ...(ingredient.trait_id ? { trait_id: ingredient.trait_id, trait: ingredient.trait } : {}),
       label, artifact_type: slugify(words(entry.artifact_type, 60) || 'planted-object'),
       bounds: fitted.bounds, polygon: fitted.polygon,
     })
   }
-  return { found, dropped }
+  // Which anchor-overlap rule applied: its traced outline, or its box when
+  // the outline was missing or degenerate.
+  const anchor_overlap = !anchorBounds ? 'none' : usableOutline(anchorPolygon, anchorBounds) ? 'polygon' : 'bbox'
+  return { found, dropped, anchor_overlap }
 }
 
 // What press.json keeps: fixed notes, check codes, the shortlist, and per
@@ -291,14 +416,17 @@ export function ingredientsRecord(lane, picks, extraNotes = []) {
       candidate_id: ingredient.id, key: candidate.key, family: candidate.family || [candidate.key], channel: candidate.channel,
       url: candidate.media?.url || candidate.url, note_date: candidate.note_date || null,
       borrow: ingredient.borrow, borrow_kind: ingredient.borrow_kind, object: ingredient.object, source_shows: ingredient.source_shows,
+      ...(ingredient.trait_id ? { trait_id: ingredient.trait_id, trait: ingredient.trait, shows_trait: ingredient.shows_trait, trait_prominence: ingredient.trait_prominence, source_subject: ingredient.source_subject } : {}),
       found, ...(check ? { check } : {}),
     }
   })
   return {
     status: picks.length ? 'found' : 'none',
     notes: [...(lane.notes || []), ...extraNotes],
+    ...(lane.traits ? { anchor_subject: lane.anchor_subject || '', traits: lane.traits, rejected_traits: lane.rejected_traits || [] } : {}),
     rejected: lane.rejected || [],
     planted,
+    ...(lane.anchor_overlap ? { anchor_overlap: lane.anchor_overlap } : {}),
     ...(lane.audit ? { audit: lane.audit } : {}),
   }
 }

@@ -44,10 +44,15 @@ const offered = [
   { id: 'i4', key: 'tweet:10', channel: 'x-bookmark', title: '@b: post', text: '' },
   { id: 'i5', key: 'tweet:11', channel: 'x-bookmark', title: '@c: post', text: '' },
 ]
+// Trait-first answers (see ingredient-traits.test.mjs): the anchor's traits,
+// then one trait id per ingredient.
+const TRAITS = ['tight upward copper coil wrapped around a pole', 'red and white diagonal stripes on canvas awnings', 'knotted rope rigging criss-crossing the stage', 'cracked porcelain glaze on the hovering face', 'pleated paper fans folded along the rim']
+  .map((trait, index) => ({ id: `t${index + 1}`, trait }))
 const good = (id, extra = {}) => ({
-  candidate_id: id, source_shows: 'a coiled copper wire sculpture on a white plinth', borrow_kind: 'form',
-  borrow: 'tight copper coil spiralling upward', object: 'coiled copper lantern', why: 'The lantern repeats the tight upward copper coil of the sculpture.', ...extra,
+  candidate_id: id, source_shows: 'a coiled copper wire sculpture on a white plinth', source_subject: 'copper wire sculpture', trait_id: 't1',
+  shows_trait: 'copper wire wound in a tight upward coil', trait_prominence: 'dominant', object: 'coiled copper lantern', why: 'The lantern repeats the tight upward copper coil of the sculpture.', ...extra,
 })
+const withTraits = (ingredients) => ({ anchor_subject: 'a painted face hovering over a stage', traits: TRAITS, ingredients })
 
 describe('ingredients: flag', () => {
   it('is on only for PRESS_PLATE_INGREDIENTS=1', () => {
@@ -57,7 +62,7 @@ describe('ingredients: flag', () => {
 })
 
 describe('ingredients: shortlist by save date, platforms mixed', () => {
-  it('closest saves to the anchor first, one platform at a time, at most 8', () => {
+  it('closest saves to the anchor first, one platform at a time, at most 12', () => {
     const make = (key, channel, note_date) => ({ key, channel, note_date })
     const verified = [
       make('x-far', 'x-bookmark', '2026-08-01'), make('x-near', 'x-bookmark', '2026-12-09'), make('x-mid', 'x-bookmark', '2026-11-20'),
@@ -67,7 +72,10 @@ describe('ingredients: shortlist by save date, platforms mixed', () => {
       ...Array.from({ length: 6 }, (_, index) => make(`x${index}`, 'x-bookmark', '2026-07-01')),
     ]
     const list = shortlistIngredients(verified, { anchorDate: '2026-12-10' })
-    expect(list).toHaveLength(8)
+    // demo6 pass 2: with a trait to share, 8 of 13-14 verified saves offered
+    // too few true matches; the choice call now sees up to 12 (3 grid rows).
+    expect(list).toHaveLength(12)
+    expect(shortlistIngredients(verified, { anchorDate: '2026-12-10', limit: 8 })).toHaveLength(8)
     expect(list.slice(0, 4).map((entry) => entry.key)).toEqual(['x-near', 'yt-near', 'museum', 'nts-mid'])
     expect(list.slice(4, 6).map((entry) => entry.key)).toEqual(['x-mid', 'yt-far'])
     expect(shortlistIngredients([...verified].reverse(), { anchorDate: '2026-12-10' }).map((entry) => entry.key)).toEqual(list.map((entry) => entry.key))
@@ -95,17 +103,17 @@ describe('ingredients: the choice call sees images only', () => {
 })
 
 describe('ingredients: plain checks on the chosen ingredients', () => {
-  const accept = (list) => acceptIngredients({ ingredients: list }, { candidates: offered })
+  const accept = (list) => acceptIngredients(withTraits(list), { candidates: offered })
 
   it('keeps up to 3 well-formed ingredients; zero is a valid answer; a missing list is a failed attempt', () => {
-    expect(accept([good('i1'), good('i3', { object: 'red glass bowl', source_shows: 'a pool of deep red glass beads on a gallery floor', borrow: 'deep red pooled glass', why: 'The bowl holds the same deep red pooled glass as the sculpture.' })]).ingredients.map((entry) => entry.candidate.id)).toEqual(['i1', 'i3'])
-    expect(accept([])).toEqual({ ingredients: [], rejected: [] })
+    expect(accept([good('i1'), good('i3', { object: 'red glass bowl', trait_id: 't2', source_shows: 'a pool of deep red glass beads on a gallery floor', source_subject: 'pool of glass beads', shows_trait: 'red and white beads laid in diagonal stripes', why: 'The bowl holds the same red and white diagonal stripes as the bead pool.' })]).ingredients.map((entry) => entry.candidate.id)).toEqual(['i1', 'i3'])
+    expect(accept([])).toMatchObject({ ingredients: [], rejected: [] })
     expect(() => acceptIngredients({}, { candidates: offered })).toThrow(/ingredients/)
     expect(MAX_INGREDIENTS).toBe(3)
   })
 
   it('drops unknown ids, repeats, a fourth pick and a third X post', () => {
-    const result = accept([good('zz'), good('i2', { object: 'paper lantern' }), good('i2'), good('i4', { object: 'brass bell' }), good('i5', { object: 'clay jug' }), good('i1', { object: 'tin whistle' }), good('i3', { object: 'glass bowl' })])
+    const result = accept([good('zz'), good('i2', { object: 'paper lantern' }), good('i2', { trait_id: 't2' }), good('i4', { object: 'brass bell', trait_id: 't2' }), good('i5', { object: 'clay jug', trait_id: 't3' }), good('i1', { object: 'tin whistle', trait_id: 't4' }), good('i3', { object: 'glass bowl', trait_id: 't5' })])
     expect(result.ingredients.map((entry) => entry.candidate.id)).toEqual(['i2', 'i4', 'i1'])
     expect(result.rejected).toEqual([
       { candidate_id: null, check: 'not-offered' }, { candidate_id: 'i2', check: 'same-source-twice' },
@@ -119,11 +127,10 @@ describe('ingredients: plain checks on the chosen ingredients', () => {
     expect(checks(good('i1', { object: 'warm texture' }))).toEqual(['generic-object'])
     expect(checks(good('i1', { object: 'framed poster of the sculpture' }))).toEqual(['literal-copy'])
     expect(checks(good('i1', { object: 'small screen showing the video' }))).toEqual(['literal-copy'])
-    expect(checks(good('i1', { borrow: 'the whole image composition' }))).toEqual(['literal-copy'])
+    expect(checks(good('i1', { shows_trait: 'the whole image composition of coils' }))).toEqual(['literal-copy'])
     expect(checks(good('i1', { why: 'The kettle is the one named in the song title.' }))).toEqual(['cites-title'])
     expect(checks(good('i1', { object: 'copper kettle', why: 'The copper kettle sings like the song.' }))).toEqual(['title-pun'])
     expect(checks(good('i1', { source_shows: 'music' }))).toEqual(['no-source-description'])
-    expect(checks(good('i1', { borrow_kind: 'vibe' }))).toEqual(['not-visual'])
     expect(checks(good('i1', { object: 'a very long and winding description of a lantern that keeps going on' }))).toEqual(['object-not-compact'])
   })
 })
@@ -131,8 +138,8 @@ describe('ingredients: plain checks on the chosen ingredients', () => {
 describe('ingredients: brief, image prompt and map plant and find each one', () => {
   const source = { url: 'https://x.com/a/status/1', author: 'a', text: 't', title: 't', image: { width: 800, height: 600 } }
   const ingredients = [
-    { id: 'i1', object: 'coiled copper lantern', borrow: 'tight copper coil spiralling upward', borrow_kind: 'form' },
-    { id: 'i2', object: 'striped paper kite', borrow: 'red and white diagonal stripes', borrow_kind: 'pattern' },
+    { id: 'i1', object: 'coiled copper lantern', trait_id: 't1', trait: 'tight upward copper coil wrapped around a pole' },
+    { id: 'i2', object: 'striped paper kite', trait_id: 't2', trait: 'red and white diagonal stripes on canvas awnings' },
   ]
 
   it('without ingredients every request is byte-identical to today', async () => {
@@ -288,7 +295,7 @@ describe('ingredients: the whole build', () => {
   const yt = (id, extra = {}) => ({ channel: 'youtube-like', url: `https://www.youtube.com/watch?v=${id}`, fallback_urls: [], title: `video ${id}`, text: '', note_date: '2026-10-20', ...extra })
   const fakeSource = async (candidate) => loadSource(candidate, { fetchImage: async () => picture(380, 310, '#f26b3a').jpeg().toBuffer() })
   const fakeVerify = async (candidate) => ({ ...candidate, media: { kind: candidate.channel === 'youtube-like' ? 'youtube' : 'image', url: candidate.url }, image: { url: 'https://i.ytimg.com/vi/x/hqdefault.jpg', width: 480, height: 360, jpeg: await jpeg(480, 360, '#224466') } })
-  const choice = { ingredients: [good('i1'), good('i2', { object: 'striped paper kite', borrow: 'red and white diagonal stripes', borrow_kind: 'pattern', why: 'The kite carries the same red and white diagonal stripes as the awning.' })] }
+  const choice = withTraits([good('i1'), good('i2', { object: 'striped paper kite', trait_id: 't2', source_shows: 'a red and white striped awning over a shop window', source_subject: 'shop awning', shows_trait: 'red and white diagonal stripes on the awning canvas', why: 'The kite carries the same red and white diagonal stripes as the awning.' })])
   const mapWith = async (planted) => ({ ...(await readFixture('map.json')), planted_objects: planted })
 
   async function workspace({ ingredients = choice, map = null, supporting = null } = {}) {
@@ -335,7 +342,7 @@ describe('ingredients: the whole build', () => {
     expect(press.image_prompt).toMatch(/striped paper kite/)
     expect(press.ingredients_run.status).toBe('found')
     expect(press.ingredients_run.planted.map((entry) => [entry.candidate_id, entry.object, entry.found])).toEqual([['i1', 'coiled copper lantern', true], ['i2', 'striped paper kite', true]])
-    expect(press.ingredients_run.planted[0]).toMatchObject({ borrow: 'tight copper coil spiralling upward', borrow_kind: 'form', url: expect.stringMatching(/^https:/) })
+    expect(press.ingredients_run.planted[0]).toMatchObject({ trait_id: 't1', trait: 'tight upward copper coil wrapped around a pole', shows_trait: 'copper wire wound in a tight upward coil', url: expect.stringMatching(/^https:/) })
     expect(press.supporting.map((entry) => entry.ingredient)).toEqual([true, true])
     expect(press.supporting_run).toBeUndefined()
     const ledger = await on.store.getJson(LEDGER_KEY)
