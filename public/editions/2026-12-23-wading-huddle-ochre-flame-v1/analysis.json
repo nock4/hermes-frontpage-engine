@@ -1,0 +1,103 @@
+{
+  "analysis_id": "analysis-2026-12-23-wading-huddle-ochre-flame-v1",
+  "edition_id": "2026-12-23-wading-huddle-ochre-flame-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A distressed, torn-edged painted plate shows a linked line of vintage-swimsuit bathers wading through sunlit shallows, with a pale island fortress on the horizon and an orange flame-like cloud in the blue sky. A patchwork paper kite bearing a serene face flies in the upper right, a coral-crusted broken column stands at far left, and a lone swimmer wades at right.",
+  "usable_surfaces": [
+    "linked bather group silhouette",
+    "patchwork face kite",
+    "coral-crusted column stub",
+    "orange flame cloud",
+    "horizon island fortress",
+    "foamy shallow water band",
+    "torn paper border",
+    "lone wading swimmer"
+  ],
+  "detected_objects": [
+    {
+      "label": "Linked huddle of wading bathers cut off by the shallows",
+      "artifact_type": "torn-paper-figure-mass",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.14,
+        "y": 0.435,
+        "w": 0.66,
+        "h": 0.43
+      },
+      "polygon": [
+        [
+          0.143,
+          0.81
+        ],
+        [
+          0.155,
+          0.595
+        ],
+        [
+          0.197,
+          0.446
+        ],
+        [
+          0.26,
+          0.5
+        ],
+        [
+          0.353,
+          0.436
+        ],
+        [
+          0.419,
+          0.446
+        ],
+        [
+          0.514,
+          0.478
+        ],
+        [
+          0.598,
+          0.484
+        ],
+        [
+          0.694,
+          0.48
+        ],
+        [
+          0.772,
+          0.595
+        ],
+        [
+          0.798,
+          0.797
+        ],
+        [
+          0.748,
+          0.84
+        ],
+        [
+          0.598,
+          0.861
+        ],
+        [
+          0.419,
+          0.85
+        ],
+        [
+          0.269,
+          0.85
+        ],
+        [
+          0.155,
+          0.829
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "Six bathers with arms linked across shoulders form one continuous silhouette, cut off at the thighs by white foamy waterline. Faces are softly smudged and painterly. Flaking, torn-paper texture runs through the plate, though the figure edges themselves read as painted rather than knife-torn."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}

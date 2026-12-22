@@ -1,0 +1,184 @@
+{
+  "built_at": "2026-12-22T11:20:08.452Z",
+  "go_live_at": "2026-12-23T09:00:00.000Z",
+  "source_key": "tweet:2134297450764763435",
+  "source_url": "https://x.com/manta_timing/status/2134297450764763435",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@manta_timing: fambly: A weathered wall-mounted painting of seven smudge-faced bathers in swimwear wading shoulder to shoulder through pale blue shallows under a cloud-dotted summer sky.; Source observation to recompose: linked frieze of wading bathers cropped at the shins by water; Source observation to recompose: effaced faces with rosy cheeks and red lips; Source observation to recompose: muscular hunched man in black briefs beside a laughing woman in cream;…\nSOURCE-ASPECT NOTE: measured source is square (1024x1024); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nSun-chalked seaside mural: wide frontal plate, square-on like a painted wall inside weathered beige plaster. Frieze split by open sea: the torn-edged wading huddle of smudge-faced bathers dominates center, one muscled straggler drifting far right. Pale cream block floats on the horizon under an ochre flame-cloud. Cerulean, cream, tan skin, magenta, orange; flat noon light, palette-knife scumble, white drip strokes. A patchwork paper face kite of torn skin-tone scraps and magenta squares, about 10% of frame, flies upper right; a coral-crusted broken column stub, about 8%, stands in left shallows.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through horizontal frieze split by open sea / wide frontal plate, square-on like a painted wall, no perspective tilt. dense central bather huddle with a lone straggler isolated far right; cream slab lowered to the horizon under the ochre flame-cloud.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: torn-edged wading huddle of smudge-faced bathers cut off by the shallows. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nPLANTED\nAlso plant 2 smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), about 6-12% of the image area (at least 15% of the image width and 20% of its height), with no side more than 40% of the image width or height, each in an open area of the composition, clear of the lead feature's body:\n1. patchwork paper face kite, borrowing patchwork of torn skin-tone face scraps with magenta squares (pattern).\n2. coral-crusted broken column stub, borrowing broken classical column crusted with bright orange coral (object).\nRender each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.\nBorrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.\nLIMITS\nflat, even noon daylight with no cast shadows and a chalky high-key glare; materials: gouache and chalk pastel on plaster; palette-knife smeared pigment; torn paper collage edges; water-stained beige render; palette: cerulean and chalk white ground with tan-skin masses, magenta and orange accents, cream and ochre highlights, beige plaster frame. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no legible signage or lettering in the sky shape no sharp facial features; faces stay smudged and anonymous",
+  "model_calls": [
+    {
+      "step": "ingredients",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 43267,
+      "ok": true
+    },
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 77630,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 23045,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 44144,
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "ingredients_run": {
+    "status": "found",
+    "notes": [],
+    "rejected": [],
+    "planted": [
+      {
+        "candidate_id": "i5",
+        "key": "tweet:2132482491328180396",
+        "family": [
+          "tweet:2132482491328180396"
+        ],
+        "channel": "x-bookmark",
+        "url": "https://x.com/manta_timing/status/2132482491328180396",
+        "note_date": "2026-12-19",
+        "borrow": "patchwork of torn skin-tone face scraps with magenta squares",
+        "borrow_kind": "pattern",
+        "object": "patchwork paper face kite",
+        "source_shows": "Collage on white paper of cut-out painted face fragments in skin tones, interspersed with bright magenta patches, loosely stacked.",
+        "found": true
+      },
+      {
+        "candidate_id": "i7",
+        "key": "youtube.com/watch/f-6lszjwq98",
+        "family": [
+          "youtube.com/watch/f-6lszjwq98"
+        ],
+        "channel": "youtube-like",
+        "url": "https://www.youtube.com/watch?v=f-6lSzJWq98",
+        "note_date": "2026-10-23",
+        "borrow": "broken classical column crusted with bright orange coral",
+        "borrow_kind": "object",
+        "object": "coral-crusted broken column stub",
+        "source_shows": "Underwater CGI scene with sunken Greek columns and ruins, dolphins, a whale, bright coral reef and checkered floor.",
+        "found": true
+      }
+    ],
+    "anchor_overlap": "polygon",
+    "audit": {
+      "considered": 517,
+      "blocked": 32,
+      "no_media": 581,
+      "reserved": 7,
+      "duplicate": 0,
+      "nominated": 16,
+      "verified": 12,
+      "offered": 8,
+      "media_failed": [
+        "youtube.com/watch/mrariizllbs: https://www.youtube.com/watch?v=mRarIiZllbs: YouTube video is not embeddable",
+        "artic.edu/artworks/122010/red-doors: https://www.artic.edu/artworks/122010/red-doors: image HTTP 403",
+        "artic.edu/artworks/146989/clown-torture: https://www.artic.edu/artworks/146989/clown-torture: too many redirects",
+        "youtube.com/watch/4riqmsn4qgu: https://www.youtube.com/watch?v=4Riqmsn4qGU: YouTube video is not embeddable"
+      ],
+      "shortlist": [
+        {
+          "id": "i1",
+          "key": "tweet:2131221842916680007",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 1
+        },
+        {
+          "id": "i2",
+          "key": "youtube.com/watch/frmreoriaek",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 36
+        },
+        {
+          "id": "i3",
+          "key": "youtube.com/watch/y-6rcuuktd8",
+          "channel": "youtube-like",
+          "note_date": "2026-11-01",
+          "date_days": 49
+        },
+        {
+          "id": "i4",
+          "key": "artic.edu/artworks/267240/contemporary-american-sculpture",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 69
+        },
+        {
+          "id": "i5",
+          "key": "tweet:2132482491328180396",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 1
+        },
+        {
+          "id": "i6",
+          "key": "youtube.com/watch/parvrhre9xy",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 36
+        },
+        {
+          "id": "i7",
+          "key": "youtube.com/watch/f-6lszjwq98",
+          "channel": "youtube-like",
+          "note_date": "2026-10-23",
+          "date_days": 58
+        },
+        {
+          "id": "i8",
+          "key": "artic.edu/artworks/8633/hero-construction",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 69
+        }
+      ]
+    }
+  },
+  "supporting": [
+    {
+      "key": "tweet:2132482491328180396",
+      "family": [
+        "tweet:2132482491328180396"
+      ],
+      "channel": "x-bookmark",
+      "url": "https://x.com/manta_timing/status/2132482491328180396",
+      "artifact_id": "module-patchwork-paper-diamond-kite-with-cl",
+      "mark": "Patchwork paper diamond kite with closed-eyed face and ribbon tails",
+      "object": "patchwork paper face kite",
+      "reason": "The kite's surface of stitched-together painted face fragments and hot-pink squares directly echoes the source's distinctive cut-face patchwork.",
+      "source_shows": "Collage on white paper of cut-out painted face fragments in skin tones, interspersed with bright magenta patches, loosely stacked.",
+      "visual_link": "pattern",
+      "ingredient": true,
+      "borrowed": "patchwork of torn skin-tone face scraps with magenta squares"
+    },
+    {
+      "key": "youtube.com/watch/f-6lszjwq98",
+      "family": [
+        "youtube.com/watch/f-6lszjwq98"
+      ],
+      "channel": "youtube-like",
+      "url": "https://www.youtube.com/watch?v=f-6lSzJWq98",
+      "artifact_id": "module-broken-fluted-white-column-stub-crus",
+      "mark": "Broken fluted white column stub crusted with orange coral",
+      "object": "coral-crusted broken column stub",
+      "reason": "A fluted white column fragment covered in vivid reef coral, rising from the blue water, is the source's signature sunken-ruin motif.",
+      "source_shows": "Underwater CGI scene with sunken Greek columns and ruins, dolphins, a whale, bright coral reef and checkered floor.",
+      "visual_link": "object",
+      "ingredient": true,
+      "borrowed": "broken classical column crusted with bright orange coral"
+    }
+  ]
+}

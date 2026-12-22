@@ -1,0 +1,111 @@
+{
+  "enhancement_plan_id": "enhance-2026-12-23-wading-huddle-ochre-flame-v1",
+  "edition_id": "2026-12-23-wading-huddle-ochre-flame-v1",
+  "derived_from": {
+    "interpretation_id": "interp-2026-12-23-wading-huddle-ochre-flame-v1"
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "primary_behavior": "mechanical-reveal-system",
+    "scene_wide_behavior": "cabinet-drawer-behavior",
+    "choreography_rule": "anchor-and-satellites"
+  },
+  "bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "runtime_safe_subset": [
+    "mechanical-reveal-system",
+    "warped-paper-fragment",
+    "threshold-scan-reveal",
+    "restoration-scan"
+  ],
+  "future_only_subset": [],
+  "rejected": [
+    {
+      "technique": "light-path-reveal",
+      "reason": "Rejected by interpretation behavior rule: light-path-reaction"
+    },
+    {
+      "technique": "light-path-reveal",
+      "reason": "Object-native scenes should anchor interaction to discrete artifacts before environmental field effects."
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "hero-linked-huddle-of-wading-bathers-cut-",
+      "target_kind": "artifact",
+      "artifact_id": "hero-linked-huddle-of-wading-bathers-cut-",
+      "priority": 1,
+      "techniques": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ],
+      "source_classes": [
+        "social",
+        "tweet"
+      ],
+      "activation": {
+        "hover": true,
+        "click": true,
+        "drag": false,
+        "hold": false
+      },
+      "reason": "Artifact candidate (torn-paper-figure-mass) selected from interpretation."
+    },
+    {
+      "target_id": "module-patchwork-paper-diamond-kite-with-cl",
+      "target_kind": "artifact",
+      "artifact_id": "module-patchwork-paper-diamond-kite-with-cl",
+      "priority": 2,
+      "techniques": [
+        "warped-paper-fragment",
+        "threshold-scan-reveal"
+      ],
+      "source_classes": [
+        "social",
+        "tweet"
+      ],
+      "activation": {
+        "hover": true,
+        "click": true,
+        "drag": false,
+        "hold": false
+      },
+      "reason": "Artifact candidate (paper-face-kite) selected from interpretation."
+    },
+    {
+      "target_id": "module-broken-fluted-white-column-stub-crus",
+      "target_kind": "artifact",
+      "artifact_id": "module-broken-fluted-white-column-stub-crus",
+      "priority": 3,
+      "techniques": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ],
+      "source_classes": [
+        "video",
+        "youtube"
+      ],
+      "activation": {
+        "hover": true,
+        "click": true,
+        "drag": false,
+        "hold": false
+      },
+      "reason": "Artifact candidate (coral-crusted-column-stub) selected from interpretation."
+    }
+  ],
+  "global_recommendation": [
+    "mechanical-reveal-system",
+    "warped-paper-fragment",
+    "threshold-scan-reveal"
+  ],
+  "runtime_note": "Generated automatically from 3 artifacts and scene family heuristics."
+}

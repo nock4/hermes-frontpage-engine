@@ -1,0 +1,184 @@
+{
+  "interpretation_id": "interp-2026-12-23-wading-huddle-ochre-flame-v1",
+  "edition_id": "2026-12-23-wading-huddle-ochre-flame-v1",
+  "plate_read_timestamp": "2026-12-22T11:20:08.452Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A distressed, torn-edged painted plate shows a linked line of vintage-swimsuit bathers wading through sunlit shallows, with a pale island fortress on the horizon and an orange flame-like cloud in the blue sky. A patchwork paper kite bearing a serene face flies in the upper right, a coral-crusted broken column stands at far left, and a lone swimmer wades at right.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "sunlit, nostalgic, faintly uncanny family holiday memory",
+      "A distressed, torn-edged painted plate shows a linked line of vintage-swimsuit bathers wading through sunlit shallows, with a pale island fortress on the horizon and an orange flame-like cloud in the blue sky. A patchwork paper kite bearing a serene face flies in the upper right, a coral-crusted broken column stands at far left, and a lone swimmer wades at right.",
+      "wading-huddle",
+      "effaced-faces",
+      "torn-paper-edges"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Linked huddle of wading bathers cut off by the shallows",
+      "Patchwork paper diamond kite with closed-eyed face and ribbon tails",
+      "Broken fluted white column stub crusted with orange coral"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "water",
+      "paint"
+    ],
+    "dominant_structures": [
+      "chalked-seaside-mural-wading-huddle-ochre-flame-plaster",
+      "torn-edged wading huddle of smudge-faced bathers cut off by the shallows",
+      "linked bather group silhouette",
+      "patchwork face kite",
+      "coral-crusted column stub",
+      "orange flame cloud",
+      "horizon island fortress",
+      "foamy shallow water band"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: chalked-seaside-mural-wading-huddle-ochre-flame-plaster.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-linked-huddle-of-wading-bathers-cut-",
+      "kind": "hero",
+      "type": "torn-paper-figure-mass",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.14,
+        "y": 0.435,
+        "w": 0.66,
+        "h": 0.43
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-patchwork-paper-diamond-kite-with-cl",
+      "kind": "module",
+      "type": "paper-face-kite",
+      "strength": 0.75,
+      "bounds": {
+        "x": 0.738,
+        "y": 0.023,
+        "w": 0.225,
+        "h": 0.335
+      },
+      "supports": [
+        "warped-paper-fragment",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-broken-fluted-white-column-stub-crus",
+      "kind": "module",
+      "type": "coral-crusted-column-stub",
+      "strength": 0.72,
+      "bounds": {
+        "x": 0.0105,
+        "y": 0.553,
+        "w": 0.123,
+        "h": 0.33
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-linked-huddle-of-wading-bathers-cut--surface",
+      "surface_type": "paper",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.14,
+        "y": 0.435,
+        "w": 0.66,
+        "h": 0.43
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-patchwork-paper-diamond-kite-with-cl-surface",
+      "surface_type": "paper",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.738,
+        "y": 0.023,
+        "w": 0.225,
+        "h": 0.335
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "warped-paper-fragment",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-broken-fluted-white-column-stub-crus-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.0105,
+        "y": 0.553,
+        "w": 0.123,
+        "h": 0.33
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 3 artifacts and scene family heuristics."
+  ]
+}
