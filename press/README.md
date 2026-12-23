@@ -23,6 +23,7 @@ pick -> brief -> plate -> map -> assemble -> write -> smoke -> park -> push -> t
 | park | Schedules it for 4:00 AM Detroit time | 0 |
 | push | One commit and `git push` | 0 |
 | tell | One Telegram message | 0 |
+| landed | After go-live: checks the site serves it, screenshots it, one Telegram photo | 0 |
 
 A normal run makes three model calls, all through Hermes on this Mac:
 
@@ -177,6 +178,62 @@ Each run builds at most one edition: the earliest date from today to
 today + `PRESS_LOOKAHEAD_DAYS` (default 1) that has none. Building tomorrow's
 edition a day early is what gives a failed run a day to be rerun.
 
+## The landed message
+
+Every `run` (and `flip`), after flipping, looks at the edition readers see
+now: the manifest plus any parked edition whose go-live time has passed. If
+that current edition has never been announced, the press:
+
+1. fetches `<site>/editions/index.json` (site: `PRESS_SITE_URL`, default
+   `https://daily.nockgarden.com`) and checks `current_edition_id` is that
+   edition, trying 3 times 20 s apart;
+2. opens the home page in headless Chromium at 1440x900, waits for the
+   edition's plate image and its marks (`button.artifact`), counts the marks
+   and takes a JPEG screenshot (under 5 MB);
+3. sends one Telegram `sendPhoto` with the caption
+
+   ```
+   Live now: Wed, Dec 23: "<title>"
+   https://daily.nockgarden.com/
+   3 source windows
+   Source: <anchor url>
+   Supporting: <url>        (one line per supporting source)
+   ```
+
+Fallbacks (none of them fail the run):
+
+- site not serving it: one text warning naming what the site serves instead,
+  then quiet retries on the next runs; after 3 attempts it gives up (no
+  further message). A later attempt that succeeds still sends the photo.
+- browser fails (no marks, plate never loads, Chromium won't start): the
+  caption goes out as a text message with `Warning: no screenshot: <reason>.`
+- photo upload fails: the caption goes out as text with a note.
+- Telegram down: nothing is marked; it retries next run (3 attempts).
+- no `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID`: nothing at all (no site or
+  browser check, no state written).
+
+What has been announced lives in `press/data/state.json` under
+`landed.editions` (`announced`, `seeded`, `superseded`, `given-up`). After a
+missed run only the current edition is announced; older ones that went live
+meanwhile are marked `superseded` without a message.
+
+First run with no `landed` state (first deploy): every edition already live is
+marked `seeded` and not announced, except the current edition when it went
+live today (Detroit date), which is announced once. So deploying never sends a
+backlog; at most today's edition.
+
+Shadow runs announce too, tagged `[shadow]`; point `PRESS_SITE_URL` at the
+branch preview or the site check will warn.
+
+To try it without sending anything:
+
+```bash
+env -u TELEGRAM_BOT_TOKEN npm run press -- landed-check --out /tmp/landed.jpg
+```
+
+It prints the would-be caption, the site result and the mark count, and writes
+the screenshot; it never sends and never writes press state.
+
 ## Publishing, and shadow runs
 
 The branch of the checkout the press runs in decides what a push means:
@@ -201,7 +258,7 @@ public/editions/<edition-id>/    one edition package
 public/press/parked.json         built editions waiting for their go-live time
 press/data/ledger.json           sources already used or ruled out (committed)
 press/data/candidates.json       saved bookmarks read from the vault (not committed)
-press/data/state.json            last failure notice, to avoid repeats (not committed)
+press/data/state.json            last failure notice and announced editions, to avoid repeats (not committed)
 press/data/supporting.json       supporting-lane notes read from the vault (flag on only; not committed)
 ```
 
@@ -214,6 +271,7 @@ npm run press -- run       # flip, then build if a date is missing
 npm run press -- build --date 2026-11-12
 npm run press -- flip
 npm run press -- status
+npm run press -- landed-check [--edition <id>] [--out <file.jpg>]   # no Telegram, no state
 npx tsx press/admin.mjs seed-ledger --from public/editions --dry-run
 PRESS_VAULT=<vault dir> npm run press:sync -- --dry-run
 ```
@@ -227,7 +285,7 @@ PRESS_VAULT=<vault dir> npm run press:sync -- --dry-run
 | `PRESS_HERMES_PROFILE` | Hermes profile whose models are used (default `frontpage`) |
 | `PRESS_HERMES_BIN`, `PRESS_HERMES_PYTHON`, `HERMES_AGENT_DIR` | Where Hermes lives, if not `~/.local/bin/hermes` and `~/Projects/hermes/hermes-agent` |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Where the one message goes |
-| `PRESS_SITE_URL` | If set, `flip` checks the public site after an edition goes live |
+| `PRESS_SITE_URL` | Public site the landed message checks and links (default `https://daily.nockgarden.com`). If set, `flip` also checks it right after folding an edition in |
 | `PRESS_SEED_INDEX` | Manifest file to start from when a `local:` directory has none |
 | `PRESS_LOOKAHEAD_DAYS` | How many days ahead to keep built (default 1) |
 | `PRESS_REPLAY_DIR` | Answer every model call from recorded files (`brief.json`, `map.json`, `plate.png`) |

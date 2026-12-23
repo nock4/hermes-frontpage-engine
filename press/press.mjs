@@ -7,6 +7,8 @@
 //   tsx press/press.mjs build    build only   [--date YYYY-MM-DD]
 //   tsx press/press.mjs flip     flip only
 //   tsx press/press.mjs status   show what is live, parked and queued
+//   tsx press/press.mjs landed-check [--edition ID] [--out FILE]
+//                                check the site and screenshot it; sends nothing
 //
 // Configuration is environment only; see press/README.md.
 
@@ -15,13 +17,13 @@ import fs from 'node:fs/promises'
 import { INDEX_KEY, PARKED_KEY, normalizeParked } from '../shared/edition-index.js'
 import { currentBranch, publish } from './lib/git.mjs'
 import { ingredientsEnabled } from './lib/ingredients.mjs'
+import { announceLanded, previewLanded } from './lib/landed.mjs'
 import { createModels } from './lib/models.mjs'
 import { CANDIDATES_KEY, LEDGER_KEY, normalizeLedger, orderCandidates } from './lib/pick.mjs'
 import { build, builtMessage, failedMessage, flip, shouldTellFailure } from './lib/run.mjs'
 import { storeFromEnv } from './lib/store.mjs'
 import { supportingEnabled } from './lib/supporting.mjs'
 import { tell } from './lib/telegram.mjs'
-import { sendMorningPost } from './lib/morning.mjs'
 import { localDate } from './lib/time.mjs'
 
 function option(args, name) {
@@ -77,6 +79,12 @@ async function main() {
     return
   }
 
+  if (command === 'landed-check') {
+    const checked = await previewLanded({ store, now, env, editionId: option(args, '--edition'), out: option(args, '--out') })
+    console.log(JSON.stringify(checked, null, 2))
+    return
+  }
+
   if ((command === 'run' || command === 'flip') && shadow) console.log('press: shadow run, manifest left alone')
   if ((command === 'run' || command === 'flip') && !shadow) {
     const flipped = await flip({ store, now, seedIndex, siteUrl })
@@ -86,10 +94,11 @@ async function main() {
       await say(`Frontpage live check failed for ${flipped.current}: ${flipped.site}`)
       process.exitCode = 1
     }
-    if (flipped.applied.includes(flipped.current)) {
-      const morning = await sendMorningPost({ store, editionId: flipped.current })
-      console.log(`press: morning ${JSON.stringify(morning)}`)
-    }
+  }
+  if (command === 'run' || command === 'flip') {
+    // Once per edition: the site serves it, here is the screenshot. Never throws.
+    const landed = await announceLanded({ store, now, env, shadow })
+    console.log(`press: landed ${JSON.stringify(landed)}`)
   }
   if (command === 'flip') return finish()
 
@@ -120,7 +129,7 @@ async function main() {
     return
   }
 
-  throw new Error(`Unknown command "${command}". Use run, build, flip or status.`)
+  throw new Error(`Unknown command "${command}". Use run, build, flip, status or landed-check.`)
 }
 
 main().catch((error) => {
