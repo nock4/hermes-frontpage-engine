@@ -1,0 +1,107 @@
+{
+  "analysis_id": "analysis-2026-12-24-rabbit-canopy-windswept-bonsai-v1",
+  "edition_id": "2026-12-24-rabbit-canopy-windswept-bonsai-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A woodblock-style landscape where a grinning cartoon rabbit head rises from a twisting bonsai trunk, its swept-back ears merging into a vast windswept pine canopy across the sky. A gloved hand points toward it from the swirling clouds at left, while a horned green oni mask peers over a hill and a terraced penjing islet sits among rolling striped hills, with two mossy spheres at lower right.",
+  "usable_surfaces": [
+    "rabbit face and grin",
+    "windswept bonsai canopy",
+    "twisting trunk and roots",
+    "oni mask on hill",
+    "terraced stone islet",
+    "pointing gloved hand",
+    "mossy spheres",
+    "swirling clouds"
+  ],
+  "detected_objects": [
+    {
+      "label": "grinning rabbit head with ears merging into windswept bonsai canopy",
+      "artifact_type": "hybrid-silhouette-gesture",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.479,
+        "y": 0.039,
+        "w": 0.322,
+        "h": 0.518
+      },
+      "polygon": [
+        [
+          0.482,
+          0.376
+        ],
+        [
+          0.514,
+          0.313
+        ],
+        [
+          0.56,
+          0.244
+        ],
+        [
+          0.625,
+          0.186
+        ],
+        [
+          0.645,
+          0.117
+        ],
+        [
+          0.69,
+          0.039
+        ],
+        [
+          0.723,
+          0.059
+        ],
+        [
+          0.716,
+          0.166
+        ],
+        [
+          0.749,
+          0.234
+        ],
+        [
+          0.791,
+          0.322
+        ],
+        [
+          0.801,
+          0.41
+        ],
+        [
+          0.768,
+          0.459
+        ],
+        [
+          0.684,
+          0.508
+        ],
+        [
+          0.586,
+          0.557
+        ],
+        [
+          0.547,
+          0.527
+        ],
+        [
+          0.514,
+          0.459
+        ],
+        [
+          0.479,
+          0.42
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "A large grey-and-cream cartoon rabbit face with big eyes, buck teeth, a red tongue and whiskers sits centre-right. Its upswept ears flow directly into the green windswept pine canopy, and its neck continues into the gnarled bonsai trunk."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}

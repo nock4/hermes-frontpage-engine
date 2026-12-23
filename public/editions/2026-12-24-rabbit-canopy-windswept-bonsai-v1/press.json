@@ -1,0 +1,187 @@
+{
+  "built_at": "2026-12-23T11:20:07.537Z",
+  "go_live_at": "2026-12-24T09:00:00.000Z",
+  "source_key": "tweet:2135085802728071286",
+  "source_url": "https://x.com/gucci4mycat/status/2135085802728071286",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@gucci4mycat: Have you heard about ...... 111K?: A grainy ukiyo-e style woodblock print in which a grinning grey-green cartoon rabbit head, its long ears flaring like windswept foliage, grows out of a gnarled bonsai, while a white-gloved cartoon hand points at it from the left above mossy topiary orbs, blue-and-white porcelain pots on wooden stands, scroll clouds and banded hills.; Source observation to recompose: grey-green rabbit head with flame-like ears that read as bonsai canopy;…\nSOURCE-ASPECT NOTE: measured source is portrait/vertical (1732x2164); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nGrainy ukiyo-e woodblock plate, flat frontal, wide canopy-over-banded-hills archetype. A giant grey-green rabbit head grins red-mouthed, ears flaring sideways into a windswept bonsai canopy whose gnarled tan trunk roots into yellow-green-umber hill bands. Small white glove points from upper-left scroll clouds across parchment void. Two moss orbs drift lower right. Left on a hill ledge, a green oni mask with curved pink horns, about 8% of frame; lower center, a terraced penjing stone island with stepped tan cliffs, about 9%. Speckled blue sky, cobalt glaze accents, crisp keylines.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through wide horizontal canopy over banded landscape with open left sky / flat frontal woodblock plate, no perspective depth, stacked horizon bands. rabbit-ear canopy stretched across the upper frame rooted straight into…; left-center parchment void crossed by the small pointing glove.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: grinning rabbit head whose flame-like ears become the windswept bonsai canopy. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nPLANTED\nAlso plant 2 smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), about 6-12% of the image area (at least 15% of the image width and 20% of its height), with no side more than 40% of the image width or height, each in an open area of the composition, clear of the lead feature's body:\n1. pink-horned green oni mask, borrowing green face with two large curved pink horns (object).\n2. terraced island penjing stone, borrowing green island plateau with stepped tan cliff tiers (form).\nRender each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.\nBorrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.\nLIMITS\nflat even daylight of a woodblock print, color carried by pigment fields, small white highlight blots on rounded masses; materials: coarse speckled washi print grain; flat woodblock ink keylines; stippled moss pigment; tan driftwood-grain trunk; palette: speckled blue and parchment, sage-moss greens, tan ochre, single red mouth accent, cobalt glaze notes. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no pots on wooden stands or display tables no legible signatures, seals or cartouche text",
+  "model_calls": [
+    {
+      "step": "ingredients",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 41811,
+      "ok": true
+    },
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 62764,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 23287,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 50152,
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "ingredients_run": {
+    "status": "found",
+    "notes": [],
+    "rejected": [],
+    "planted": [
+      {
+        "candidate_id": "i5",
+        "key": "tweet:2130715973036765640",
+        "family": [
+          "tweet:2130715973036765640"
+        ],
+        "channel": "x-bookmark",
+        "url": "https://x.com/ror_fly/status/2130715973036765640",
+        "note_date": "2026-12-19",
+        "borrow": "green face with two large curved pink horns",
+        "borrow_kind": "object",
+        "object": "pink-horned green oni mask",
+        "source_shows": "Red-yellow Japanese poster with a green face wearing sunglasses and two large pink horns, American flag, spiked orange headdress below.",
+        "found": true
+      },
+      {
+        "candidate_id": "i8",
+        "key": "tweet:2131259457564991518",
+        "family": [
+          "tweet:2131259457564991518"
+        ],
+        "channel": "x-bookmark",
+        "url": "https://x.com/ikazombie/status/2131259457564991518",
+        "note_date": "2026-12-19",
+        "borrow": "green island plateau with stepped tan cliff tiers",
+        "borrow_kind": "form",
+        "object": "terraced island penjing stone",
+        "source_shows": "Pixel-art green island with tan stepped cliff edges and winding paths, surrounded by dark blue sea, on a teal cover.",
+        "found": true
+      }
+    ],
+    "anchor_overlap": "polygon",
+    "audit": {
+      "considered": 519,
+      "blocked": 34,
+      "no_media": 582,
+      "reserved": 7,
+      "duplicate": 0,
+      "nominated": 16,
+      "verified": 9,
+      "offered": 8,
+      "media_failed": [
+        "youtube.com/watch/mrariizllbs: https://www.youtube.com/watch?v=mRarIiZllbs: YouTube video is not embeddable",
+        "artic.edu/artworks/229389/untitled-92: https://www.artic.edu/artworks/229389/untitled-92: too many redirects",
+        "youtube.com/watch/4riqmsn4qgu: https://www.youtube.com/watch?v=4Riqmsn4qGU: YouTube video is not embeddable",
+        "artic.edu/artworks/184100/sculpture-direct-iv: https://www.artic.edu/artworks/184100/sculpture-direct-iv: too many redirects",
+        "youtube.com/watch/b4dbmfkwdhg: https://www.youtube.com/watch?v=B4dBMfkwDHg: YouTube video is not embeddable",
+        "youtube.com/watch/kyphvhetruw: https://www.youtube.com/watch?v=kyPhvHEtRuw: YouTube video is not embeddable",
+        "artic.edu/artworks/146989/clown-torture: https://www.artic.edu/artworks/146989/clown-torture: too many redirects"
+      ],
+      "shortlist": [
+        {
+          "id": "i1",
+          "key": "tweet:2129880843527295190",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 4
+        },
+        {
+          "id": "i2",
+          "key": "hardreturn.bandcamp.com/track/idm-02",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 39
+        },
+        {
+          "id": "i3",
+          "key": "youtube.com/watch/y-6rcuuktd8",
+          "channel": "youtube-like",
+          "note_date": "2026-11-01",
+          "date_days": 52
+        },
+        {
+          "id": "i4",
+          "key": "artic.edu/artworks/269981/sharifa",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 72
+        },
+        {
+          "id": "i5",
+          "key": "tweet:2130715973036765640",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 4
+        },
+        {
+          "id": "i6",
+          "key": "youtube.com/watch/m-y4zqpgudu",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 39
+        },
+        {
+          "id": "i7",
+          "key": "youtube.com/watch/xuoi2-fbzcy",
+          "channel": "youtube-like",
+          "note_date": "2026-10-17",
+          "date_days": 67
+        },
+        {
+          "id": "i8",
+          "key": "tweet:2131259457564991518",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 4
+        }
+      ]
+    }
+  },
+  "supporting": [
+    {
+      "key": "tweet:2130715973036765640",
+      "family": [
+        "tweet:2130715973036765640"
+      ],
+      "channel": "x-bookmark",
+      "url": "https://x.com/ror_fly/status/2130715973036765640",
+      "artifact_id": "module-green-oni-mask-with-pink-red-horns-p",
+      "mark": "green oni mask with pink-red horns peeking over hill",
+      "object": "pink-horned green oni mask",
+      "reason": "The flat green face crowned by two oversized pink horns matches the poster's central figure at a glance.",
+      "source_shows": "Red-yellow Japanese poster with a green face wearing sunglasses and two large pink horns, American flag, spiked orange headdress below.",
+      "visual_link": "object",
+      "ingredient": true,
+      "borrowed": "green face with two large curved pink horns"
+    },
+    {
+      "key": "tweet:2131259457564991518",
+      "family": [
+        "tweet:2131259457564991518"
+      ],
+      "channel": "x-bookmark",
+      "url": "https://x.com/ikazombie/status/2131259457564991518",
+      "artifact_id": "module-terraced-rocky-islet-with-miniature-",
+      "mark": "terraced rocky islet with miniature pines",
+      "object": "terraced island penjing stone",
+      "reason": "Its blocky stepped tan cliffs topped with flat green plateaus echo the island's distinctive layered map silhouette.",
+      "source_shows": "Pixel-art green island with tan stepped cliff edges and winding paths, surrounded by dark blue sea, on a teal cover.",
+      "visual_link": "form",
+      "ingredient": true,
+      "borrowed": "green island plateau with stepped tan cliff tiers"
+    }
+  ]
+}

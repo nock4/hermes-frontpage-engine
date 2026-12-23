@@ -1,0 +1,183 @@
+{
+  "interpretation_id": "interp-2026-12-24-rabbit-canopy-windswept-bonsai-v1",
+  "edition_id": "2026-12-24-rabbit-canopy-windswept-bonsai-v1",
+  "plate_read_timestamp": "2026-12-23T11:20:07.537Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [
+      "material-native"
+    ],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A woodblock-style landscape where a grinning cartoon rabbit head rises from a twisting bonsai trunk, its swept-back ears merging into a vast windswept pine canopy across the sky. A gloved hand points toward it from the swirling clouds at left, while a horned green oni mask peers over a hill and a terraced penjing islet sits among rolling striped hills, with two mossy spheres at lower right.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "mischievous, sunlit, gently absurd calm",
+      "A woodblock-style landscape where a grinning cartoon rabbit head rises from a twisting bonsai trunk, its swept-back ears merging into a vast windswept pine canopy across the sky. A gloved hand points toward it from the swirling clouds at left, while a horned green oni mask peers over a hill and a terraced penjing islet sits among rolling striped hills, with two mossy spheres at lower right.",
+      "ukiyo-e-grain",
+      "rabbit-canopy",
+      "gnarled-trunk"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "grinning rabbit head with ears merging into windswept bonsai canopy",
+      "green oni mask with pink-red horns peeking over hill",
+      "terraced rocky islet with miniature pines"
+    ],
+    "dominant_surfaces": [
+      "wood",
+      "paint"
+    ],
+    "dominant_structures": [
+      "woodblock-grain-rabbit-canopy-windswept-bonsai-scroll-cloud",
+      "grinning rabbit head whose flame-like ears become the windswept bonsai canopy",
+      "rabbit face and grin",
+      "windswept bonsai canopy",
+      "twisting trunk and roots",
+      "oni mask on hill",
+      "terraced stone islet",
+      "pointing gloved hand"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: woodblock-grain-rabbit-canopy-windswept-bonsai-scroll-cloud.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-grinning-rabbit-head-with-ears-mergi",
+      "kind": "hero",
+      "type": "hybrid-silhouette-gesture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.479,
+        "y": 0.039,
+        "w": 0.322,
+        "h": 0.518
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-green-oni-mask-with-pink-red-horns-p",
+      "kind": "module",
+      "type": "mask-object",
+      "strength": 0.75,
+      "bounds": {
+        "x": 0.023,
+        "y": 0.527,
+        "w": 0.166,
+        "h": 0.244
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-terraced-rocky-islet-with-miniature-",
+      "kind": "module",
+      "type": "penjing-stone",
+      "strength": 0.72,
+      "bounds": {
+        "x": 0.231,
+        "y": 0.684,
+        "w": 0.352,
+        "h": 0.278
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-grinning-rabbit-head-with-ears-mergi-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.479,
+        "y": 0.039,
+        "w": 0.322,
+        "h": 0.518
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-green-oni-mask-with-pink-red-horns-p-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.023,
+        "y": 0.527,
+        "w": 0.166,
+        "h": 0.244
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-terraced-rocky-islet-with-miniature--surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.231,
+        "y": 0.684,
+        "w": 0.352,
+        "h": 0.278
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 3 artifacts and scene family heuristics."
+  ]
+}
