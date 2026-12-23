@@ -23,7 +23,7 @@ pick -> brief -> plate -> map -> assemble -> write -> smoke -> park -> push -> t
 | park | Schedules it for 4:00 AM Detroit time | 0 |
 | push | One commit and `git push` | 0 |
 | tell | One Telegram message | 0 |
-| landed | After go-live: checks the site serves it, screenshots it, one Telegram photo | 0 |
+| landed | After go-live: checks the site serves it, screenshots it, one Telegram album (screenshot + anchor source image) | 0 |
 
 A normal run makes three model calls, all through Hermes on this Mac:
 
@@ -190,7 +190,10 @@ that current edition has never been announced, the press:
 2. opens the home page in headless Chromium at 1440x900, waits for the
    edition's plate image and its marks (`button.artifact`), counts the marks
    and takes a JPEG screenshot (under 5 MB);
-3. sends one Telegram `sendPhoto` with the caption
+3. sends one Telegram album (`sendMediaGroup`): the screenshot first, with
+   the caption, then the anchor's source image (the hero binding's
+   `source_visual.poster_asset_path`, JPEG or PNG, under 10 MB). With no
+   usable source image it sends the screenshot alone (`sendPhoto`). The caption:
 
    ```
    Live now: Wed, Dec 23: "<title>"
@@ -207,8 +210,11 @@ Fallbacks (none of them fail the run):
   further message). A later attempt that succeeds still sends the photo.
 - browser fails (no marks, plate never loads, Chromium won't start): the
   caption goes out as a text message with `Warning: no screenshot: <reason>.`
-- photo upload fails: the caption goes out as text with a note.
-- Telegram down: nothing is marked; it retries next run (3 attempts).
+- album upload fails: the screenshot alone goes out (`sendPhoto`); if that
+  fails too, the caption goes out as text with a note.
+- nothing reaches Telegram (it is down, or a network error such as a fetch
+  `TypeError`): a failed attempt, logged with its reason and kept in state;
+  the next run retries, up to 3 attempts in all.
 - no `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID`: nothing at all (no site or
   browser check, no state written).
 
@@ -231,8 +237,10 @@ To try it without sending anything:
 env -u TELEGRAM_BOT_TOKEN npm run press -- landed-check --out /tmp/landed.jpg
 ```
 
-It prints the would-be caption, the site result and the mark count, and writes
-the screenshot; it never sends and never writes press state.
+It prints the would-be caption, the site result, the mark count and what it
+would send, and writes the screenshot plus the source image (next to it as
+`landed-source.jpg`, or `--source-out <file>`); it never sends and never
+writes press state.
 
 ## Publishing, and shadow runs
 
@@ -271,7 +279,7 @@ npm run press -- run       # flip, then build if a date is missing
 npm run press -- build --date 2026-11-12
 npm run press -- flip
 npm run press -- status
-npm run press -- landed-check [--edition <id>] [--out <file.jpg>]   # no Telegram, no state
+npm run press -- landed-check [--edition <id>] [--out <file.jpg>] [--source-out <file>]   # no Telegram, no state
 npx tsx press/admin.mjs seed-ledger --from public/editions --dry-run
 PRESS_VAULT=<vault dir> npm run press:sync -- --dry-run
 ```

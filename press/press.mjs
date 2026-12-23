@@ -7,7 +7,7 @@
 //   tsx press/press.mjs build    build only   [--date YYYY-MM-DD]
 //   tsx press/press.mjs flip     flip only
 //   tsx press/press.mjs status   show what is live, parked and queued
-//   tsx press/press.mjs landed-check [--edition ID] [--out FILE]
+//   tsx press/press.mjs landed-check [--edition ID] [--out FILE] [--source-out FILE]
 //                                check the site and screenshot it; sends nothing
 //
 // Configuration is environment only; see press/README.md.
@@ -80,7 +80,7 @@ async function main() {
   }
 
   if (command === 'landed-check') {
-    const checked = await previewLanded({ store, now, env, editionId: option(args, '--edition'), out: option(args, '--out') })
+    const checked = await previewLanded({ store, now, env, editionId: option(args, '--edition'), out: option(args, '--out'), sourceOut: option(args, '--source-out') })
     console.log(JSON.stringify(checked, null, 2))
     return
   }
