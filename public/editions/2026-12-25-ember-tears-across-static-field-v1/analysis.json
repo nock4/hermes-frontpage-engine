@@ -1,0 +1,96 @@
+{
+  "analysis_id": "analysis-2026-12-25-ember-tears-across-static-field-v1",
+  "edition_id": "2026-12-25-ember-tears-across-static-field-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A tiled pixel-mosaic plate of saturated orange framed by a ragged olive, brown and violet glitch border. On the left, a large charcoal-black burst of splintered tiles explodes outward, trailing a horizontal smeared tear toward the center. A small golden tiled cube sits in the upper right and a black arcade-style pixel ghost stands in the lower right, each casting a dark shadow.",
+  "usable_surfaces": [
+    "open orange tiled field across center-right",
+    "horizontal glitch streak band through mid-height",
+    "ragged olive-violet border along top and bottom edges",
+    "dark burst core on left",
+    "shadow pools beside cube and ghost"
+  ],
+  "detected_objects": [
+    {
+      "label": "Charcoal pixel burst with horizontal shard tear trailing right",
+      "artifact_type": "glitch-burst-mark",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0,
+        "y": 0.09,
+        "w": 0.6,
+        "h": 0.74
+      },
+      "polygon": [
+        [
+          0,
+          0.27
+        ],
+        [
+          0.06,
+          0.12
+        ],
+        [
+          0.17,
+          0.1
+        ],
+        [
+          0.25,
+          0.15
+        ],
+        [
+          0.42,
+          0.1
+        ],
+        [
+          0.35,
+          0.3
+        ],
+        [
+          0.47,
+          0.4
+        ],
+        [
+          0.6,
+          0.5
+        ],
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.4,
+          0.66
+        ],
+        [
+          0.3,
+          0.8
+        ],
+        [
+          0.17,
+          0.82
+        ],
+        [
+          0.1,
+          0.7
+        ],
+        [
+          0,
+          0.62
+        ],
+        [
+          0.02,
+          0.45
+        ]
+      ],
+      "confidence": 0.9,
+      "visual_evidence": "Large near-black knot of fragmented tiles centered left of the image, with jagged radiating spikes and a long horizontal band of dark smears and white glitch slivers extending right to about 60% width. It is off-center and the largest dark focal mark, matching the planned anchor."
+    }
+  ],
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  }
+}

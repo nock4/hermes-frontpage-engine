@@ -1,0 +1,172 @@
+{
+  "built_at": "2026-12-24T11:20:07.506Z",
+  "go_live_at": "2026-12-25T09:00:00.000Z",
+  "source_key": "tweet:2135371049730474420",
+  "source_url": "https://x.com/cydr/status/2135371049730474420",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@cydr: cydr textures: A square glitch-art texture: a saturated vermilion-orange field of tiny pixel-sorted rectangles, with a dark, scorched, burst-like cluster of fractured shards just left of center.; dark fractured vortex knot as the single focal mass; radial burst of tiny shards fading into the orange field; horizontal white and black dash strokes scattered across the ground; edges dissolving into greener, busier static\nSOURCE-ASPECT NOTE: measured source is square (402x402); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nA molten vermilion glitch-mosaic field in an off-center vortex composition, seen as a flat frontal macro plate with no horizon. A scorched charcoal knot of shattered pixel shards sits at the left third, its radial scatter dragged into a long horizontal tear of white and black dashes. Olive and violet static crumbles along the top and bottom edges. Ember glow comes from within the tesserae. On the open right plain rest a yellow-tiled pixel cube and, well apart, a small black pixel ghost, each about 8% of the frame, ember-lit.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through off-center vortex knot with a horizontal tear trailing into open field / flat frontal macro plate, pixel mosaic seen edge to edge with no horizon. scorched knot pushed to the left third with its shards stretched into a…; quiet open vermilion plain on the right framed by bands of olive static….\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: scorched charcoal pixel knot with a horizontal shard tear. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nPLANTED\nAlso plant 2 smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), about 6-12% of the image area (at least 15% of the image width and 20% of its height), with no side more than 40% of the image width or height, each in an open area of the composition, clear of the lead feature's body:\n1. yellow-tiled pixel cube, borrowing tight grid of bright yellow square tiles (pattern).\n2. small black pixel ghost, borrowing black rounded cartoon ghost silhouette with wavy hem and eye holes (silhouette).\nRender each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.\nBorrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.\nLIMITS\neven ember glow radiating from within the orange ground, slightly dimmed and smoky at the scorched knot, with tiny white glints on dash slivers; materials: molten vermilion pixel tesserae; charred charcoal shard clusters; white and black enamel dash slivers; olive and violet static grit; palette: saturated vermilion-orange dominant, charcoal-brown core, white and black accents, sparse olive, violet and blue sparks. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no readable characters, numerals or codes hidden in the pixel noise no screens, monitors or device frames",
+  "model_calls": [
+    {
+      "step": "ingredients",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 43292,
+      "ok": true
+    },
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 65475,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 23437,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 44086,
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "ingredients_run": {
+    "status": "found",
+    "notes": [
+      "Plate ingredients: some planted marks could not be found or failed the mark checks; their windows were dropped."
+    ],
+    "rejected": [],
+    "planted": [
+      {
+        "candidate_id": "i2",
+        "key": "youtube.com/watch/iasbyiwczpa",
+        "family": [
+          "youtube.com/watch/iasbyiwczpa"
+        ],
+        "channel": "nts-like",
+        "url": "https://www.youtube.com/watch?v=iASBYiWcZPA",
+        "note_date": "2026-11-14",
+        "borrow": "tight grid of bright yellow square tiles",
+        "borrow_kind": "pattern",
+        "object": "yellow-tiled pixel cube",
+        "source_shows": "White card with two grids of bright yellow squares and red blackletter word between them, framed by olive side bars",
+        "found": true
+      },
+      {
+        "candidate_id": "i3",
+        "key": "youtube.com/watch/y-6rcuuktd8",
+        "family": [
+          "youtube.com/watch/y-6rcuuktd8"
+        ],
+        "channel": "youtube-like",
+        "url": "https://www.youtube.com/watch?v=y-6rcUUKTd8",
+        "note_date": "2026-11-01",
+        "borrow": "black rounded cartoon ghost silhouette with wavy hem and eye holes",
+        "borrow_kind": "silhouette",
+        "object": "small black pixel ghost",
+        "source_shows": "Game street scene with shopfronts and a walking man, bubbly title text, a black cartoon ghost silhouette, orange border",
+        "found": false,
+        "check": "too-small-for-phone-tap"
+      }
+    ],
+    "anchor_overlap": "polygon",
+    "audit": {
+      "considered": 519,
+      "blocked": 36,
+      "no_media": 582,
+      "reserved": 7,
+      "duplicate": 0,
+      "nominated": 16,
+      "verified": 11,
+      "offered": 8,
+      "media_failed": [
+        "youtube.com/watch/mrariizllbs: https://www.youtube.com/watch?v=mRarIiZllbs: YouTube video is not embeddable",
+        "youtube.com/watch/rve5krc1ki4: https://www.youtube.com/watch?v=rve5KRc1ki4: YouTube video is not embeddable",
+        "youtube.com/watch/pti1d1x9mlk: https://www.youtube.com/watch?v=PTi1d1x9Mlk: YouTube video is not embeddable",
+        "collection.cooperhewitt.org/objects/18325349: https://collection.cooperhewitt.org/objects/18325349/: page HTTP 403",
+        "youtube.com/watch/b4dbmfkwdhg: https://www.youtube.com/watch?v=B4dBMfkwDHg: YouTube video is not embeddable"
+      ],
+      "shortlist": [
+        {
+          "id": "i1",
+          "key": "tweet:2131321340569203183",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 4
+        },
+        {
+          "id": "i2",
+          "key": "youtube.com/watch/iasbyiwczpa",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 39
+        },
+        {
+          "id": "i3",
+          "key": "youtube.com/watch/y-6rcuuktd8",
+          "channel": "youtube-like",
+          "note_date": "2026-11-01",
+          "date_days": 52
+        },
+        {
+          "id": "i4",
+          "key": "americanart.si.edu/artwork/dna-study-revisited-121527",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 72
+        },
+        {
+          "id": "i5",
+          "key": "tweet:2132824820534456458",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 4
+        },
+        {
+          "id": "i6",
+          "key": "youtube.com/watch/s8smnspzt7s",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 39
+        },
+        {
+          "id": "i7",
+          "key": "youtube.com/watch/xuoi2-fbzcy",
+          "channel": "youtube-like",
+          "note_date": "2026-10-17",
+          "date_days": 67
+        },
+        {
+          "id": "i8",
+          "key": "artic.edu/artworks/144356/carving-a-traditional-sculpture",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 72
+        }
+      ]
+    }
+  },
+  "supporting": [
+    {
+      "key": "youtube.com/watch/iasbyiwczpa",
+      "family": [
+        "youtube.com/watch/iasbyiwczpa"
+      ],
+      "channel": "nts-like",
+      "url": "https://www.youtube.com/watch?v=iASBYiWcZPA",
+      "artifact_id": "module-golden-isometric-cube-made-of-4x4-ye",
+      "mark": "Golden isometric cube made of 4x4 yellow tiles per face",
+      "object": "yellow-tiled pixel cube",
+      "reason": "Its faces are covered in an even grid of identical bright yellow squares, matching the source's yellow tile blocks.",
+      "source_shows": "White card with two grids of bright yellow squares and red blackletter word between them, framed by olive side bars",
+      "visual_link": "pattern",
+      "ingredient": true,
+      "borrowed": "tight grid of bright yellow square tiles"
+    }
+  ]
+}

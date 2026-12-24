@@ -1,0 +1,150 @@
+{
+  "artifact_map_id": "map-2026-12-25-ember-tears-across-static-field-v1",
+  "viewport": {
+    "base_width": 1672,
+    "base_height": 941,
+    "aspect_ratio": "1672:941"
+  },
+  "default_cluster_id": "vermilion-glitch-mosaic-scorched-knot-dash-tear-static",
+  "default_artifact_id": "hero-charcoal-pixel-burst-with-horizontal",
+  "artifacts": [
+    {
+      "id": "hero-charcoal-pixel-burst-with-horizontal",
+      "kind": "hero",
+      "label": "Charcoal pixel burst with horizontal shard tear trailing right",
+      "artifact_type": "glitch-burst-mark",
+      "bounds": {
+        "x": 0,
+        "y": 0.09,
+        "w": 0.6,
+        "h": 0.74
+      },
+      "z_index": 10,
+      "polygon": [
+        [
+          0,
+          0.27
+        ],
+        [
+          0.06,
+          0.12
+        ],
+        [
+          0.17,
+          0.1
+        ],
+        [
+          0.25,
+          0.15
+        ],
+        [
+          0.42,
+          0.1
+        ],
+        [
+          0.35,
+          0.3
+        ],
+        [
+          0.47,
+          0.4
+        ],
+        [
+          0.6,
+          0.5
+        ],
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.4,
+          0.66
+        ],
+        [
+          0.3,
+          0.8
+        ],
+        [
+          0.17,
+          0.82
+        ],
+        [
+          0.1,
+          0.7
+        ],
+        [
+          0,
+          0.62
+        ],
+        [
+          0.02,
+          0.45
+        ]
+      ],
+      "cluster_id": "vermilion-glitch-mosaic-scorched-knot-dash-tear-static",
+      "mask_path": "/editions/2026-12-25-ember-tears-across-static-field-v1/assets/masks/hero-charcoal-pixel-burst-with-horizontal.svg",
+      "source_binding_ids": [
+        "binding-hero-charcoal-pixel-burst-with-horizontal"
+      ],
+      "geometry": {
+        "safe_hover_origin_px": [
+          502,
+          377
+        ],
+        "safe_stage_window_origin_px": [
+          582,
+          433
+        ],
+        "preferred_expansion_label": "right"
+      }
+    },
+    {
+      "id": "module-golden-isometric-cube-made-of-4x4-ye",
+      "kind": "module",
+      "label": "Golden isometric cube made of 4x4 yellow tiles per face",
+      "artifact_type": "pixel-cube",
+      "bounds": {
+        "x": 0.693,
+        "y": 0.1935,
+        "w": 0.123,
+        "h": 0.218
+      },
+      "z_index": 9,
+      "polygon": [
+        [
+          0.693,
+          0.1935
+        ],
+        [
+          0.816,
+          0.1935
+        ],
+        [
+          0.816,
+          0.4115
+        ],
+        [
+          0.693,
+          0.4115
+        ]
+      ],
+      "cluster_id": "vermilion-glitch-mosaic-scorched-knot-dash-tear-static",
+      "mask_path": "/editions/2026-12-25-ember-tears-across-static-field-v1/assets/masks/module-golden-isometric-cube-made-of-4x4-ye.svg",
+      "source_binding_ids": [
+        "binding-module-golden-isometric-cube-made-of-4x4-ye"
+      ],
+      "geometry": {
+        "safe_hover_origin_px": [
+          1262,
+          268
+        ],
+        "safe_stage_window_origin_px": [
+          1278,
+          285
+        ],
+        "preferred_expansion_label": "left"
+      }
+    }
+  ]
+}

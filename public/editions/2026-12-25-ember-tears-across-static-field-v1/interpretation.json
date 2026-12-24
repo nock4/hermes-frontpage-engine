@@ -1,0 +1,146 @@
+{
+  "interpretation_id": "interp-2026-12-25-ember-tears-across-static-field-v1",
+  "edition_id": "2026-12-25-ember-tears-across-static-field-v1",
+  "plate_read_timestamp": "2026-12-24T11:20:07.506Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A tiled pixel-mosaic plate of saturated orange framed by a ragged olive, brown and violet glitch border. On the left, a large charcoal-black burst of splintered tiles explodes outward, trailing a horizontal smeared tear toward the center. A small golden tiled cube sits in the upper right and a black arcade-style pixel ghost stands in the lower right, each casting a dark shadow.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "hot, buzzing, quietly volcanic, like a signal burning through its own grain",
+      "A tiled pixel-mosaic plate of saturated orange framed by a ragged olive, brown and violet glitch border. On the left, a large charcoal-black burst of splintered tiles explodes outward, trailing a horizontal smeared tear toward the center. A small golden tiled cube sits in the upper right and a black arcade-style pixel ghost stands in the lower right, each casting a dark shadow.",
+      "pixel-sort",
+      "glitch-mosaic",
+      "scorched-knot"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "Charcoal pixel burst with horizontal shard tear trailing right",
+      "Golden isometric cube made of 4x4 yellow tiles per face"
+    ],
+    "dominant_surfaces": [
+      "paint"
+    ],
+    "dominant_structures": [
+      "vermilion-glitch-mosaic-scorched-knot-dash-tear-static",
+      "scorched charcoal pixel knot with a horizontal shard tear",
+      "open orange tiled field across center-right",
+      "horizontal glitch streak band through mid-height",
+      "ragged olive-violet border along top and bottom edges",
+      "dark burst core on left",
+      "shadow pools beside cube and ghost"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: vermilion-glitch-mosaic-scorched-knot-dash-tear-static.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-charcoal-pixel-burst-with-horizontal",
+      "kind": "hero",
+      "type": "glitch-burst-mark",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0,
+        "y": 0.09,
+        "w": 0.6,
+        "h": 0.74
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-golden-isometric-cube-made-of-4x4-ye",
+      "kind": "module",
+      "type": "pixel-cube",
+      "strength": 0.75,
+      "bounds": {
+        "x": 0.693,
+        "y": 0.1935,
+        "w": 0.123,
+        "h": 0.218
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-charcoal-pixel-burst-with-horizontal-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0,
+        "y": 0.09,
+        "w": 0.6,
+        "h": 0.74
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-golden-isometric-cube-made-of-4x4-ye-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.693,
+        "y": 0.1935,
+        "w": 0.123,
+        "h": 0.218
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 2 artifacts and scene family heuristics."
+  ]
+}
