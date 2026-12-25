@@ -1,0 +1,181 @@
+{
+  "interpretation_id": "interp-2026-12-26-funnel-crown-beast-ochre-ribbon-garden-v1",
+  "edition_id": "2026-12-26-funnel-crown-beast-ochre-ribbon-garden-v1",
+  "plate_read_timestamp": "2026-12-25T11:20:07.766Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "A soft, textured painting of a willow-framed park where a tall bone-white inverted cone pedestal balances on its point, crowned by a spiky white bird-dragon spouting arcs of water into a round stone pool. A pastel pink koi swims in the pool, and a cone-shaped pile of wrapped sweets rests on a low stone dish in the sandy foreground.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "serene, glamorous mid-century utopia, quietly uncanny",
+      "A soft, textured painting of a willow-framed park where a tall bone-white inverted cone pedestal balances on its point, crowned by a spiky white bird-dragon spouting arcs of water into a round stone pool. A pastel pink koi swims in the pool, and a cone-shaped pile of wrapped sweets rests on a low stone dish in the sandy foreground.",
+      "inverted-cone-pedestal",
+      "spiked-crown-beast",
+      "ochre-ribbon-path"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "White inverted cone pedestal topped by spiked bird-dragon spouting water",
+      "Pastel pink spotted koi with long flowing fins in pool",
+      "Cone-shaped pile of pastel wrapped sweets on stone dish"
+    ],
+    "dominant_surfaces": [
+      "water",
+      "paint"
+    ],
+    "dominant_structures": [
+      "stippled-tempera-pleasure-garden-funnel-crown-beast-ochre-ri",
+      "Towering bone-white funnel pedestal crowned by a spiked bird-beast spouting wate",
+      "smooth white cone pedestal face",
+      "spiked creature silhouette against sky",
+      "falling water threads",
+      "round pool water surface",
+      "stone pool rim",
+      "sandy foreground ground"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: stippled-tempera-pleasure-garden-funnel-crown-beast-ochre-ri.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-white-inverted-cone-pedestal-topped-",
+      "kind": "hero",
+      "type": "sculptural-silhouette",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.044,
+        "y": 0.002,
+        "w": 0.529,
+        "h": 0.869
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-pastel-pink-spotted-koi-with-long-fl",
+      "kind": "module",
+      "type": "koi-fish",
+      "strength": 0.75,
+      "bounds": {
+        "x": 0.77,
+        "y": 0.567,
+        "w": 0.21,
+        "h": 0.184
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-cone-shaped-pile-of-pastel-wrapped-s",
+      "kind": "module",
+      "type": "candy-pile",
+      "strength": 0.72,
+      "bounds": {
+        "x": 0.452,
+        "y": 0.703,
+        "w": 0.173,
+        "h": 0.22
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-white-inverted-cone-pedestal-topped--surface",
+      "surface_type": "water",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.044,
+        "y": 0.002,
+        "w": 0.529,
+        "h": 0.869
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-pastel-pink-spotted-koi-with-long-fl-surface",
+      "surface_type": "water",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.77,
+        "y": 0.567,
+        "w": 0.21,
+        "h": 0.184
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-cone-shaped-pile-of-pastel-wrapped-s-surface",
+      "surface_type": "water",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.452,
+        "y": 0.703,
+        "w": 0.173,
+        "h": 0.22
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 3 artifacts and scene family heuristics."
+  ]
+}

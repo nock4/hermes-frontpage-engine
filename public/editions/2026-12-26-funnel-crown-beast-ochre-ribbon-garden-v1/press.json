@@ -1,0 +1,186 @@
+{
+  "built_at": "2026-12-25T11:20:07.766Z",
+  "go_live_at": "2026-12-26T09:00:00.000Z",
+  "source_key": "tweet:2126564982406185381",
+  "source_url": "https://x.com/hollycurates/status/2126564982406185381",
+  "image_prompt": "OUTPUT: landscape canvas (width > height); source-native recomposition, no stretching, cropping, or padding.\nUse the dominant source image described below as inspiration and material grammar, not as a picture to recreate.\nBORROW\n@hollycurates: love her Bayer ads, particularly Tiforal, a glam futuristic paradise for an o...: A surreal mid-century gouache painting of a sculpture garden: spiked bone-white creature sculptures on inverted-cone pedestals, winding ochre paths, a round fountain pool, willows, and a pink long-haired woman catching a water thread in a cup.; Source observation to recompose: tall inverted-cone and funnel pedestals tapering to points;…\nSOURCE-ASPECT NOTE: measured source is landscape (1246x953); this describes the reference, not the output canvas. Recompose its subjects, silhouettes, object relationships, light, surface and framing grammar on a landscape canvas. Keep subject proportions and source identity; no stretching, cropping, or padding to force orientation, no pasted source panel or unrelated replacement scene.\nRepresentational source cues are a vocabulary of concrete fragments and relationships, not requirements for exact count, order, positions, or full-scene restaging. Recompose selected recognizable fragments into new groupings and negative space; do not rebuild the complete portrait lineup or backdrop. Palette and grain alone are insufficient.\nRequire at least one structural change to arrangement, grouping/object count, or spatial logic; scale shifts, cropping and surface distress alone do not count. Keep distinctive source silhouettes, motifs, light and material relationships recognizable in the new structure.\nTRANSFORM\nSurreal stippled-tempera pleasure garden, eye-level frontal wide plate, monument-and-flanks composition with shallow banded recession. A towering bone-white inverted-cone funnel pedestal crowned by a spiked bird-beast, spouting fine water threads, dominates left of centre; one ochre path ribbons horizontally behind it through willow-veiled greens. Right: a round pale pool holding one pastel pink-and-lilac koi with long trailing fins, about a tenth of the frame. Open foreground path: a glinting multicolour cone of wrapped sweets, similar size. Soft overcast blue-grey light, mid-century stillness, no lettering.\nCOMPOSITION\nDo not start by duplicating the original source framing and object layout. Start from the strongest borrowed source elements, then recompose them through monument-and-flanks with horizontal ribbon recession / eye-level frontal wide plate, shallow banded depth, painterly stipple surface. single towering funnel pedestal crown-beast dominating left of centre; ochre path ribbon sweeping horizontally behind it.\nANCHORS\nCompose exactly 1 distinct source-native physical feature within the artwork: Towering bone-white funnel pedestal crowned by a spiked bird-beast spouting wate. Keep it large and visibly separable; never a counted symbol, card, pasted thumbnail or UI label. No painted indicators. No visible annotation glyphs or QA chrome. No registration targets, crosshairs, reticles or hollow target rings.\nPLANTED\nAlso plant 2 smaller, distinct, nameable physical objects in the same world, lit and scaled like the rest of the scene. Each is fully visible, clearly separate from the lead feature above and from each other (not touching or overlapping), about 6-12% of the image area (at least 15% of the image width and 20% of its height), with no side more than 40% of the image width or height, each in an open area of the composition, clear of the lead feature's body:\n1. pastel pink koi carp, borrowing pastel pink-and-lilac koi carp with long flowing fins (object).\n2. small cone of wrapped sweets, borrowing conical heap of glinting multicolour wrapped sweets (form).\nRender each in the plate's own medium, material and light (if the plate is a flat airbrushed graphic, so is the object; if it is a lit stage, the object sits in that light): it casts and receives this scene's light and shadow. Never a photographic cut-out, a sticker or a specimen placed on top of the scene.\nBorrow only that element from each: never a copy of another picture, no framed images, posters, screens or covers. The lead feature stays the largest and most important.\nLIMITS\nsoft diffuse overcast daylight from the upper left, gentle short shadows, cool sky glow on white forms; materials: bone-white cast stone cones; stippled tempera foliage; ochre packed-earth path; pale rippling pool water; palette: chalk white and dove grey against stippled sage greens, warm ochre band, pale blue-grey sky, pastel pink-lilac accents. SOURCE-INSPIRATION LOCK: use the source image as material and grammar, not as a composition to copy. Borrow recognizable elements: palette, silhouettes, relationships, motifs, light, and edge pressure; visibly recompose them and change at least two of arrangement, scale, object count, crop, surface state, or spatial logic. No unrelated replacement scene, pasted source photo, or near-identical still life with tiny marks. No game HUD or debug UI. No legible text, browser chrome, dashboards, floating panels, pasted thumbnails, or same-photo restaging. no signature, lettering or packaging marks no human figure",
+  "model_calls": [
+    {
+      "step": "ingredients",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 42741,
+      "ok": true
+    },
+    {
+      "step": "brief",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 76904,
+      "ok": true
+    },
+    {
+      "step": "plate",
+      "provider": "hermes",
+      "model": "openai-codex/gpt-image-2-medium",
+      "ms": 17790,
+      "ok": true
+    },
+    {
+      "step": "map",
+      "provider": "hermes",
+      "model": "profile:frontpage",
+      "ms": 44296,
+      "ok": true
+    }
+  ],
+  "notes": [],
+  "ingredients_run": {
+    "status": "found",
+    "notes": [],
+    "rejected": [],
+    "planted": [
+      {
+        "candidate_id": "i5",
+        "key": "tweet:2131321340569203183",
+        "family": [
+          "tweet:2131321340569203183"
+        ],
+        "channel": "x-bookmark",
+        "url": "https://x.com/nono_ai_archive/status/2131321340569203183",
+        "note_date": "2026-12-19",
+        "borrow": "pastel pink-and-lilac koi carp with long flowing fins",
+        "borrow_kind": "object",
+        "object": "pastel pink koi carp",
+        "source_shows": "Pastel pink, lilac and mint packaging with flowing koi carp, lotus blossoms, boxes, a round tin and a white teapot.",
+        "found": true
+      },
+      {
+        "candidate_id": "i8",
+        "key": "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+        "family": [
+          "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a"
+        ],
+        "channel": "manual-curation",
+        "url": "https://www.artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+        "note_date": "2026-10-12",
+        "borrow": "conical heap of glinting multicolour wrapped sweets",
+        "borrow_kind": "form",
+        "object": "small cone of wrapped sweets",
+        "source_shows": "A conical heap of shiny multicolour wrapped candies on a pale wooden gallery floor against a white wall.",
+        "found": true
+      }
+    ],
+    "anchor_overlap": "polygon",
+    "audit": {
+      "considered": 519,
+      "blocked": 37,
+      "no_media": 582,
+      "reserved": 7,
+      "duplicate": 0,
+      "nominated": 16,
+      "verified": 10,
+      "offered": 8,
+      "media_failed": [
+        "youtube.com/watch/mrariizllbs: https://www.youtube.com/watch?v=mRarIiZllbs: YouTube video is not embeddable",
+        "youtube.com/watch/kyphvhetruw: https://www.youtube.com/watch?v=kyPhvHEtRuw: YouTube video is not embeddable",
+        "collection.cooperhewitt.org/objects/18673469: https://collection.cooperhewitt.org/objects/18673469/: page HTTP 403",
+        "youtube.com/watch/plmqadygxzc: https://www.youtube.com/watch?v=pLMQadyGxzc: YouTube video is not embeddable",
+        "collection.cooperhewitt.org/objects/18618543: https://collection.cooperhewitt.org/objects/18618543/: page HTTP 403",
+        "youtube.com/watch/b4dbmfkwdhg: https://www.youtube.com/watch?v=B4dBMfkwDHg: YouTube video is not embeddable"
+      ],
+      "shortlist": [
+        {
+          "id": "i1",
+          "key": "tweet:2129994342479937960",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 0
+        },
+        {
+          "id": "i2",
+          "key": "youtube.com/watch/muscc1enxss",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 35
+        },
+        {
+          "id": "i3",
+          "key": "youtube.com/watch/y-6rcuuktd8",
+          "channel": "youtube-like",
+          "note_date": "2026-11-01",
+          "date_days": 48
+        },
+        {
+          "id": "i4",
+          "key": "artic.edu/artworks/144356/carving-a-traditional-sculpture",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 68
+        },
+        {
+          "id": "i5",
+          "key": "tweet:2131321340569203183",
+          "channel": "x-bookmark",
+          "note_date": "2026-12-19",
+          "date_days": 0
+        },
+        {
+          "id": "i6",
+          "key": "youtube.com/watch/ojxcdn16aoa",
+          "channel": "nts-like",
+          "note_date": "2026-11-14",
+          "date_days": 35
+        },
+        {
+          "id": "i7",
+          "key": "youtube.com/watch/xuoi2-fbzcy",
+          "channel": "youtube-like",
+          "note_date": "2026-10-17",
+          "date_days": 63
+        },
+        {
+          "id": "i8",
+          "key": "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+          "channel": "manual-curation",
+          "note_date": "2026-10-12",
+          "date_days": 68
+        }
+      ]
+    }
+  },
+  "supporting": [
+    {
+      "key": "tweet:2131321340569203183",
+      "family": [
+        "tweet:2131321340569203183"
+      ],
+      "channel": "x-bookmark",
+      "url": "https://x.com/nono_ai_archive/status/2131321340569203183",
+      "artifact_id": "module-pastel-pink-spotted-koi-with-long-fl",
+      "mark": "Pastel pink spotted koi with long flowing fins in pool",
+      "object": "pastel pink koi carp",
+      "reason": "Its candy-pastel pink and lilac body with long ribbon-like fins matches the koi drawn on the packaging.",
+      "source_shows": "Pastel pink, lilac and mint packaging with flowing koi carp, lotus blossoms, boxes, a round tin and a white teapot.",
+      "visual_link": "object",
+      "ingredient": true,
+      "borrowed": "pastel pink-and-lilac koi carp with long flowing fins"
+    },
+    {
+      "key": "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+      "family": [
+        "artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a"
+      ],
+      "channel": "manual-curation",
+      "url": "https://www.artic.edu/artworks/152961/untitled-portrait-of-ross-in-l-a",
+      "artifact_id": "module-cone-shaped-pile-of-pastel-wrapped-s",
+      "mark": "Cone-shaped pile of pastel wrapped sweets on stone dish",
+      "object": "small cone of wrapped sweets",
+      "reason": "A neat cone of twist-wrapped sweets in glossy blue, pink, red and gold wrappers recalls the candy pile on the floor.",
+      "source_shows": "A conical heap of shiny multicolour wrapped candies on a pale wooden gallery floor against a white wall.",
+      "visual_link": "form",
+      "ingredient": true,
+      "borrowed": "conical heap of glinting multicolour wrapped sweets"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "analysis_id": "analysis-2026-12-26-funnel-crown-beast-ochre-ribbon-garden-v1",
+  "edition_id": "2026-12-26-funnel-crown-beast-ochre-ribbon-garden-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "A soft, textured painting of a willow-framed park where a tall bone-white inverted cone pedestal balances on its point, crowned by a spiky white bird-dragon spouting arcs of water into a round stone pool. A pastel pink koi swims in the pool, and a cone-shaped pile of wrapped sweets rests on a low stone dish in the sandy foreground.",
+  "usable_surfaces": [
+    "smooth white cone pedestal face",
+    "spiked creature silhouette against sky",
+    "falling water threads",
+    "round pool water surface",
+    "stone pool rim",
+    "sandy foreground ground",
+    "candy pile on stone dish"
+  ],
+  "detected_objects": [
+    {
+      "label": "White inverted cone pedestal topped by spiked bird-dragon spouting water",
+      "artifact_type": "sculptural-silhouette",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.044,
+        "y": 0.002,
+        "w": 0.529,
+        "h": 0.869
+      },
+      "polygon": [
+        [
+          0.301,
+          0.869
+        ],
+        [
+          0.535,
+          0.337
+        ],
+        [
+          0.485,
+          0.293
+        ],
+        [
+          0.573,
+          0.174
+        ],
+        [
+          0.508,
+          0.039
+        ],
+        [
+          0.374,
+          0.034
+        ],
+        [
+          0.221,
+          0.059
+        ],
+        [
+          0.098,
+          0.122
+        ],
+        [
+          0.046,
+          0.195
+        ],
+        [
+          0.085,
+          0.313
+        ],
+        [
+          0.079,
+          0.33
+        ],
+        [
+          0.26,
+          0.684
+        ]
+      ],
+      "confidence": 0.95,
+      "visual_evidence": "A tall bone-white tapering cone balances on its point, with a crisp elliptical rim at top. A pale creature with a curled tail, a jagged spike crest and a long beak sits on the rim, and visible water threads fall from the beak toward the pool."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}
