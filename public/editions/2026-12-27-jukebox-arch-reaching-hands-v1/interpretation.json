@@ -1,0 +1,183 @@
+{
+  "interpretation_id": "interp-2026-12-27-jukebox-arch-reaching-hands-v1",
+  "edition_id": "2026-12-27-jukebox-arch-reaching-hands-v1",
+  "plate_read_timestamp": "2026-12-26T11:20:07.493Z",
+  "scene_ontology": {
+    "primary": "object-native",
+    "secondary": [],
+    "confidence": 0.9
+  },
+  "world_read": {
+    "summary": "An ink-and-wash gag cartoon in which a curly-haired young man in a fish T-shirt lunges toward a towering arched jukebox while four frantic people sprawl over and around a bar counter, grasping after him. A spindly metal figurine stands on the counter, and a bass guitar leans against a stool at lower left.",
+    "dominant_spatial_mode": "contained",
+    "density": "sparse",
+    "legibility": "high",
+    "mood": [
+      "deadpan comic panic, a held breath before the inevitable",
+      "An ink-and-wash gag cartoon in which a curly-haired young man in a fish T-shirt lunges toward a towering arched jukebox while four frantic people sprawl over and around a bar counter, grasping after him. A spindly metal figurine stands on the counter, and a bass guitar leans against a stool at lower left.",
+      "ink-hairline",
+      "gray-wash",
+      "jukebox-arch"
+    ]
+  },
+  "visual_ecology": {
+    "dominant_objects": [
+      "monumental arched jukebox with gridded window and ribbed grille",
+      "spindly metal figurine on base atop the counter",
+      "bass guitar leaning against bar stool"
+    ],
+    "dominant_surfaces": [
+      "paper",
+      "water",
+      "wood",
+      "paint"
+    ],
+    "dominant_structures": [
+      "ink-wash-gag-panel-jukebox-arch-reaching-hands-white-counter",
+      "monumental arched jukebox face with gridded window and ribbed grille",
+      "gridded arched jukebox window",
+      "ribbed jukebox grille",
+      "shell crest atop jukebox",
+      "long bar counter top",
+      "outstretched reaching hands",
+      "open floor with cast shadows"
+    ],
+    "negative_space_regions": []
+  },
+  "interaction_world": {
+    "class": "object-native",
+    "recommended_behaviors": [
+      "cabinet-drawer-behavior",
+      "object-memory",
+      "threshold-scan"
+    ],
+    "rejected_behaviors": [
+      "light-path-reaction"
+    ],
+    "reasoning": [
+      "Primary ontology inferred from scene family and artifact types: ink-wash-gag-panel-jukebox-arch-reaching-hands-white-counter.",
+      "Artifact vocabulary suggests object-native interaction logic."
+    ]
+  },
+  "artifact_candidates": [
+    {
+      "id": "hero-monumental-arched-jukebox-with-gridd",
+      "kind": "hero",
+      "type": "arched-aperture",
+      "strength": 0.95,
+      "bounds": {
+        "x": 0.68,
+        "y": 0.028,
+        "w": 0.32,
+        "h": 0.727
+      },
+      "supports": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-spindly-metal-figurine-on-base-atop-",
+      "kind": "module",
+      "type": "figurine-sculpture",
+      "strength": 0.75,
+      "bounds": {
+        "x": 0.4445,
+        "y": 0.117,
+        "w": 0.123,
+        "h": 0.207
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-bass-guitar-leaning-against-bar-stoo",
+      "kind": "module",
+      "type": "musical-instrument",
+      "strength": 0.72,
+      "bounds": {
+        "x": 0.02,
+        "y": 0.477,
+        "w": 0.16,
+        "h": 0.423
+      },
+      "supports": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "field_candidates": [],
+  "html_surfaces": [
+    {
+      "id": "hero-monumental-arched-jukebox-with-gridd-surface",
+      "surface_type": "paint",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.68,
+        "y": 0.028,
+        "w": 0.32,
+        "h": 0.727
+      },
+      "suitability": 0.9,
+      "supported_treatments": [
+        "threshold-scan-reveal",
+        "restoration-scan"
+      ]
+    },
+    {
+      "id": "module-spindly-metal-figurine-on-base-atop--surface",
+      "surface_type": "wood",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.4445,
+        "y": 0.117,
+        "w": 0.123,
+        "h": 0.207
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    },
+    {
+      "id": "module-bass-guitar-leaning-against-bar-stoo-surface",
+      "surface_type": "unknown",
+      "host": "artifact",
+      "bounds": {
+        "x": 0.02,
+        "y": 0.477,
+        "w": 0.16,
+        "h": 0.423
+      },
+      "suitability": 0.76,
+      "supported_treatments": [
+        "mechanical-reveal-system",
+        "threshold-scan-reveal"
+      ]
+    }
+  ],
+  "enhancement_bundle": {
+    "primary": [
+      "mechanical-reveal-system"
+    ],
+    "secondary": [
+      "warped-paper-fragment",
+      "threshold-scan-reveal"
+    ],
+    "wildcard": []
+  },
+  "per_region_assignments": [],
+  "scene_wide_behavior": {
+    "selected": "cabinet-drawer-behavior"
+  },
+  "choreography_rule": {
+    "selected": "anchor-and-satellites"
+  },
+  "release_notes": [
+    "Generated automatically from 3 artifacts and scene family heuristics."
+  ]
+}

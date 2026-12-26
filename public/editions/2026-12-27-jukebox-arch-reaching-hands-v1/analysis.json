@@ -1,0 +1,93 @@
+{
+  "analysis_id": "analysis-2026-12-27-jukebox-arch-reaching-hands-v1",
+  "edition_id": "2026-12-27-jukebox-arch-reaching-hands-v1",
+  "inspection_mode": "vision",
+  "inspection_error": null,
+  "scene_summary": "An ink-and-wash gag cartoon in which a curly-haired young man in a fish T-shirt lunges toward a towering arched jukebox while four frantic people sprawl over and around a bar counter, grasping after him. A spindly metal figurine stands on the counter, and a bass guitar leans against a stool at lower left.",
+  "usable_surfaces": [
+    "gridded arched jukebox window",
+    "ribbed jukebox grille",
+    "shell crest atop jukebox",
+    "long bar counter top",
+    "outstretched reaching hands",
+    "open floor with cast shadows"
+  ],
+  "detected_objects": [
+    {
+      "label": "monumental arched jukebox with gridded window and ribbed grille",
+      "artifact_type": "arched-aperture",
+      "role": "hero-anchor",
+      "bounds": {
+        "x": 0.68,
+        "y": 0.028,
+        "w": 0.32,
+        "h": 0.727
+      },
+      "polygon": [
+        [
+          0.682,
+          0.713
+        ],
+        [
+          0.687,
+          0.625
+        ],
+        [
+          0.703,
+          0.283
+        ],
+        [
+          0.723,
+          0.186
+        ],
+        [
+          0.768,
+          0.088
+        ],
+        [
+          0.82,
+          0.044
+        ],
+        [
+          0.846,
+          0.029
+        ],
+        [
+          0.879,
+          0.044
+        ],
+        [
+          0.938,
+          0.107
+        ],
+        [
+          0.977,
+          0.195
+        ],
+        [
+          0.996,
+          0.283
+        ],
+        [
+          0.996,
+          0.752
+        ],
+        [
+          0.924,
+          0.752
+        ],
+        [
+          0.918,
+          0.713
+        ]
+      ],
+      "confidence": 0.95,
+      "visual_evidence": "Large right-side form with a shell crest, concentric arch bands, banded side columns, a multi-pane gridded arched window above a vertically ribbed grille, and a solid base. Its right edge is cropped by the frame."
+    }
+  ],
+  "viewport": {
+    "base_width": 1536,
+    "base_height": 1024,
+    "aspect_ratio": "1536:1024"
+  }
+}
